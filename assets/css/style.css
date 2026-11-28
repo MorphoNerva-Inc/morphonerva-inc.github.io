@@ -12,7 +12,7 @@
   --border-accent: #cbd5e1;
   --text-main: #0f172a;
   --text-muted: #334155;
-  --text-subtle: #64748b;
+  --text-subtle: #526075;
   --brand-primary: #2563eb;
   --brand-hover: #1d4ed8;
   --brand-light: #eff6ff;
@@ -33,9 +33,9 @@
   --border-accent: #334155;
   --text-main: #f1f5f9;
   --text-muted: #94a3b8;
-  --text-subtle: #64748b;
-  --brand-primary: #3b82f6;
-  --brand-hover: #60a5fa;
+  --text-subtle: #8d9bb1;
+  --brand-primary: #60a5fa;
+  --brand-hover: #93c5fd;
   --brand-light: #1e293b;
   --badge-bg: #0c4a6e;
   --badge-text: #7dd3fc;
@@ -55,9 +55,9 @@
     --border-accent: #334155;
     --text-main: #f1f5f9;
     --text-muted: #94a3b8;
-    --text-subtle: #64748b;
-    --brand-primary: #3b82f6;
-    --brand-hover: #60a5fa;
+    --text-subtle: #8d9bb1;
+    --brand-primary: #60a5fa;
+    --brand-hover: #93c5fd;
     --brand-light: #1e293b;
     --badge-bg: #0c4a6e;
     --badge-text: #7dd3fc;
@@ -813,7 +813,8 @@ footer.site-footer {
   margin-bottom: 2rem;
 }
 
-.footer-col h4 {
+.footer-col h4,
+.footer-col .footer-h {
   font-size: 0.9rem;
   font-weight: 700;
   letter-spacing: 0.04em;
@@ -1073,3 +1074,10 @@ footer.site-footer {
   .js-reveal .reveal { opacity: 1; transform: none; transition: none; }
   .card, .card:hover, .photo-card img, .photo-card:hover img, .bar { transition: none; transform: none; }
 }
+
+/* Accessibility (axe, WCAG 2 AA): buttons keep a fixed blue that holds 4.5:1 with white text in both
+   themes; inline links are underlined so they don't rely on colour alone. */
+.btn-primary { background-color: #2563eb; border-color: #2563eb; color: #ffffff; }
+.btn-primary:hover { background-color: #1d4ed8; border-color: #1d4ed8; color: #ffffff; }
+main p a:not(.btn), .card p a:not(.btn), .figure-caption a { text-decoration: underline; text-underline-offset: 2px; }
+.stage.now .stage-state { color: var(--badge-text); }
