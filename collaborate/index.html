@@ -33,7 +33,7 @@
       </nav>
 
       <div class="nav-actions">
-        <button class="theme-toggle-btn" id="theme-toggle" aria-label="Toggle theme">
+        <button class="theme-toggle-btn" id="theme-toggle" title="Switch light or dark theme">
           <span id="theme-icon" aria-hidden="true">&#9790;</span>
           <span id="theme-text">Dark</span>
         </button>
@@ -48,64 +48,112 @@
       <div class="page-header">
         <h1>Work with us</h1>
         <p class="lead">
-          Building a rigorous engineering network across industry pilots, academic labs, and open research.
+          Building an engineering network across government programmes, industry pilots, academic labs and open research.
         </p>
       </div>
 
       <!-- Lead Image -->
       <div class="page-lead-figure">
-        <img src="../assets/images/nasa-engineers-lab.jpg" alt="Engineers preparing hardware for testing at NASA Goddard" class="page-lead-img">
+        <img src="../assets/images/nasa-engineers-lab.jpg" alt="A prototype laser optical module for NASA's LISA mission on a table after testing at NASA Goddard, with a vacuum chamber behind" class="page-lead-img">
         <div class="figure-caption">
-          Engineers preparing instrumentation for hardware qualification testing.
+          A prototype laser optical module for NASA's LISA mission, after testing at NASA Goddard: the kind of qualification discipline we design for. <span class="credit">Photo: NASA/Sophia Roberts, public domain. <a href="../SOURCES.md">Credits</a></span>
         </div>
       </div>
 
-      <!-- Intro -->
-      <section style="margin: 3rem 0;">
-        <p style="font-size: 1.15rem; line-height: 1.7; color: var(--text-main); margin-bottom: 2rem;">
-          We're a small team building something hard, and we want to hear from:
+      <!-- Intro + quick stats-free pitch -->
+      <section class="reveal" style="margin: 3rem 0 1rem;">
+        <p class="body-lg">
+          We're a small team building something hard: event-driven processors, and a toolchain designed so that a model behaves the same in simulation and on the chip. We want to hear from people with real sensing problems and from people who can help us build.
         </p>
+      </section>
 
-        <div class="grid grid-3">
-          <div class="card">
-            <h3>Pilot partners</h3>
-            <p>You have an always-on sensing problem where power, heat, or latency is the bottleneck.</p>
+      <!-- Partnership areas -->
+      <section class="reveal" style="margin: 2rem 0 3.5rem;">
+        <div class="section-header">
+          <span class="eyebrow">Partnership areas</span>
+          <h2>Where we're looking for partners</h2>
+        </div>
+        <div class="grid grid-2">
+          <div class="card card-icon">
+            <svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6"/></svg>
+            <h3>Government and national labs</h3>
+            <p>Space, remote sensing and environmental programmes where energy, heat and downlink bandwidth set the mission limits. Registered US small business (SAM.gov).</p>
           </div>
-          <div class="card">
+          <div class="card card-icon">
+            <svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l3 3M16 16l3 3M5 19l3-3M16 8l3-3"/></svg>
+            <h3>Industry pilots</h3>
+            <p>You have an always-on sensing workload (machine health, perception, instruments) where power, heat or latency is the bottleneck. Early pilots shape what we build.</p>
+          </div>
+          <div class="card card-icon">
+            <svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><path d="M4 19V5l8 4 8-4v14l-8 4z"/></svg>
             <h3>Research collaborators</h3>
-            <p>Neuromorphic computing, low-power signal processing, chip design and digital verification.</p>
+            <p>Neuromorphic computing, event-based sensing, low-power signal processing, chip design and formal digital verification.</p>
           </div>
-          <div class="card">
-            <h3>Engineers &amp; students</h3>
+          <div class="card card-icon">
+            <svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><path d="m8 9-4 3 4 3M16 9l4 3-4 3M13 6l-2 12"/></svg>
+            <h3>Engineers and students</h3>
             <p>Spiking neural networks, digital design, FPGAs, compilers and runtimes, and power measurement.</p>
           </div>
         </div>
       </section>
 
-      <!-- Action Button -->
-      <section style="margin: 3.5rem 0; text-align: center;">
-        <div class="card" style="max-width: 680px; margin: 0 auto; padding: 2.5rem 2rem; background: var(--bg-card-subtle);">
-          <h2 style="font-size: 1.5rem; margin-bottom: 0.75rem;">Get in touch</h2>
-          <p style="margin-bottom: 1.75rem; color: var(--text-muted);">
-            Reach our engineering leads through our GitHub organization for now. A private inquiry form is coming soon. GitHub posts are public, so please keep a first message free of confidential details.
-          </p>
-          <div>
-            <a href="https://github.com/MorphoNerva-Inc" target="_blank" rel="noopener" class="btn btn-primary" style="font-size: 1.05rem; padding: 0.85rem 2rem;">Contact us via GitHub</a>
+      <!-- What you get -->
+      <section class="reveal" style="margin: 3.5rem 0;">
+        <div class="section-header">
+          <span class="eyebrow">What partners get</span>
+          <h2>Early, hands-on access</h2>
+        </div>
+        <div class="grid grid-3">
+          <div class="card card-product">
+            <span class="tag">Preview</span>
+            <h3>OmniSim and OmniSDK</h3>
+            <p>Early access to the simulator and toolchain as they become ready, with direct engineering support.</p>
+          </div>
+          <div class="card card-product">
+            <span class="tag">Pilot</span>
+            <h3>Your workload, our prototype</h3>
+            <p>We map your sensing problem onto the FPGA prototype once it runs, and report results with their evidence labels.</p>
+          </div>
+          <div class="card card-product">
+            <span class="tag">Influence</span>
+            <h3>Shape the roadmap</h3>
+            <p>Design partners help decide which sensors, interfaces and models we support first.</p>
           </div>
         </div>
       </section>
 
       <!-- How it works -->
-      <section style="margin: 3.5rem 0 2rem;">
+      <section class="reveal" style="margin: 3.5rem 0;">
         <div class="section-header">
+          <span class="eyebrow">Process</span>
           <h2>How it works</h2>
         </div>
-        <ol class="numbered-steps">
-          <li>Send a collaboration inquiry through our GitHub organization.</li>
-          <li>Initial technical alignment conversation.</li>
-          <li>Mutual confidentiality or evaluation agreement.</li>
-          <li>Provisioned private workspace access.</li>
-        </ol>
+        <div class="stage-strip">
+          <div class="stage now"><span class="stage-name">1. Send an inquiry</span><span class="stage-state">via GitHub for now</span></div>
+          <div class="stage"><span class="stage-name">2. Technical alignment call</span><span class="stage-state">your problem, our fit</span></div>
+          <div class="stage"><span class="stage-name">3. Confidentiality or evaluation agreement</span><span class="stage-state">before details</span></div>
+          <div class="stage"><span class="stage-name">4. Private workspace access</span><span class="stage-state">previews and pilots</span></div>
+        </div>
+      </section>
+
+      <!-- Waitlist -->
+      <section class="waitlist reveal" id="waitlist">
+        <div class="waitlist-inner">
+          <div>
+            <span class="eyebrow">Early access</span>
+            <h2>Join the waitlist</h2>
+            <p>For evaluators and design partners: preview access to OmniSim and OmniSDK as they become ready, and pilot slots for the first FPGA prototype. Tell us your sensing problem and what limits you today: power, heat, latency or bandwidth.</p>
+            <p class="waitlist-note">Interim route: our private inquiry form is being set up. Until then, reach us through our GitHub organization. Privacy: these pages have no inquiry form, analytics or tracking cookies; your theme choice stays in your own browser. Our host, GitHub Pages, logs visitors’ IP addresses for security (<a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection" target="_blank" rel="noopener">details</a>). Please keep confidential details out of public GitHub posts.</p>
+          </div>
+          <div class="waitlist-cta">
+            <a href="https://github.com/MorphoNerva-Inc" target="_blank" rel="noopener" class="btn btn-primary">Join via GitHub</a>
+            <ul class="waitlist-list">
+              <li>OmniSim / OmniSDK preview</li>
+              <li>FPGA prototype pilots</li>
+              <li>Government and lab collaboration</li>
+            </ul>
+          </div>
+        </div>
       </section>
 
     </div>
@@ -115,7 +163,7 @@
   <footer class="site-footer">
     <div class="footer-container">
       <div class="footer-col">
-        <h4>MorphoNerva, Inc.</h4>
+        <h2 class="footer-h">MorphoNerva, Inc.</h2>
         <p>
           Neuromorphic chips and software for always-on sensing at the edge.
         </p>
@@ -125,7 +173,7 @@
       </div>
 
       <div class="footer-col">
-        <h4>Pages</h4>
+        <h2 class="footer-h">Pages</h2>
         <ul>
           <li><a href="../index.html">Home</a></li>
           <li><a href="../technology/index.html">Technology</a></li>
@@ -137,7 +185,7 @@
       </div>
 
       <div class="footer-col">
-        <h4>Ecosystem</h4>
+        <h2 class="footer-h">Ecosystem</h2>
         <ul>
           <li><a href="https://github.com/MorphoNerva-Inc" target="_blank" rel="noopener">GitHub Organization</a></li>
           <li><a href="https://github.com/neuromorphs/NIR" target="_blank" rel="noopener">NIR Standard</a></li>
@@ -146,12 +194,12 @@
       </div>
 
       <div class="footer-col">
-        <h4>Standards</h4>
+        <h2 class="footer-h">Standards</h2>
         <ul>
           <li><a href="../SOURCES.md">Image credits</a></li>
           <li><a href="https://github.com/MorphoNerva-Inc/.github/blob/main/CODE_OF_CONDUCT.md" target="_blank" rel="noopener">Code of Conduct</a></li>
           <li><a href="https://github.com/MorphoNerva-Inc/.github/blob/main/SECURITY.md" target="_blank" rel="noopener">Security</a></li>
-          <li><a href="index.html">Collaboration Form</a></li>
+          <li><a href="index.html#waitlist">Join the waitlist</a></li>
         </ul>
       </div>
     </div>
@@ -161,7 +209,7 @@
         &copy; 2026 MorphoNerva, Inc.
       </div>
       <div>
-        Diagrams on this site are illustrations, not measurement results. Photographs are used under their licences; see <a href="../SOURCES.md">Image credits</a>.
+        <a href="../SOURCES.md">Image credits</a>
       </div>
     </div>
   </footer>

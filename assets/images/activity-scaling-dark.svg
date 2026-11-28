@@ -546,7 +546,7 @@ L 510.647031 192.169687
 " style="fill: none; stroke: #6e7681; stroke-width: 2.2; stroke-linecap: square"/>
     </g>
     <g id="text_14">
-     <text style="font-size: 9.5px; font-family: 'Segoe UI', Helvetica, Arial, sans-serif; text-anchor: start; fill: #e6edf3" x="518.247031" y="195.494687" transform="rotate(-0 518.247031 195.494687)">Clocked: fixed work per tick</text>
+     <text style="font-size: 9.5px; font-family: 'Segoe UI', Helvetica, Arial, sans-serif; text-anchor: start; fill: #e6edf3" x="518.247031" y="195.494687" transform="rotate(-0 518.247031 195.494687)">Always-on, fixed rate: same work every step</text>
     </g>
     <g id="line2d_12">
      <path d="M 491.647031 206.42043 

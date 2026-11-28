@@ -12,7 +12,7 @@
   --border-accent: #cbd5e1;
   --text-main: #0f172a;
   --text-muted: #334155;
-  --text-subtle: #64748b;
+  --text-subtle: #526075;
   --brand-primary: #2563eb;
   --brand-hover: #1d4ed8;
   --brand-light: #eff6ff;
@@ -33,9 +33,9 @@
   --border-accent: #334155;
   --text-main: #f1f5f9;
   --text-muted: #94a3b8;
-  --text-subtle: #64748b;
-  --brand-primary: #3b82f6;
-  --brand-hover: #60a5fa;
+  --text-subtle: #8d9bb1;
+  --brand-primary: #60a5fa;
+  --brand-hover: #93c5fd;
   --brand-light: #1e293b;
   --badge-bg: #0c4a6e;
   --badge-text: #7dd3fc;
@@ -55,9 +55,9 @@
     --border-accent: #334155;
     --text-main: #f1f5f9;
     --text-muted: #94a3b8;
-    --text-subtle: #64748b;
-    --brand-primary: #3b82f6;
-    --brand-hover: #60a5fa;
+    --text-subtle: #8d9bb1;
+    --brand-primary: #60a5fa;
+    --brand-hover: #93c5fd;
     --brand-light: #1e293b;
     --badge-bg: #0c4a6e;
     --badge-text: #7dd3fc;
@@ -253,7 +253,7 @@ nav.main-nav a.active {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center;
+  object-position: right center;
   display: block;
 }
 
@@ -264,7 +264,7 @@ nav.main-nav a.active {
     135deg,
     rgba(11, 16, 32, 0.94) 0%,
     rgba(11, 16, 32, 0.82) 48%,
-    rgba(11, 16, 32, 0.50) 100%
+    rgba(11, 16, 32, 0.12) 100%
   );
 }
 
@@ -426,9 +426,11 @@ main {
 
 .page-lead-img {
   width: 100%;
-  max-height: 480px;
+  aspect-ratio: 21 / 9;
   object-fit: cover;
+  object-position: center;
   display: block;
+  background: var(--bg-card-subtle);
 }
 
 .figure-caption {
@@ -460,9 +462,11 @@ main {
 
 .image-card img {
   width: 100%;
-  height: 240px;
+  aspect-ratio: 4 / 3;
   object-fit: cover;
+  object-position: center;
   display: block;
+  background: var(--bg-card-subtle);
 }
 
 .image-card-caption {
@@ -494,9 +498,11 @@ main {
 
 .photo-card img {
   width: 100%;
-  height: 200px;
+  aspect-ratio: 4 / 3;
   object-fit: cover;
+  object-position: center;
   display: block;
+  background: var(--bg-card-subtle);
 }
 
 .photo-card-body {
@@ -807,7 +813,8 @@ footer.site-footer {
   margin-bottom: 2rem;
 }
 
-.footer-col h4 {
+.footer-col h4,
+.footer-col .footer-h {
   font-size: 0.9rem;
   font-weight: 700;
   letter-spacing: 0.04em;
@@ -911,6 +918,12 @@ footer.site-footer {
   .two-col-images {
     grid-template-columns: 1fr;
   }
+  .page-lead-img {
+    aspect-ratio: 16 / 9;
+  }
+  .hero-bg-img {
+    object-position: 70% center;
+  }
   .footer-container {
     grid-template-columns: 1fr;
     gap: 2rem;
@@ -922,3 +935,149 @@ footer.site-footer {
     padding: 1.25rem;
   }
 }
+
+/* ===== v2.1: deep-tech look, motion, explainer, waitlist (MORP-55) ===== */
+.eyebrow {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--brand-primary);
+  margin-bottom: 0.5rem;
+}
+.hero-v2-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #7ab8ff;
+  margin-bottom: 1rem;
+}
+.body-lg {
+  font-size: 1.1rem;
+  line-height: 1.75;
+  color: var(--text-main);
+  margin-bottom: 1.25rem;
+}
+.credit {
+  display: inline;
+  font-size: 0.78rem;
+  color: var(--text-subtle);
+  margin-left: 0.35rem;
+}
+.credit a { color: inherit; text-decoration: underline; }
+
+/* Cards: lift on hover, icon and product variants */
+.card:hover { transform: translateY(-3px); }
+.card-icon .icon {
+  width: 34px; height: 34px; margin-bottom: 0.9rem;
+  fill: none; stroke: var(--brand-primary); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+}
+.card-icon .icon path[d^="M13 2"] { fill: var(--brand-light); }
+.card-product { border-top: 3px solid var(--brand-primary); }
+.tag {
+  align-self: flex-start;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background: var(--badge-bg);
+  color: var(--badge-text);
+  border-radius: 999px;
+  padding: 0.2rem 0.65rem;
+  margin-bottom: 0.85rem;
+}
+.photo-card { overflow: hidden; }
+.photo-card img { transition: transform 0.6s ease; }
+.photo-card:hover img { transform: scale(1.04); }
+
+/* Stage strip (roadmap summary / process) */
+.stage-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+.stage {
+  position: relative;
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  background: var(--bg-card);
+  padding: 1rem 1.1rem;
+  display: flex; flex-direction: column; gap: 0.35rem;
+}
+.stage-name { font-weight: 700; color: var(--text-main); line-height: 1.35; }
+.stage-state { font-family: var(--font-mono); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-subtle); }
+.stage.done { border-left: 4px solid #10b981; }
+.stage.now { border-left: 4px solid var(--brand-primary); background: var(--brand-light); }
+.stage.now .stage-state { color: var(--brand-primary); }
+
+/* Interactive explainer */
+.explainer { margin-top: 4.5rem; }
+.explainer-panel {
+  background: linear-gradient(135deg, #070b18, #14204a);
+  border-radius: 14px;
+  padding: 2rem;
+  color: #e6edff;
+  box-shadow: var(--shadow-lg);
+}
+.explainer-label { display: block; font-size: 1.05rem; margin-bottom: 0.75rem; }
+.explainer-label strong { color: #f778ba; }
+.explainer input[type="range"] { width: 100%; accent-color: #f778ba; margin-bottom: 1.5rem; }
+.bar-row { display: grid; grid-template-columns: 220px 1fr; align-items: center; gap: 1rem; margin-bottom: 0.9rem; }
+.bar-name { font-size: 0.95rem; color: #c9d6f2; }
+.bar-track { background: rgba(138, 164, 214, 0.15); border-radius: 6px; height: 26px; overflow: hidden; }
+.bar { height: 100%; border-radius: 6px; transition: width 0.35s ease; }
+.bar-clock { background: linear-gradient(90deg, #5b78b8, #8aa4d6); }
+.bar-event { background: linear-gradient(90deg, #7ab8ff, #f778ba); }
+.explainer-caption { font-size: 0.88rem; line-height: 1.6; color: #9fb2d9; margin-top: 1.25rem; }
+
+/* Waitlist band */
+.waitlist {
+  margin-top: 4.5rem;
+  border-radius: 16px;
+  background: radial-gradient(circle at 85% 20%, rgba(247, 120, 186, 0.25), transparent 45%),
+              linear-gradient(135deg, #070b18, #16244a);
+  color: #e6edff;
+  padding: 2.5rem;
+}
+.waitlist-inner { display: grid; grid-template-columns: 1.6fr 1fr; gap: 2rem; align-items: center; }
+.waitlist h2 { color: #ffffff; font-size: 1.9rem; margin-bottom: 0.75rem; }
+.waitlist p { color: #c9d6f2; line-height: 1.7; }
+.waitlist .eyebrow { color: #7ab8ff; }
+.waitlist-note { font-size: 0.85rem; color: #9fb2d9 !important; margin-top: 1rem; }
+.waitlist-cta { display: flex; flex-direction: column; gap: 1rem; }
+.waitlist-cta .btn { text-align: center; }
+.waitlist-list { list-style: none; padding: 0; margin: 0; }
+.waitlist-list li { padding: 0.45rem 0; border-bottom: 1px solid rgba(138, 164, 214, 0.2); color: #c9d6f2; }
+.waitlist-list li::before { content: "\2192"; color: #f778ba; margin-right: 0.5rem; }
+
+/* Scroll reveal (only when JS adds .js-reveal to <html>) */
+.js-reveal .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.js-reveal .reveal.in { opacity: 1; transform: none; }
+
+/* Wide diagrams stay legible on phones: scroll sideways instead of shrinking */
+@media (max-width: 640px) {
+  .page-lead-img.lead-diagram { aspect-ratio: 7 / 3; }
+  .figure-wide { overflow-x: auto; padding: 1rem; }
+  .figure-wide img { width: 680px; min-width: 680px; max-width: none; }
+  .figure-wide .figure-caption { min-width: 0; }
+  .waitlist { padding: 1.75rem 1.25rem; }
+  .waitlist-inner { grid-template-columns: 1fr; }
+  .bar-row { grid-template-columns: 1fr; gap: 0.35rem; }
+  .explainer-panel { padding: 1.4rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js-reveal .reveal { opacity: 1; transform: none; transition: none; }
+  .card, .card:hover, .photo-card img, .photo-card:hover img, .bar { transition: none; transform: none; }
+}
+
+/* Accessibility (axe, WCAG 2 AA): buttons keep a fixed blue that holds 4.5:1 with white text in both
+   themes; inline links are underlined so they don't rely on colour alone. */
+.btn-primary { background-color: #2563eb; border-color: #2563eb; color: #ffffff; }
+.btn-primary:hover { background-color: #1d4ed8; border-color: #1d4ed8; color: #ffffff; }
+main p a:not(.btn), .card p a:not(.btn), .figure-caption a { text-decoration: underline; text-underline-offset: 2px; }
+.stage.now .stage-state { color: var(--badge-text); }
