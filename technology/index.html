@@ -54,14 +54,14 @@
 
       <!-- Lead Image -->
       <div class="page-lead-figure">
-        <img src="../assets/images/neuron-network-gfp.jpg" alt="Fluorescence micrograph of cultured neurons expressing green fluorescent protein, with their connecting fibres" class="page-lead-img">
+        <img src="../assets/images/tech-neuron.svg" alt="Illustration of a spiking neuron: input events nudge the membrane potential up, it leaks back down, and when it crosses the threshold the neuron fires one output spike and resets (made-up example values)" class="page-lead-img lead-diagram">
         <div class="figure-caption">
-          A network of living neurons, labelled with a green fluorescent protein. Neurons stay quiet until their inputs integrate to threshold, then fire a brief spike.
+          MorphoNerva illustration (made-up example values): a spiking neuron adds up input events, leaks back toward rest, and fires one output spike when it crosses its threshold.
         </div>
       </div>
 
       <!-- Brains don't run on a clock -->
-      <section style="margin: 3rem 0;">
+      <section class="reveal" style="margin: 3rem 0;">
         <div class="section-header">
           <h2>Brains don't run on a clock</h2>
         </div>
@@ -71,14 +71,14 @@
       </section>
 
       <!-- Sensors can work the same way -->
-      <section style="margin: 3.5rem 0;">
+      <section class="reveal" style="margin: 3.5rem 0;">
         <div class="section-header">
           <h2>Sensors can work the same way</h2>
         </div>
-        <div class="page-lead-figure" style="margin: 1.5rem 0 1.75rem;">
-          <img src="../assets/images/event-camera-kit.jpg" alt="A commercial event-camera evaluation kit on a small tripod" class="page-lead-img">
+        <div class="figure-container figure-wide" style="margin: 1.5rem 0 1.75rem;">
+          <img src="../assets/images/tech-sensor.svg" alt="Illustration: a frame camera sends every pixel on every tick, while an event sensor sends only the pixels that change between ticks, here the edges of a moving ball (made-up example)" width="1400" height="720" loading="lazy">
           <div class="figure-caption">
-            An event camera. Each pixel reports a change in brightness the moment it happens, instead of sending whole frames on a clock.
+            MorphoNerva illustration (made-up example): for the same moving ball, a frame camera sends every pixel on every tick; an event sensor sends only the pixels whose brightness changed.
           </div>
         </div>
         <p style="font-size: 1.1rem; line-height: 1.7; color: var(--text-main);">
@@ -87,17 +87,17 @@
       </section>
 
       <!-- Why now -->
-      <section style="margin: 3.5rem 0;">
+      <section class="reveal" style="margin: 3.5rem 0;">
         <div class="section-header">
           <h2>Why now</h2>
         </div>
-        <div class="figure-container" style="margin: 1.5rem 0 1.75rem;">
+        <div class="figure-container figure-wide" style="margin: 1.5rem 0 1.75rem;">
           <picture>
             <source media="(prefers-color-scheme: dark)" srcset="../assets/images/activity-scaling-dark.svg">
-            <img src="../assets/images/activity-scaling-light.svg" alt="Illustration: energy per inference stays flat for event-driven processing as activity varies, while always-on processing scales with time" width="960" height="320">
+            <img src="../assets/images/activity-scaling-light.svg" alt="Idealized illustration of relative work as scene activity varies: always-on processing stays at a constant level, while event-driven work starts from a fixed overhead and rises with activity" width="960" height="320">
           </picture>
           <div class="figure-caption">
-            MorphoNerva illustration with synthetic example data (not measurement results): always-on processors pay for every clock tick, while event-driven processors pay only for activity.
+            MorphoNerva illustration with synthetic example data (not measurement results): idealized relative work at varying activity. Always-on processing does the same work on every tick; event-driven work starts from a fixed overhead and grows with activity, so the gap is largest when the scene is quiet.
           </div>
         </div>
         <p style="font-size: 1.1rem; line-height: 1.7; color: var(--text-main);">
@@ -106,11 +106,11 @@
       </section>
 
       <!-- One model, from laptop to chip -->
-      <section style="margin: 3.5rem 0;">
+      <section class="reveal" style="margin: 3.5rem 0;">
         <div class="section-header">
           <h2>One model, from laptop to chip</h2>
         </div>
-        <div class="figure-container">
+        <div class="figure-container figure-wide">
           <picture>
             <source media="(prefers-color-scheme: dark)" srcset="../assets/images/platform-dark.svg">
             <img src="../assets/images/platform-light.svg" alt="Platform flow: sensor data, events, spiking model, OmniSim, OmniSDK, FPGA prototype, custom silicon" width="960" height="320">
@@ -120,7 +120,7 @@
           </div>
         </div>
         <p style="font-size: 1.1rem; line-height: 1.7; color: var(--text-main);">
-          We design the models and the hardware together. A model is checked step by step against a reference, from the first simulation to the chip, so what you test is what you ship.
+          We design the models and the hardware together. Our design goal is that a model behaves the same from the first simulation to the chip; we are building step-by-step checks against a reference model to show it.
         </p>
       </section>
 

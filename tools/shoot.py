@@ -9,7 +9,11 @@ with sync_playwright() as p:
         pg = ctx.new_page()
         for path in pages:
             pg.goto(base + path, wait_until="networkidle")
-            pg.wait_for_timeout(400)
+            # scroll through the page so lazy images load and scroll-reveal sections play, as a reader would see them
+            h = pg.evaluate("document.body.scrollHeight")
+            for y in range(0, h, 500):
+                pg.evaluate(f"window.scrollTo(0,{y})"); pg.wait_for_timeout(60)
+            pg.evaluate("window.scrollTo(0,0)"); pg.wait_for_timeout(900)
             slug = path.strip("/") or "home"
             pg.screenshot(path=f"{out}/{slug}-{name}.png", full_page=True)
             # report image fit

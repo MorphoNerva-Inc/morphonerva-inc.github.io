@@ -51,10 +51,11 @@
     <div class="hero-v2-container">
       <div class="hero-v2-card">
         <h1 class="hero-v2-title">Computing that wakes up when the world changes.</h1>
-        <p class="hero-v2-subtitle">MorphoNerva builds neuromorphic chips and software for always-on sensing at the edge.</p>
+        <p class="hero-v2-eyebrow">Deep-tech R&amp;D &middot; Neuromorphic computing &middot; Edge sensing</p>
+        <p class="hero-v2-subtitle">MorphoNerva is building event-driven neuromorphic processors and the software to program them, for always-on sensing where power, heat and bandwidth are the limits.</p>
         <div class="hero-v2-actions">
           <a href="technology/index.html" class="btn btn-primary">How it works</a>
-          <a href="collaborate/index.html" class="btn btn-outline">Work with us</a>
+          <a href="#waitlist" class="btn btn-outline">Join the waitlist</a>
         </div>
       </div>
     </div>
@@ -64,164 +65,187 @@
   <main>
     <div class="container">
 
-      <!-- What We Do -->
-      <section class="what-we-do">
-        <div class="section-header" style="margin-top: 1rem;">
-          <h2>What we do</h2>
+      <!-- Why now -->
+      <section class="reveal" style="margin-top: 1rem;">
+        <div class="section-header">
+          <span class="eyebrow">Why now</span>
+          <h2>AI has an energy, memory and heat problem</h2>
+          <p>The limit on always-on intelligence is physics, not transistor count.</p>
         </div>
-        <p style="font-size: 1.15rem; line-height: 1.7; color: var(--text-main); margin-bottom: 1.25rem;">
-          Most sensors spend most of their time watching nothing happen. Conventional processors still run at full speed through all of it. That wastes power exactly where power is scarcest: on batteries, solar panels and remote equipment.
+        <p class="body-lg">
+          AI models keep growing, and so do the power, memory traffic and heat needed to run them. In a data centre that is a cost problem. At the edge (on a buoy, a turbine, a satellite or a wearable) it is a hard wall: the device has a fixed energy budget, no fan, and often no reliable link to send raw data home.
         </p>
-        <p style="font-size: 1.15rem; line-height: 1.7; color: var(--text-main); margin-bottom: 2.5rem;">
-          We design brain-inspired (neuromorphic) processors that do work only when their inputs change, together with the software to build and run models on them. Our first prototypes run on FPGAs, reprogrammable chips. Custom silicon is the goal.
+        <p class="body-lg">
+          Most of what those sensors see is uneventful: quiet rooms, healthy machines, empty skies. Conventional processors still compute on every clock tick through all of that quiet, moving redundant data through memory and dissipating heat the whole time. Doing the same work faster does not help a device whose budget is fixed. Doing less work is the lever we are pursuing.
         </p>
-
-        <!-- Three Cards -->
         <div class="grid grid-3">
-          <div class="card">
-            <h3>MorphoNerva core</h3>
-            <p>An event-driven neural processor for always-on sensing. Prototyping on FPGA now.</p>
+          <div class="card card-icon">
+            <svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>
+            <h3>Power</h3>
+            <p>Continuous sampling and dense processing drain batteries on remote and wearable devices long before anything interesting happens.</p>
           </div>
-          <div class="card">
+          <div class="card card-icon">
+            <svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><rect x="4" y="6" width="16" height="12" rx="2"/><path d="M8 6V3M12 6V3M16 6V3M8 21v-3M12 21v-3M16 21v-3"/></svg>
+            <h3>Memory</h3>
+            <p>High frame and sample rates flood memory bandwidth. Moving data often costs more than computing on it.</p>
+          </div>
+          <div class="card card-icon">
+            <svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><path d="M12 3v11"/><circle cx="12" cy="17" r="4"/><path d="M16 7h3M16 11h3"/></svg>
+            <h3>Heat</h3>
+            <p>Every wasted operation becomes heat, exactly where cooling is hardest: sealed enclosures right next to the sensor.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Interactive explainer -->
+      <section class="explainer reveal" id="explainer">
+        <div class="section-header">
+          <span class="eyebrow">Try it</span>
+          <h2>How event-driven compute saves work</h2>
+          <p>Move the slider to change how busy the scene is.</p>
+        </div>
+        <div class="explainer-panel">
+          <label for="activity" class="explainer-label">Scene activity: <strong id="activity-word">quiet</strong></label>
+          <input type="range" id="activity" min="0" max="100" value="10" aria-describedby="explainer-caption">
+          <div class="bar-row">
+            <span class="bar-name">Clock-driven processor</span>
+            <div class="bar-track"><div class="bar bar-clock" id="bar-clock" style="width: 100%;"></div></div>
+          </div>
+          <div class="bar-row">
+            <span class="bar-name">Event-driven processor</span>
+            <div class="bar-track"><div class="bar bar-event" id="bar-event" style="width: 19%;"></div></div>
+          </div>
+          <p class="explainer-caption" id="explainer-caption">
+            Idealized illustration, not a measurement. A clock-driven processor does the same work on every tick, however quiet the scene. An event-driven processor has a fixed overhead plus work that grows with the number of events, so it saves the most when the world is quiet. Real savings depend on the workload and the hardware, and we will publish them only once measured.
+          </p>
+        </div>
+      </section>
+
+      <!-- What we're building -->
+      <section class="reveal">
+        <div class="section-header">
+          <span class="eyebrow">What we're building</span>
+          <h2>Three products, one toolchain</h2>
+          <p>All three are in development. Prototyping on FPGAs, reprogrammable chips, comes first; custom silicon is the goal.</p>
+        </div>
+        <div class="grid grid-3">
+          <div class="card card-product">
+            <span class="tag">In development</span>
+            <h3>Edge accelerator core</h3>
+            <p>An event-driven digital neuromorphic processing core for always-on sensing, designed to do work when its inputs change and stay quiet when they don't. Prototype 0 is being designed and checked in simulation now.</p>
+          </div>
+          <div class="card card-product">
+            <span class="tag">In development</span>
             <h3>OmniSim</h3>
-            <p>Simulate a spiking model and see exactly what the chip will compute, before any hardware exists.</p>
+            <p>Simulation and verification for spiking models. The goal is a bit-exact reference: what you check on a laptop is what the chip computes. We are building the checks that will show it.</p>
           </div>
-          <div class="card">
+          <div class="card card-product">
+            <span class="tag">In development</span>
             <h3>OmniSDK</h3>
-            <p>Bring a model from common tools through the open NIR format and deploy it to our hardware.</p>
+            <p>A compiler and deployment toolkit that brings a model from common tools through the open <a href="https://github.com/neuromorphs/NIR" target="_blank" rel="noopener">NIR standard</a> to our hardware.</p>
           </div>
         </div>
       </section>
 
       <!-- Where It Matters -->
-      <section class="where-it-matters" style="margin-top: 4rem;">
+      <section class="where-it-matters reveal" style="margin-top: 4.5rem;">
         <div class="section-header">
-          <h2>Where it matters</h2>
-          <p>Always-on intelligence where power, thermal limits, and communication bandwidth define what is possible.</p>
+          <span class="eyebrow">Where it matters</span>
+          <h2>Always-on sensing under hard limits</h2>
+          <p>Places where power, thermal limits and communication bandwidth define what is possible.</p>
         </div>
 
         <div class="photo-grid-3">
           <div class="photo-card">
-            <img src="assets/images/wind-farm-power-county.jpg" alt="Aerial view of wind turbines in Idaho">
+            <img src="assets/images/wind-farm-power-county.jpg" alt="Aerial view of wind turbines in Idaho" loading="lazy">
             <div class="photo-card-body">
               <h3>Machines and infrastructure</h3>
-              <p>Listening for faults in pumps, fans and turbines before failure occurs.</p>
+              <p>Listening for faults in pumps, fans and turbines before they fail.</p>
             </div>
             <div class="photo-card-caption">
-              Continuous vibrational &amp; acoustic monitoring on remote assets.
+              Continuous vibration and acoustic monitoring on remote assets. <span class="credit">Photo: U.S. Department of Energy. <a href="SOURCES.md">Credits</a></span>
             </div>
           </div>
 
           <div class="photo-card">
-            <img src="assets/images/noaa-buoy-service.jpg" alt="U.S. Coast Guard crew servicing ocean weather buoy">
+            <img src="assets/images/noaa-buoy-service.jpg" alt="U.S. Coast Guard crew servicing an ocean weather buoy" loading="lazy">
             <div class="photo-card-body">
               <h3>Remote and harsh places</h3>
               <p>Ocean buoys, field stations and environmental instruments with tight power budgets.</p>
             </div>
             <div class="photo-card-caption">
-              Autonomous environmental intelligence on battery and solar budgets.
+              Environmental monitoring on battery and solar budgets. <span class="credit">Photo: U.S. Coast Guard. <a href="SOURCES.md">Credits</a></span>
             </div>
           </div>
 
           <div class="photo-card">
-            <img src="assets/images/nasa-hubble-spectrograph.jpg" alt="Engineers assembling scientific space telescope instrument">
+            <img src="assets/images/nasa-hubble-spectrograph.jpg" alt="Engineers assembling a scientific space telescope instrument" loading="lazy">
             <div class="photo-card-body">
-              <h3>Scientific payloads &amp; vision</h3>
-              <p>Reacting to motion with low latency and processing data directly next to the sensor.</p>
+              <h3>Scientific payloads and vision</h3>
+              <p>Reacting to motion with low latency and processing data right next to the sensor.</p>
             </div>
             <div class="photo-card-caption">
-              In-situ event detection for extreme power and thermal constraints.
+              Instruments where power and heat are tightly constrained. <span class="credit">Photo: NASA. <a href="SOURCES.md">Credits</a></span>
             </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- The Problem -->
-      <section style="margin-top: 4rem;">
-        <div class="section-header">
-          <h2>The problem: power, heat and memory</h2>
-          <p>Always-on intelligence is limited by physics, not by transistor counts.</p>
-        </div>
-        <p style="font-size: 1.1rem; line-height: 1.7; color: var(--text-main); margin-bottom: 1.25rem;">
-          Remote sensors, wearables, industrial monitors and scientific instruments must watch the world continuously, often on batteries or solar power and under strict thermal limits. Most of what they see is uneventful: quiet rooms, healthy machines, empty skies.
-        </p>
-        <p style="font-size: 1.1rem; line-height: 1.7; color: var(--text-main); margin-bottom: 1.25rem;">
-          Conventional processors still execute dense operations on every clock tick through all of that quiet, moving redundant data through memory and dissipating heat the whole time. Doing the same work faster does not help a device whose budget is measured in milliwatts. Doing less work is the next lever.
-        </p>
-        <div class="grid grid-2">
-          <div class="card">
-            <h3>Power</h3>
-            <p>Continuous sampling and processing drain batteries on remote and wearable devices long before anything interesting happens.</p>
-          </div>
-          <div class="card">
-            <h3>Heat and memory</h3>
-            <p>High frame and sample rates flood memory bandwidth and add latency and heat exactly where cooling is hardest: at the sensor.</p>
           </div>
         </div>
       </section>
 
       <!-- Our Approach -->
-      <section style="margin-top: 4rem;">
+      <section class="reveal" style="margin-top: 4.5rem;">
         <div class="section-header">
-          <h2>Our approach: compute only on change</h2>
+          <span class="eyebrow">Our approach</span>
+          <h2>Compute on change, verify every step</h2>
         </div>
-        <p style="font-size: 1.1rem; line-height: 1.7; color: var(--text-main); margin-bottom: 1.25rem;">
-          We build event-driven digital neuromorphic systems: processors that do work only when their inputs change, inspired by how neurons stay quiet until their inputs integrate to threshold and then fire a brief spike. Sensors such as event cameras, microphones and vibration pickups already report the world this way, as sparse streams of events.
-        </p>
-        <p style="font-size: 1.1rem; line-height: 1.7; color: var(--text-main);">
-          We co-design the complete stack &mdash; spiking neural network models, simulation toolchains and digital hardware architectures &mdash; so a model checked in simulation is exactly what the chip computes. <a href="technology/index.html">How it works</a>
-        </p>
+        <div class="grid grid-2">
+          <div>
+            <p class="body-lg">
+              We are building event-driven digital neuromorphic systems: processors designed to do work when their inputs change, inspired by how neurons stay quiet until their inputs add up to a threshold and then fire a brief spike. Sensors such as event cameras, microphones and vibration pickups can already report the world this way, as sparse streams of events.
+            </p>
+            <p class="body-lg">
+              We co-design the whole stack (spiking neural network models, simulation tools and digital hardware) with one design goal: a model checked in simulation should behave the same on the chip. Verification against a reference model at every step is how we intend to show it. <a href="technology/index.html">How it works</a>
+            </p>
+          </div>
+          <ol class="numbered-steps">
+            <li><strong>Sense.</strong> Read sensors as events: changes, not frames.</li>
+            <li><strong>Model.</strong> Train spiking networks with common tools and export them to the open NIR format.</li>
+            <li><strong>Simulate.</strong> Check the model in OmniSim against a reference.</li>
+            <li><strong>Deploy.</strong> Compile with OmniSDK to the FPGA prototype, and later to custom silicon.</li>
+          </ol>
+        </div>
       </section>
 
-      <!-- What Prototype 0 Is -->
-      <section style="margin-top: 4rem;">
+      <!-- Where we are -->
+      <section class="reveal" style="margin-top: 4.5rem;">
         <div class="section-header">
-          <h2>What Prototype 0 is</h2>
+          <span class="eyebrow">Where we are</span>
+          <h2>Prototype 0: in development</h2>
           <p>Our first digital core, now in design and simulation.</p>
         </div>
-        <p style="font-size: 1.1rem; line-height: 1.7; color: var(--text-main); margin-bottom: 1.25rem;">
-          Prototype 0 is the first MorphoNerva digital neuromorphic core: an event-driven neural processing core for always-on edge sensing. It is being designed and checked in simulation now, with formal property proofs before FPGA synthesis. Prototyping on FPGAs comes first; custom silicon is the goal.
+        <p class="body-lg">
+          Prototype 0 is the first MorphoNerva digital neuromorphic core: an event-driven neural processing core for always-on edge sensing. Design and simulation checks are underway; formal verification is planned before FPGA synthesis. Nothing has been measured on hardware yet.
         </p>
-        <ol class="numbered-steps">
-          <li>Research: models, methods and simulation tools. <strong>Done.</strong></li>
-          <li>Prototype 0: our first digital core, designed and checked in simulation. <strong>Now, in development.</strong></li>
-          <li>Prototype 1: the core running on FPGA hardware, with measured results. <strong>Planned.</strong></li>
-        </ol>
-        <p style="margin-top: 1rem;"><a href="roadmap/index.html" class="btn btn-secondary">Full roadmap</a></p>
+        <div class="stage-strip">
+          <div class="stage done"><span class="stage-name">Research foundations</span><span class="stage-state">Underway</span></div>
+          <div class="stage now"><span class="stage-name">Prototype 0: design and simulation</span><span class="stage-state">In development</span></div>
+          <div class="stage"><span class="stage-name">Prototype 1: FPGA hardware</span><span class="stage-state">Planned</span></div>
+          <div class="stage"><span class="stage-name">Pilots</span><span class="stage-state">Planned</span></div>
+          <div class="stage"><span class="stage-name">Custom silicon</span><span class="stage-state">Goal</span></div>
+        </div>
+        <p style="margin-top: 1.25rem;"><a href="roadmap/index.html" class="btn btn-secondary">Full roadmap</a></p>
       </section>
 
-      <!-- Software Stack -->
-      <section style="margin-top: 4rem;">
+      <!-- Evidence -->
+      <section class="reveal" style="margin-top: 4.5rem;">
         <div class="section-header">
-          <h2>The software stack</h2>
-          <p>From a laptop model to the chip, with no surprises.</p>
-        </div>
-        <div class="grid grid-3">
-          <div class="card">
-            <h3>OmniSim</h3>
-            <p>Simulation and numerical verification for spiking models: see exactly what the chip will compute before any hardware exists.</p>
-          </div>
-          <div class="card">
-            <h3>OmniSDK</h3>
-            <p>Compiler and deployment toolkit that brings a model from common tools through the open <a href="https://github.com/neuromorphs/NIR" target="_blank" rel="noopener">NIR standard</a> to our hardware.</p>
-          </div>
-          <div class="card">
-            <h3>Open standards</h3>
-            <p>We build on open community work: the <a href="https://github.com/neuromorphs/NIR" target="_blank" rel="noopener">NIR model standard</a> and the <a href="https://open-neuromorphic.org" target="_blank" rel="noopener">Open Neuromorphic</a> community.</p>
-          </div>
-        </div>
-      </section>
-
-      <!-- Progress, with evidence labels -->
-      <section style="margin-top: 4rem;">
-        <div class="section-header">
+          <span class="eyebrow">How we report</span>
           <h2>Progress, with evidence labels</h2>
           <p>We publish only <strong>Measured</strong> or <strong>Sourced</strong> numbers. Target and Estimated figures are never presented as results.</p>
         </div>
-        <div class="figure-container">
+        <div class="figure-container figure-wide">
           <picture>
             <source media="(prefers-color-scheme: dark)" srcset="assets/images/evidence-ladder-dark.svg">
-            <img src="assets/images/evidence-ladder-light.svg" alt="Evidence ladder: Target, Estimated, Measured, Externally verified, Sourced" width="960" height="280">
+            <img src="assets/images/evidence-ladder-light.svg" alt="Evidence ladder: Target, Estimated, Measured, Externally verified, Sourced" width="960" height="280" loading="lazy">
           </picture>
           <div class="figure-caption">
             MorphoNerva illustration: our evidence ladder. Public performance numbers start only at Measured.
@@ -234,40 +258,70 @@
         </div>
       </section>
 
-      <!-- Team and Partners -->
-      <section style="margin-top: 4rem;">
+      <!-- Partnership areas -->
+      <section class="reveal" style="margin-top: 4.5rem;">
         <div class="section-header">
-          <h2>Team and partners</h2>
-          <p>A small engineering team building a collaborative network across industry and academia.</p>
+          <span class="eyebrow">Partners</span>
+          <h2>Who we work with</h2>
+          <p>A small engineering team building a collaborative network across government, industry and academia.</p>
         </div>
-        <div class="grid grid-3">
-          <div class="card">
-            <h3>Pilot partners</h3>
-            <p>Teams with edge sensing workloads constrained by power, heat or latency. <a href="collaborate/index.html">Work with us</a></p>
+        <div class="grid grid-2">
+          <div class="card card-icon">
+            <svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6"/></svg>
+            <h3>Government and national labs</h3>
+            <p>Remote sensing, space and environmental programmes where energy and heat set the mission limits. We are a registered US small business (SAM.gov).</p>
           </div>
-          <div class="card">
+          <div class="card card-icon">
+            <svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l3 3M16 16l3 3M5 19l3-3M16 8l3-3"/></svg>
+            <h3>Industry pilots</h3>
+            <p>Teams with an edge sensing workload limited by power, heat or latency: machine monitoring, perception, instruments.</p>
+          </div>
+          <div class="card card-icon">
+            <svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><path d="M4 19V5l8 4 8-4v14l-8 4z"/></svg>
             <h3>Research collaborators</h3>
-            <p>Researchers in spiking networks, event vision and formal digital verification. <a href="research/index.html">Research</a></p>
+            <p>Spiking networks, event-based sensing and formal digital verification. <a href="research/index.html">Our research</a></p>
           </div>
-          <div class="card">
+          <div class="card card-icon">
+            <svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><path d="m8 9-4 3 4 3M16 9l4 3-4 3M13 6l-2 12"/></svg>
             <h3>Engineers and students</h3>
-            <p>Contributors in digital design, verification, compilers and FPGA bring-up. <a href="collaborate/index.html">Collaborate</a></p>
+            <p>Digital design, verification, compilers and FPGA bring-up. <a href="collaborate/index.html">Collaborate</a></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Waitlist -->
+      <section class="waitlist reveal" id="waitlist">
+        <div class="waitlist-inner">
+          <div>
+            <span class="eyebrow">Early access</span>
+            <h2>Join the waitlist</h2>
+            <p>For evaluators and design partners: preview access to OmniSim and OmniSDK as they become ready, and pilot slots for the first FPGA prototype. Tell us your sensing problem and what limits you today: power, heat, latency or bandwidth.</p>
+            <p class="waitlist-note">Interim route: our private inquiry form is being set up. Until then, reach us through our GitHub organization. GitHub posts are public, so keep a first message free of confidential details. This site itself collects no personal data.</p>
+          </div>
+          <div class="waitlist-cta">
+            <a href="https://github.com/MorphoNerva-Inc" target="_blank" rel="noopener" class="btn btn-primary">Join via GitHub</a>
+            <ul class="waitlist-list">
+              <li>OmniSim / OmniSDK preview</li>
+              <li>FPGA prototype pilots</li>
+              <li>Government and lab collaboration</li>
+            </ul>
           </div>
         </div>
       </section>
 
       <!-- About Us -->
-      <section style="margin-top: 4rem;">
+      <section class="reveal" style="margin-top: 4.5rem;">
         <div class="section-header">
-          <h2>About us</h2>
+          <span class="eyebrow">About us</span>
+          <h2>MorphoNerva, Inc.</h2>
         </div>
-        <p style="font-size: 1.1rem; line-height: 1.7; color: var(--text-main);">
-          <strong>MorphoNerva, Inc.</strong> is an engineering R&amp;D company building event-driven digital neuromorphic systems for edge, remote sensing and scientific workloads. We are a registered US small business (SAM.gov). Our mission is to make always-on intelligence practical where power, heat and latency are the physical limits: put computation directly next to the sensor, and spend energy only when the physical world changes.
+        <p class="body-lg">
+          MorphoNerva is an engineering R&amp;D company building event-driven digital neuromorphic systems for edge, remote sensing and scientific workloads. We are a registered US small business (SAM.gov). Our mission is to make always-on intelligence practical where power, heat and latency are the physical limits: put computation next to the sensor, and spend energy when the physical world changes.
         </p>
       </section>
 
       <!-- Status Band -->
-      <section class="status-banner">
+      <section class="status-banner reveal">
         <p>
           We're building our first prototype core. We'll publish performance numbers only after we've measured them on our own hardware.
         </p>
