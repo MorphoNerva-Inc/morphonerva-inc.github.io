@@ -7,8 +7,9 @@
   <title>MorphoNerva | Neuromorphic Computing for the Edge</title>
   <meta name="description" content="MorphoNerva builds neuromorphic chips and software for always-on sensing at the edge. Computing that wakes up when the world changes.">
   <link rel="stylesheet" href="assets/css/style.css">
-  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/images/favicon-192.png">
   <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
 </head>
 <body>
@@ -18,7 +19,7 @@
     <div class="nav-container">
       <a href="index.html" class="brand-link">
         <span class="logo-tile">
-          <img src="assets/images/logo-mark.png" alt="MorphoNerva logo" class="brand-logo">
+          <img src="assets/images/logo-symbol.png" alt="MorphoNerva logo" class="brand-logo">
         </span>
         <span class="brand-name">MorphoNerva</span>
       </a>
@@ -45,7 +46,8 @@
   <!-- Hero Section v2 -->
   <section class="hero-v2">
     <div class="hero-bg-wrapper">
-      <img src="assets/images/hero-events.svg" alt="Illustration of sparse spiking activity that bursts only when an input event arrives (made-up example data)" class="hero-bg-img">
+      <canvas id="hero-canvas" class="hero-canvas" role="img" aria-label="Animated illustration: bursts of sensor events flow into a grid of spiking neurons, which charge up, fire and pass spikes on, then fall quiet when the input stops (made-up example)"></canvas>
+      <noscript><img src="assets/images/hero-events.svg" alt="Illustration of sparse spiking activity that bursts only when an input event arrives (made-up example data)" class="hero-bg-img"></noscript>
       <div class="hero-scrim"></div>
     </div>
     <div class="hero-v2-container">
@@ -78,6 +80,30 @@
         <p class="body-lg">
           Most of what those sensors see is uneventful: quiet rooms, healthy machines, empty skies. A conventional always-on pipeline samples and processes at a fixed rate through all of that quiet, moving redundant data through memory and dissipating heat the whole time. Doing the same work faster does not help a device whose budget is fixed. Doing less work is the lever we are pursuing.
         </p>
+        <div class="curves-panel">
+          <svg class="curves" viewBox="0 0 960 300" role="img" aria-labelledby="curves-title curves-desc">
+            <title id="curves-title">The edge gap</title>
+            <desc id="curves-desc">Conceptual illustration with no data: the computation people want to run at the edge rises over time, while the energy and memory budget of a sealed, battery-powered device stays roughly flat. The widening gap between them is what event-driven processing aims to close.</desc>
+            <defs><linearGradient id="gapfill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f29a38" stop-opacity=".28"/><stop offset="1" stop-color="#f29a38" stop-opacity="0"/></linearGradient></defs>
+            <g stroke="#26324a" stroke-width="1">
+              <line x1="70" y1="40" x2="70" y2="250"/><line x1="70" y1="250" x2="920" y2="250"/>
+              <line x1="70" y1="190" x2="920" y2="190" stroke-dasharray="3 6"/><line x1="70" y1="130" x2="920" y2="130" stroke-dasharray="3 6"/><line x1="70" y1="70" x2="920" y2="70" stroke-dasharray="3 6"/>
+            </g>
+            <path d="M70 205 C 330 200, 560 170, 720 120 S 880 45, 920 38 L 920 196 C 700 198, 400 201, 70 205 Z" fill="url(#gapfill)" class="curve-label"/>
+            <path class="curve-path" pathLength="1" d="M70 205 C 330 200, 560 170, 720 120 S 880 45, 920 38" fill="none" stroke="#f29a38" stroke-width="3.5" stroke-linecap="round"/>
+            <path class="curve-path" pathLength="1" d="M70 205 C 300 203, 600 200, 920 196" fill="none" stroke="#4fc7cc" stroke-width="3.5" stroke-linecap="round"/>
+            <g font-family="ui-monospace, Consolas, monospace" font-size="13" class="curve-label">
+              <text x="640" y="88" fill="#f29a38">computation we want at the edge</text>
+              <text x="560" y="228" fill="#4fc7cc">energy and memory budget of the device</text>
+              <text x="760" y="160" fill="#f2c08a">the gap</text>
+            </g>
+            <g font-family="ui-monospace, Consolas, monospace" font-size="12" fill="#9fb0c8">
+              <text x="920" y="275" text-anchor="end">time &#8594;</text>
+              <text x="58" y="48" text-anchor="end" transform="rotate(-90 58 48)">relative scale, no units</text>
+            </g>
+          </svg>
+        </div>
+        <p class="curves-caption">MorphoNerva conceptual illustration, not data. Demand for on-device computation keeps rising while a sealed, battery-powered device's energy and memory budget does not. Event-driven processing aims to close the gap by doing less work, not the same work faster.</p>
         <div class="grid grid-3">
           <div class="card card-icon">
             <svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>
@@ -105,16 +131,26 @@
           <p>Move the slider to change how busy the scene is.</p>
         </div>
         <div class="explainer-panel">
+          <div class="presets" role="group" aria-label="Scene activity presets">
+            <button type="button" class="preset" data-value="5">Night watch</button>
+            <button type="button" class="preset" data-value="10">Quiet room</button>
+            <button type="button" class="preset" data-value="35">Some motion</button>
+            <button type="button" class="preset" data-value="70">Busy street</button>
+            <button type="button" class="preset" data-value="100">Everything changing</button>
+          </div>
           <label for="activity" class="explainer-label">Scene activity: <strong id="activity-word">quiet</strong></label>
           <input type="range" id="activity" min="0" max="100" value="10" aria-describedby="explainer-caption">
+          <canvas id="stream" class="stream" role="img" aria-label="Animated illustration: the top lane processes every channel at every step; the bottom lane shows only the events, which grow with scene activity"></canvas>
+          <div class="stream-legend"><span><i style="background:#5b78b8"></i>processed every step</span><span><i style="background:#f29a38"></i>event (a change)</span></div>
           <div class="bar-row">
             <span class="bar-name">Fixed-rate pipeline, always running</span>
-            <div class="bar-track"><div class="bar bar-clock" id="bar-clock" style="width: 100%;"></div></div>
+            <div class="bar-track" title="Same work every step, however quiet the scene"><div class="bar bar-clock" id="bar-clock" style="width: 100%;"></div><span class="bar-tip">same work every step</span></div>
           </div>
           <div class="bar-row">
             <span class="bar-name">Event-driven processor</span>
-            <div class="bar-track"><div class="bar bar-event" id="bar-event" style="width: 19%;"></div></div>
+            <div class="bar-track" title="Fixed overhead plus work per event"><div class="bar bar-event" id="bar-event" style="width: 19%;"></div><span class="bar-tip" id="tip-event"></span></div>
           </div>
+          <p class="ratio">Toy model: event-driven work is <strong id="ratio-value">19%</strong> of the always-running pipeline at this activity level.</p>
           <p class="explainer-caption" id="explainer-caption">
             Idealized illustration, not a measurement. The baseline is a pipeline that runs continuously at a fixed rate, so it does the same work every step however quiet the scene. (Real conventional processors can idle or skip work; this shows the always-on case.) An event-driven processor has a fixed overhead plus work that grows with the number of events, so it saves the most when the world is quiet. Real savings depend on the workload and the hardware, and we will publish them only once measured.
           </p>
@@ -242,19 +278,20 @@
           <h2>Progress, with evidence labels</h2>
           <p>We publish only <strong>Measured</strong> or <strong>Sourced</strong> numbers. Target and Estimated figures are never presented as results.</p>
         </div>
-        <div class="figure-container figure-wide">
-          <picture>
-            <source media="(prefers-color-scheme: dark)" srcset="assets/images/evidence-ladder-dark.svg">
-            <img src="assets/images/evidence-ladder-light.svg" alt="Evidence ladder: Target, Estimated, Measured, Externally verified, Sourced" width="960" height="280" loading="lazy">
-          </picture>
-          <div class="figure-caption">
-            MorphoNerva illustration: our evidence ladder. Public performance numbers start only at Measured.
+        <div class="evidence-panel" role="group" aria-label="Evidence ladder and published results">
+          <div class="evidence-head">
+            <span class="label">Published performance results</span>
+            <span class="evidence-readout">00 <small>none yet: nothing measured on hardware</small></span>
           </div>
-        </div>
-        <div class="callout">
-          <p>
-            <strong>No performance numbers are published yet.</strong> The first results will appear here once they are measured on our own hardware, each with its hardware, workload and power setup. Simulation is an internal verification signal, not a result.
-          </p>
+          <div class="rungs">
+            <div class="rung"><b>Target</b><span>A goal we state. Never shown as a result.</span></div>
+            <div class="rung"><b>Estimated</b><span>From models or simulation. Kept internal.</span></div>
+            <div class="rung pub"><b>Measured</b><span>On our own hardware, with workload and power setup stated.</span></div>
+            <div class="rung pub"><b>Verified</b><span>Reproduced by someone outside the company.</span></div>
+            <div class="rung pub"><b>Sourced</b><span>Someone else's published figure, always cited.</span></div>
+            <div class="rungs-note">public numbers start here</div>
+          </div>
+          <p class="evidence-foot">Every number we publish will carry one of these labels, plus the hardware, workload and power setup behind it. Simulation is an internal verification signal, not a result.</p>
         </div>
       </section>
 
@@ -310,14 +347,30 @@
       </section>
 
       <!-- About Us -->
-      <section class="reveal" style="margin-top: 4.5rem;">
+      <section class="reveal" id="about" style="margin-top: 4.5rem;">
         <div class="section-header">
           <span class="eyebrow">About us</span>
           <h2>MorphoNerva, Inc.</h2>
         </div>
-        <p class="body-lg">
-          MorphoNerva is an engineering R&amp;D company building event-driven digital neuromorphic systems for edge, remote sensing and scientific workloads. We are a registered US small business (SAM.gov). Our mission is to make always-on intelligence practical where power, heat and latency are the physical limits: put computation next to the sensor, and spend energy when the physical world changes.
-        </p>
+        <div class="about-grid">
+          <div>
+            <p class="about-lead">We build computing that stays quiet until the world changes, for places where power, heat and bandwidth are the limits.</p>
+            <p class="body-lg"><strong>Mission.</strong> Make always-on intelligence practical at the edge: next to the sensor, on a fixed energy budget, without a fan and often without a reliable link home.</p>
+            <p class="body-lg"><strong>Approach.</strong> We co-design event-driven digital hardware with the software to program it, and we check each step against a reference model. We report progress with evidence labels, and we publish performance only once it is measured on our own hardware.</p>
+            <p class="body-lg"><strong>What we build.</strong> An edge accelerator core (Prototype 0, now in design and simulation), OmniSim for simulation and verification, and OmniSDK for bringing models through the open NIR standard to our hardware. FPGA prototypes come first; custom silicon is the goal.</p>
+            <ul class="about-facts">
+              <li><b>Company</b><span>Engineering R&amp;D company; registered US small business (SAM.gov)</span></li>
+              <li><b>Focus</b><span>Event-driven digital neuromorphic systems for edge, remote sensing and scientific instruments</span></li>
+              <li><b>Stage</b><span>Prototype 0 in development; FPGA prototype and pilots planned</span></li>
+              <li><b>Works with</b><span>Government and national labs, industry pilots, research collaborators</span></li>
+              <li><b>Open standards</b><span>NIR (Neuromorphic Intermediate Representation); the Open Neuromorphic community</span></li>
+            </ul>
+          </div>
+          <figure class="photo-card" style="margin: 0;">
+            <img src="assets/images/cleanroom-detector-goddard.jpg" alt="Engineers in cleanroom suits mounting a small infrared detector at NASA Goddard" loading="lazy">
+            <figcaption class="photo-card-caption">Mounting an infrared detector in a NASA Goddard cleanroom: the precision hardware culture we design for. Not MorphoNerva hardware. <span class="credit">Photo: NASA/Sophia Roberts. <a href="SOURCES.md">Credits</a></span></figcaption>
+          </figure>
+        </div>
       </section>
 
       <!-- Status Band -->
