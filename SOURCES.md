@@ -23,6 +23,12 @@ The Retrieved/verified column gives the date the file was downloaded or its lice
 | `assets/images/nasa-engineers-lab.jpg` | Collaborate | A prototype laser optical module for NASA's LISA mission on a table after testing at NASA Goddard, with a vacuum chamber behind (NASA's description of `LISA_TVAC-9.jpg`) | NASA/Sophia Roberts | Public domain (U.S. government work) | Cropped to 21:9; resized | [NASA SVS image record](https://svs.gsfc.nasa.gov/14955/), via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:NASA_Tests_LISA_Development_Units_(SVS14955_-_LISA_TVAC-9).jpg) | 2026-11-28 |
 | `assets/images/mars-curiosity-remote-sensing.jpg` | Contact | The arm and remote-sensing mast of NASA's Curiosity rover during assembly at JPL, before launch | NASA/JPL-Caltech | NASA/JPL image, used under the [JPL image use policy](https://www.jpl.nasa.gov/jpl-image-use-policy/) | Cropped to 21:9; resized | [NASA photo record](https://science.nasa.gov/photojournal/arm-and-mast-of-nasa-mars-rover-curiosity/), via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Arm_and_Mast_of_NASA_Mars_Rover_Curiosity_533976main_pia13981-43_full.jpg) | 2026-11-25 |
 
+## Social card
+
+| Image | What it shows | Credit | Licence | Source |
+|---|---|---|---|---|
+| `assets/images/og-image.png` | Social sharing card: the animated profile banner as a still frame | MorphoNerva, Inc. (own artwork, no third-party content) | — | — |
+
 ## Our own figures and logo
 
 The diagrams and illustrations on this site (`*.svg`) are MorphoNerva's own work. That includes:
