@@ -2,7 +2,7 @@ import sys, asyncio
 from playwright.sync_api import sync_playwright
 base, out = sys.argv[1], sys.argv[2]
 scheme = sys.argv[3] if len(sys.argv) > 3 else "light"   # light | dark
-pages = ["", "technology/", "research/", "roadmap/", "collaborate/", "contact/"]
+pages = ["", "technology/", "research/", "roadmap/", "about/", "collaborate/", "contact/", "docs/"]
 with sync_playwright() as p:
     b = p.chromium.launch()
     for name, vp, mobile in [("desktop", {"width":1440,"height":900}, False), ("phone", {"width":390,"height":844}, True)]:
