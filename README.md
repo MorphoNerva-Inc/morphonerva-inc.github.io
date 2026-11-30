@@ -35,7 +35,7 @@ morphonerva-inc.github.io/
 ```
 
 ## Custom Domain Preparation
-When the custom domain is purchased by the founder, configure:
+When a custom domain is purchased, configure:
 1. Rename or copy `CNAME.example` to `CNAME` with the apex domain (e.g., `morphonerva.com`).
 2. Add DNS records (GitHub Pages A records for apex and CNAME for `www`).
 3. Enable "Enforce HTTPS" in repository Settings &rarr; Pages.

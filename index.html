@@ -47,7 +47,7 @@
   <section class="hero-v2">
     <div class="hero-bg-wrapper">
       <canvas id="hero-canvas" class="hero-canvas" role="img" aria-label="Animated illustration: bursts of sensor events flow into a grid of spiking neurons, which charge up, fire and pass spikes on, then fall quiet when the input stops (made-up example)"></canvas>
-      <noscript><img src="assets/images/hero-events.svg" alt="Illustration of sparse spiking activity that bursts only when an input event arrives (made-up example data)" class="hero-bg-img"></noscript>
+      <noscript><img src="assets/images/hero-events.svg" alt="Illustration of sparse spiking activity that bursts when an input event arrives (made-up example data)" class="hero-bg-img"></noscript>
       <div class="hero-scrim"></div>
     </div>
     <div class="hero-v2-container">
@@ -148,11 +148,10 @@
           </div>
           <div class="bar-row">
             <span class="bar-name">Event-driven processor</span>
-            <div class="bar-track" title="Fixed overhead plus work per event"><div class="bar bar-event" id="bar-event" style="width: 19%;"></div><span class="bar-tip" id="tip-event"></span></div>
+            <div class="bar-track" title="Fixed overhead plus work per event"><div class="bar bar-event" id="bar-event" style="width: 19%;"></div><span class="bar-tip">fixed overhead plus work per event</span></div>
           </div>
-          <p class="ratio">Toy model: event-driven work is <strong id="ratio-value">19%</strong> of the always-running pipeline at this activity level.</p>
           <p class="explainer-caption" id="explainer-caption">
-            Idealized illustration, not a measurement. The baseline is a pipeline that runs continuously at a fixed rate, so it does the same work every step however quiet the scene. (Real conventional processors can idle or skip work; this shows the always-on case.) An event-driven processor has a fixed overhead plus work that grows with the number of events, so it saves the most when the world is quiet. Real savings depend on the workload and the hardware, and we will publish them only once measured.
+            Qualitative illustration of an idealized model, not a measurement; bar lengths show the trend only. The baseline is a pipeline that runs continuously at a fixed rate, so it does the same work every step however quiet the scene. (Real conventional processors can idle or skip work; this shows the always-on case.) An event-driven processor has a fixed overhead plus work that grows with the number of events, so it saves the most when the world is quiet. Real savings depend on the workload and the hardware, and we will publish them only once measured.
           </p>
         </div>
       </section>
@@ -354,7 +353,7 @@
         </div>
         <div class="about-grid">
           <div>
-            <p class="about-lead">We build computing that stays quiet until the world changes, for places where power, heat and bandwidth are the limits.</p>
+            <p class="about-lead">We are developing computing designed to stay quiet until the world changes, for places where power, heat and bandwidth are the limits.</p>
             <p class="body-lg"><strong>Mission.</strong> Make always-on intelligence practical at the edge: next to the sensor, on a fixed energy budget, without a fan and often without a reliable link home.</p>
             <p class="body-lg"><strong>Approach.</strong> We co-design event-driven digital hardware with the software to program it, and we check each step against a reference model. We report progress with evidence labels, and we publish performance only once it is measured on our own hardware.</p>
             <p class="body-lg"><strong>What we build.</strong> An edge accelerator core (Prototype 0, now in design and simulation), OmniSim for simulation and verification, and OmniSDK for bringing models through the open NIR standard to our hardware. FPGA prototypes come first; custom silicon is the goal.</p>
@@ -367,8 +366,8 @@
             </ul>
           </div>
           <figure class="photo-card" style="margin: 0;">
-            <img src="assets/images/cleanroom-detector-goddard.jpg" alt="Engineers in cleanroom suits mounting a small infrared detector at NASA Goddard" loading="lazy">
-            <figcaption class="photo-card-caption">Mounting an infrared detector in a NASA Goddard cleanroom: the precision hardware culture we design for. Not MorphoNerva hardware. <span class="credit">Photo: NASA/Sophia Roberts. <a href="SOURCES.md">Credits</a></span></figcaption>
+            <img src="assets/images/flight-detector-goddard.jpg" alt="A small infrared detector on a copper mount on a lab bench, with a gloved hand beside it" loading="lazy">
+            <figcaption class="photo-card-caption">A space-flight infrared detector on a NASA Goddard lab bench: the precision hardware culture we design for. Not MorphoNerva hardware; no NASA affiliation or endorsement is implied. <span class="credit">Photo: NASA/Sophia Roberts. <a href="SOURCES.md">Credits</a></span></figcaption>
           </figure>
         </div>
       </section>

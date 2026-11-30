@@ -936,7 +936,7 @@ footer.site-footer {
   }
 }
 
-/* ===== v2.1: deep-tech look, motion, explainer, waitlist (MORP-55) ===== */
+/* ===== v2.1: deep-tech look, motion, explainer, waitlist ===== */
 .eyebrow {
   display: inline-block;
   font-family: var(--font-mono);
@@ -1083,7 +1083,7 @@ main p a:not(.btn), .card p a:not(.btn), .figure-caption a { text-decoration: un
 .stage.now .stage-state { color: var(--badge-text); }
 
 /* =====================================================================
-   v2.3 identity (MORP-55): "lab notebook": warm paper, ink, deep teal,
+   v2.3 identity: "lab notebook": warm paper, ink, deep teal,
    amber signal accent for spikes and events, serif display headings.
    ===================================================================== */
 :root {
@@ -1246,8 +1246,6 @@ main p a:not(.btn), .card p a:not(.btn), .figure-caption a { text-decoration: un
 .bar-row:hover .bar-tip, .bar-row:focus-within .bar-tip { opacity: 1; }
 .bar-clock { background: repeating-linear-gradient(90deg, #5b78b8 0 10px, #4a649c 10px 12px); }
 .bar-event { background: linear-gradient(90deg, #4fc7cc, var(--signal-bright)); }
-.ratio { font-family: var(--font-mono); font-size: .9rem; color: #c9d6f2; margin-top: .25rem; }
-.ratio strong { color: var(--signal-bright); font-size: 1.15rem; }
 .explainer input[type="range"] { accent-color: var(--signal-bright); }
 .explainer-label strong { color: var(--signal-bright); }
 

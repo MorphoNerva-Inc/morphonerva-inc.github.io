@@ -90,7 +90,7 @@
   }
 })();
 
-// v2.3 (MORP-55): hero canvas and explainer stream. Illustrations of public concepts only:
+// Hero canvas and explainer stream. Illustrations of public concepts only:
 // made-up events and a textbook integrate-and-fire rule, not a model of MorphoNerva hardware.
 (function() {
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -228,14 +228,8 @@
   const stream = document.getElementById('stream');
   if (slider) {
     const presets = document.querySelectorAll('.preset');
-    const ratio = document.getElementById('ratio-value');
-    const tipE = document.getElementById('tip-event');
-    const OVERHEAD = 10;
     const sync = () => {
       const a = Number(slider.value);
-      const work = OVERHEAD + (100 - OVERHEAD) * a / 100;
-      if (ratio) ratio.textContent = Math.round(work) + '%';
-      if (tipE) tipE.textContent = 'toy model: ' + Math.round(work) + '% of the fixed-rate work';
       presets.forEach((b) => b.setAttribute('aria-pressed', String(Math.abs(Number(b.dataset.value) - a) < 3)));
     };
     presets.forEach((b) => b.addEventListener('click', () => {
