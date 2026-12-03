@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, useCallback } from 'react';
 import * as d3 from 'd3';
+import 'd3-transition';
 
 function useReducedMotion() {
   const [reduced, setReduced] = useState(false);
