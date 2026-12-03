@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import MotionProvider from '../components/MotionProvider.tsx';
 
 interface Props {
   title: string;
@@ -83,6 +84,7 @@ const navItems = [
   </script>
 </head>
 <body>
+  <MotionProvider client:load />
   <a href="#main-content" class="skip-link">Skip to content</a>
 
   <header class="site-header">
