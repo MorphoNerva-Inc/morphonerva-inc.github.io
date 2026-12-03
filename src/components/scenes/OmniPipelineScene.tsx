@@ -3,6 +3,7 @@ import { Canvas, useFrame } from '@react-three/fiber';
 import { Html } from '@react-three/drei';
 import { Bloom, EffectComposer, Vignette } from '@react-three/postprocessing';
 import * as THREE from 'three';
+import { useMotionFocus } from '../../lib/motionFocus';
 
 /*
  * OmniPipelineScene — Website v3.1.
@@ -221,7 +222,9 @@ export default function OmniPipelineScene() {
   const sim = useMemo<PipeSim>(() => ({ packets: [], time: 0, paused: false }), []);
   const wrapRef = useRef<HTMLDivElement>(null);
   const tourT = useRef(0.5);
-  const [visible, setVisible] = useState(true);
+  const visible = useMotionFocus(wrapRef);
+  // Mobile budget: capped DPR and no post-processing on small or touch screens.
+  const [lite, setLite] = useState(false);
   const [running, setRunning] = useState(true);
   const [reducedMotion, setReducedMotion] = useState(false);
   const [selected, setSelected] = useState<number | null>(null);
@@ -256,11 +259,7 @@ export default function OmniPipelineScene() {
   }, []);
 
   useEffect(() => {
-    const el = wrapRef.current;
-    if (!el || typeof IntersectionObserver === 'undefined') return;
-    const io = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting), { threshold: 0.05 });
-    io.observe(el);
-    return () => io.disconnect();
+    setLite(window.matchMedia('(max-width: 820px), (pointer: coarse)').matches);
   }, []);
 
   const animate = visible && running && !reducedMotion;
@@ -285,7 +284,7 @@ export default function OmniPipelineScene() {
         }}
       >
         <Canvas
-          dpr={[1, 1.5]}
+          dpr={[1, lite ? 1.25 : 1.5]}
           camera={{ position: [0, 5.2, 9.5], fov: 42 }}
           gl={{ antialias: true, powerPreference: 'high-performance' }}
           frameloop={animate ? 'always' : 'never'}
@@ -300,10 +299,12 @@ export default function OmniPipelineScene() {
           <pointLight position={[0, 5, -6]} intensity={14} color="#38bdf8" />
           <Stations sim={sim} selected={selected} onSelect={setSelected} />
           <PipeCamera sim={sim} selected={selected} tourT={tourT} />
-          <EffectComposer multisampling={0}>
-            <Bloom intensity={1.0} luminanceThreshold={0.5} luminanceSmoothing={0.25} mipmapBlur />
-            <Vignette eskil={false} offset={0.22} darkness={0.78} />
-          </EffectComposer>
+          {lite ? null : (
+            <EffectComposer multisampling={0}>
+              <Bloom intensity={1.0} luminanceThreshold={0.5} luminanceSmoothing={0.25} mipmapBlur />
+              <Vignette eskil={false} offset={0.22} darkness={0.78} />
+            </EffectComposer>
+          )}
         </Canvas>
       </div>
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem', marginTop: '0.9rem' }} role="group" aria-label="Pipeline stages">

@@ -1,6 +1,7 @@
 import { Canvas, useFrame } from '@react-three/fiber';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
+import { useMotionFocus } from '../../lib/motionFocus';
 
 /*
  * NeuronSpikeScene — Website v3.1.
@@ -278,7 +279,7 @@ export default function NeuronSpikeScene() {
   const readout = useRef<HTMLParagraphElement | null>(null);
   const sim = useMemo(createSim, []);
   const [running, setRunning] = useState(true);
-  const [visible, setVisible] = useState(false);
+  const visible = useMotionFocus(root);
   const [reduced, setReduced] = useState(false);
   const [webgl, setWebgl] = useState(true);
   const [threshold, setThreshold] = useState(1);
@@ -294,15 +295,12 @@ export default function NeuronSpikeScene() {
     setReduced(mq.matches);
     setWebgl(hasWebGL());
     if (mq.matches) setRunning(false);
-    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting), { threshold: 0.01 });
-    observer.observe(rootEl);
     const onPreference = (event: MediaQueryListEvent) => {
       setReduced(event.matches);
       setRunning(!event.matches);
     };
     mq.addEventListener('change', onPreference);
     return () => {
-      observer.disconnect();
       mq.removeEventListener('change', onPreference);
     };
   }, []);
