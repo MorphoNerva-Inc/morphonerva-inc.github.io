@@ -1,0 +1,43 @@
+{
+  "brand": "MorphoNerva, Inc.",
+  "version": "3.0.0",
+  "palette": {
+    "light": {
+      "bg": "#f6f8fb",
+      "surface": "#ffffff",
+      "surfaceSubtle": "#edf2f7",
+      "border": "#d8e1ec",
+      "text": "#0b1324",
+      "textMuted": "#42526b",
+      "accentPrimary": "#0369a1",
+      "accentHover": "#075985",
+      "accentTeal": "#0f766e",
+      "accentViolet": "#5b21b6",
+      "signalAmber": "#b45309"
+    },
+    "dark": {
+      "bg": "#070b14",
+      "surface": "#0e1525",
+      "surfaceSubtle": "#162138",
+      "border": "#1f2e4a",
+      "text": "#eef3f9",
+      "textMuted": "#9fb0ca",
+      "accentPrimary": "#0284c7",
+      "accentHover": "#0369a1",
+      "accentTextHighlight": "#38bdf8",
+      "accentTeal": "#2dd4bf",
+      "accentViolet": "#a78bfa",
+      "signalAmber": "#f59e0b"
+    }
+  },
+  "typography": {
+    "display": "'Space Grotesk', system-ui, -apple-system, sans-serif",
+    "sans": "'Inter', system-ui, -apple-system, sans-serif",
+    "mono": "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace"
+  },
+  "motion": {
+    "durationHoverMs": 180,
+    "durationTransitionMs": 260,
+    "reducedMotionPolicy": "Static poster fallback; zero essential content hidden at opacity 0."
+  }
+}

@@ -1,0 +1,45 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+<BaseLayout
+  title="Contact · MorphoNerva"
+  description="How to reach MorphoNerva, Inc. about pilots, research collaboration or security issues."
+  canonicalPath="/contact/"
+  activeNav="contact"
+>
+  <section class="container">
+    <div class="page-header">
+      <div class="eyebrow">Contact</div>
+      <h1>Contact</h1>
+      <p class="lead">The fastest route is the collaboration form.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container split-grid">
+      <div class="instrument-panel">
+        <div class="panel-head">
+          <span>COLLABORATION &amp; ENQUIRIES</span>
+          <span class="evidence-tag">active</span>
+        </div>
+        <p class="prose" style="margin-bottom: 1rem;">
+          MorphoNerva, Inc. · Registered US small business (SAM.gov) · GitHub: MorphoNerva-Inc.
+        </p>
+        <div class="cta-row">
+          <a href="https://github.com/MorphoNerva-Inc/.github/issues/new?template=collaboration.yml" class="btn-primary">Tell us your sensing problem</a>
+          <a href="https://github.com/MorphoNerva-Inc/.github/blob/main/SECURITY.md" class="btn-secondary">Security policy</a>
+        </div>
+      </div>
+
+      <div class="instrument-panel">
+        <div class="panel-head">
+          <span>PRIVACY NOTICE</span>
+          <span class="evidence-tag">static hosting</span>
+        </div>
+        <p style="font-size: 0.92rem; color: var(--text-muted);">
+          There is no inquiry form on these pages, no analytics, and no tracking cookies. This site is hosted on GitHub Pages, which logs visitor IP addresses for security under GitHub's privacy statement.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

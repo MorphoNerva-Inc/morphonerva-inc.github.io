@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 108" role="img" aria-label="MorphoNerva">
+  <g transform="translate(8,8) scale(0.18)">
+  <defs>
+    <linearGradient id="g-blue" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f3d7a"/>
+      <stop offset="100%" stop-color="#2563eb"/>
+    </linearGradient>
+    <linearGradient id="g-teal" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0f766e"/>
+      <stop offset="100%" stop-color="#14b8a6"/>
+    </linearGradient>
+    <linearGradient id="g-violet" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3730a3"/>
+      <stop offset="100%" stop-color="#7c3aed"/>
+    </linearGradient>
+    <linearGradient id="g-soma" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#14b8a6"/>
+      <stop offset="100%" stop-color="#2563eb"/>
+    </linearGradient>
+  </defs>
+  <path d="M 310.58,65.67 A 198 198 0 0 1 452.92,276.70" fill="none" stroke="#2563eb" stroke-width="4.5" stroke-linecap="round" opacity="0.85"/>
+  <circle cx="420.15" cy="145.28" r="9" fill="#2563eb"/>
+  <path d="M 393.54,398.43 A 198 198 0 0 1 139.62,416.19" fill="none" stroke="#7c3aed" stroke-width="4.5" stroke-linecap="round" opacity="0.85"/>
+  <circle cx="269.81" cy="453.52" r="9" fill="#7c3aed"/>
+  <path d="M 63.88,303.90 A 198 198 0 0 1 175.47,75.12" fill="none" stroke="#0d9488" stroke-width="4.5" stroke-linecap="round" opacity="0.85"/>
+  <circle cx="78.04" cy="169.20" r="9" fill="#0d9488"/>
+  <path d="M 138.00,232.00 A 118 118 0 1 1 342.00,244.00 A 86 86 0 1 0 138.00,232.00 Z" fill="url(#g-blue)"/>
+  <circle cx="221.96" cy="62.98" r="18" fill="url(#g-blue)"/>
+  <path d="M 335.78,165.81 A 118 118 0 1 1 223.39,336.48 A 86 86 0 1 0 335.78,165.81 Z" fill="url(#g-violet)"/>
+  <circle cx="440.18" cy="323.04" r="18" fill="url(#g-violet)"/>
+  <path d="M 294.22,370.19 A 118 118 0 1 1 202.61,187.52 A 86 86 0 1 0 294.22,370.19 Z" fill="url(#g-teal)"/>
+  <circle cx="105.86" cy="381.99" r="18" fill="url(#g-teal)"/>
+  <line x1="256" y1="256" x2="304.50" y2="228.00" stroke="#2563eb" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="304.50" cy="228.00" r="6.5" fill="#2563eb"/>
+  <line x1="256" y1="256" x2="283.09" y2="221.33" stroke="#2563eb" stroke-width="3.2" stroke-linecap="round" opacity="0.85"/>
+  <circle cx="283.09" cy="221.33" r="4.5" fill="#2563eb"/>
+  <line x1="256" y1="256" x2="299.57" y2="249.88" stroke="#2563eb" stroke-width="3.2" stroke-linecap="round" opacity="0.85"/>
+  <circle cx="299.57" cy="249.88" r="4.5" fill="#2563eb"/>
+  <line x1="256" y1="256" x2="256.00" y2="312.00" stroke="#7c3aed" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="256.00" cy="312.00" r="6.5" fill="#7c3aed"/>
+  <line x1="256" y1="256" x2="272.48" y2="296.80" stroke="#7c3aed" stroke-width="3.2" stroke-linecap="round" opacity="0.85"/>
+  <circle cx="272.48" cy="296.80" r="4.5" fill="#7c3aed"/>
+  <line x1="256" y1="256" x2="239.52" y2="296.80" stroke="#7c3aed" stroke-width="3.2" stroke-linecap="round" opacity="0.85"/>
+  <circle cx="239.52" cy="296.80" r="4.5" fill="#7c3aed"/>
+  <line x1="256" y1="256" x2="207.50" y2="228.00" stroke="#0d9488" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="207.50" cy="228.00" r="6.5" fill="#0d9488"/>
+  <line x1="256" y1="256" x2="212.43" y2="249.88" stroke="#0d9488" stroke-width="3.2" stroke-linecap="round" opacity="0.85"/>
+  <circle cx="212.43" cy="249.88" r="4.5" fill="#0d9488"/>
+  <line x1="256" y1="256" x2="228.91" y2="221.33" stroke="#0d9488" stroke-width="3.2" stroke-linecap="round" opacity="0.85"/>
+  <circle cx="228.91" cy="221.33" r="4.5" fill="#0d9488"/>
+  <circle cx="256" cy="256" r="16" fill="url(#g-soma)"/>
+</g>
+
+  <text x="116" y="70" font-family="'Space Grotesk','Inter',system-ui,-apple-system,sans-serif" font-size="48" font-weight="700" letter-spacing="-0.03em" fill="#0f172a">Morpho<tspan fill="#2563eb">Nerva</tspan></text>
+</svg>

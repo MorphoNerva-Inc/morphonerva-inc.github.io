@@ -1,0 +1,72 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { LifNeuronExplorer, EventSensorCompare } from '../../components/TechExplainers.tsx';
+---
+<BaseLayout
+  title="How it works · MorphoNerva"
+  description="Why event-driven, brain-inspired computing suits always-on sensors, and how our models and hardware are designed together."
+  canonicalPath="/technology/"
+  activeNav="technology"
+>
+  <section class="container">
+    <div class="page-header">
+      <div class="eyebrow">Technology</div>
+      <h1>How it works</h1>
+      <p class="lead">Processing only when something changes: biological principles in digital silicon, paired with a unified simulation and deployment flow.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container split-grid">
+      <div>
+        <h2>Brains don't run on a clock</h2>
+        <p class="prose">
+          A biological neuron collects signals from thousands of others and fires only when enough arrive. Between spikes it uses very little energy.
+        </p>
+        <p class="prose">
+          A spiking neural network (SNN) adapts this principle to digital hardware: each artificial neuron integrates incoming events, leaks back toward rest over time, and emits a spike only when its membrane potential crosses threshold.
+        </p>
+      </div>
+      <LifNeuronExplorer client:visible />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container split-grid">
+      <div>
+        <h2>Sensors can work the same way</h2>
+        <p class="prose">
+          Conventional frame cameras and ADCs transmit every sample on every tick, even when a scene is completely static. Event-based sensors emit packets only where brightness or signal amplitude changes.
+        </p>
+        <p class="prose">
+          Pairing sparse sensors with an event-driven processor keeps memory traffic and dynamic power proportional to real-world activity.
+        </p>
+      </div>
+      <EventSensorCompare client:visible />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="eyebrow">Toolchain Workflow</div>
+      <h2 style="font-size: 1.75rem; margin-bottom: 1rem;">From training framework to hardware target</h2>
+      <p class="prose" style="margin-bottom: 1.5rem;">
+        OmniSim and OmniSDK connect standard spiking neural network frameworks to our digital core through an open intermediate representation.
+      </p>
+      <div class="pillar-list">
+        <div class="pillar-item">
+          <h3>1. Train &amp; Export (NIR)</h3>
+          <p>Author and train models in standard Python frameworks and export via the open Neuromorphic Intermediate Representation (NIR).</p>
+        </div>
+        <div class="pillar-item">
+          <h3>2. Compile &amp; Simulate (OmniSim)</h3>
+          <p>Map models with OmniSDK and validate quantized, fixed-point behavior in OmniSim before hardware synthesis.</p>
+        </div>
+        <div class="pillar-item">
+          <h3>3. Deploy &amp; Extend</h3>
+          <p>Target the MorphoNerva neuromorphic core first (FPGA prototyping next), with heterogeneous host-accelerator extensibility on the roadmap.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

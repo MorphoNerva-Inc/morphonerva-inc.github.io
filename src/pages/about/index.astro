@@ -1,0 +1,47 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+<BaseLayout
+  title="About · MorphoNerva"
+  description="MorphoNerva, Inc. is a US engineering R&D company building neuromorphic computing for edge and scientific sensing."
+  canonicalPath="/about/"
+  activeNav="about"
+>
+  <section class="container">
+    <div class="page-header">
+      <div class="eyebrow">Company</div>
+      <h1>About MorphoNerva</h1>
+      <p class="lead">An engineering R&amp;D company building neuromorphic computing for always-on sensing at the edge.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container split-grid">
+      <div>
+        <h2>Approach</h2>
+        <p class="prose">
+          Make always-on intelligence practical next to the sensor: on a fixed energy budget, without a fan, and often without a reliable link home.
+        </p>
+        <p class="prose">
+          We design event-driven hardware together with the software to program it, check each step against a reference model, and publish performance only once it is measured on our own hardware.
+        </p>
+        <p class="prose">
+          Neuromorphic first; designed so other processors can work alongside the core later.
+        </p>
+      </div>
+      <div class="instrument-panel">
+        <div class="panel-head">
+          <span>COMPANY FACTS</span>
+          <span class="evidence-tag">public</span>
+        </div>
+        <ul style="list-style: none; display: grid; gap: 0.65rem; font-size: 0.92rem; color: var(--text-muted);">
+          <li><strong>Company:</strong> MorphoNerva, Inc. (registered US small business, SAM.gov)</li>
+          <li><strong>Focus:</strong> Event-driven digital neuromorphic systems for edge, remote and scientific sensing</li>
+          <li><strong>Stage:</strong> Prototype 0 in development. FPGA prototype next; pilots planned</li>
+          <li><strong>Who we want to work with:</strong> Government programmes and labs, industry pilots, research collaborators</li>
+          <li><strong>Open standards:</strong> NIR (Neuromorphic Intermediate Representation); we follow the Open Neuromorphic community</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,89 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+<BaseLayout
+  title="Research · MorphoNerva"
+  description="The questions we work on in neuromorphic computing, how we run experiments, and public reading to get started."
+  canonicalPath="/research/"
+  activeNav="research"
+>
+  <section class="container">
+    <div class="page-header">
+      <div class="eyebrow">Research &amp; Evidence Standards</div>
+      <h1>Research</h1>
+      <p class="lead">Every result we publish carries an explicit evidence tier so engineers and partners can distinguish simulation from measured silicon.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2 style="font-size: 1.65rem; margin-bottom: 1rem;">Evidence Ladder</h2>
+      <p class="prose" style="margin-bottom: 1.5rem;">
+        We never blend simulation estimates with physical hardware measurements. Until our FPGA and silicon bring-up runs complete, all public figures remain scoped to design and simulation.
+      </p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Evidence ladder">
+        <table>
+          <thead>
+            <tr>
+              <th>Tier</th>
+              <th>Meaning</th>
+              <th>Current Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="evidence-tag">hypothesis</span></td>
+              <td>Analytical or calibrated cost model prior to RTL synthesis.</td>
+              <td>Used internally for architecture exploration.</td>
+            </tr>
+            <tr>
+              <td><span class="evidence-tag">simulated</span></td>
+              <td>Deterministic software/RTL simulation on fixed seeds and public benchmarks.</td>
+              <td>Active in Prototype 0 verification.</td>
+            </tr>
+            <tr>
+              <td><span class="evidence-tag">formally-proved</span></td>
+              <td>Bounded or unbounded formal property checks on RTL interfaces.</td>
+              <td>Planned for the product core (not yet started).</td>
+            </tr>
+            <tr>
+              <td><span class="evidence-tag">synthesized-estimate</span></td>
+              <td>Post-synthesis area and timing estimates from EDA tools.</td>
+              <td>In progress for target FPGA families.</td>
+            </tr>
+            <tr>
+              <td><span class="evidence-tag">implemented</span></td>
+              <td>Vendor place-and-route bitstream on a selected FPGA device.</td>
+              <td>Upcoming milestone (no board results published yet).</td>
+            </tr>
+            <tr>
+              <td><span class="evidence-tag">measured</span></td>
+              <td>Physical board or silicon power and latency measured on lab instruments.</td>
+              <td>Future milestone (no measured claims published yet).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2 style="font-size: 1.65rem; margin-bottom: 1rem;">Core Research Questions</h2>
+      <div class="pillar-list">
+        <div class="pillar-item">
+          <h3>Exact Numeric Contracts</h3>
+          <p>Keeping software reference simulation and fixed-point digital hardware aligned without silent quantization drift.</p>
+        </div>
+        <div class="pillar-item">
+          <h3>Sparse Activity Routing</h3>
+          <p>Ensuring hardware work and memory traffic scale down cleanly when sensor streams are mostly quiet.</p>
+        </div>
+        <div class="pillar-item">
+          <h3>Open Interchange</h3>
+          <p>Using the open NIR ecosystem so researchers can port spiking models without vendor lock-in.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

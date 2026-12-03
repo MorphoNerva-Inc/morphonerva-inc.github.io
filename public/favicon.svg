@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="MorphoNerva icon">
+  <path d="M 138.00,232.00 A 118 118 0 1 1 342.00,244.00 A 86 86 0 1 0 138.00,232.00 Z" fill="#2563eb" stroke="#2563eb" stroke-width="14" stroke-linejoin="round"/>
+  <path d="M 335.78,165.81 A 118 118 0 1 1 223.39,336.48 A 86 86 0 1 0 335.78,165.81 Z" fill="#6d28d9" stroke="#6d28d9" stroke-width="14" stroke-linejoin="round"/>
+  <path d="M 294.22,370.19 A 118 118 0 1 1 202.61,187.52 A 86 86 0 1 0 294.22,370.19 Z" fill="#0d9488" stroke="#0d9488" stroke-width="14" stroke-linejoin="round"/>
+  <circle cx="256" cy="256" r="36" fill="#0ea5e9"/>
+</svg>

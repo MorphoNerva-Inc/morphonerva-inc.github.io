@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout
+  title="Page not found · MorphoNerva"
+  description="The requested page could not be found."
+  canonicalPath="/404.html"
+  activeNav="home"
+  is404={true}
+>
+  <section class="container">
+    <div class="page-header">
+      <div class="eyebrow">404</div>
+      <h1>Page not found</h1>
+      <p class="lead">The route you requested does not exist on this site.</p>
+      <div style="margin-top: 1.5rem;">
+        <a href="/index.html" class="btn-primary">Return home</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
