@@ -1,8 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
+import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { Html } from '@react-three/drei';
 import { Bloom, EffectComposer, Vignette } from '@react-three/postprocessing';
 import * as THREE from 'three';
+import { useMotionFocus } from '../../lib/motionFocus';
 
 /*
  * OmniPipelineScene — Website v3.1.
@@ -217,14 +218,37 @@ function PipeCamera({
   return null;
 }
 
+/** True when the browser can create a WebGL context. */
+function hasWebGL() {
+  try {
+    const c = document.createElement('canvas');
+    return !!(c.getContext('webgl2') || c.getContext('webgl'));
+  } catch {
+    return false;
+  }
+}
+
+/** Requests one frame when `token` changes, so a paused (on-demand) canvas stays in sync. */
+function RenderOnChange({ token }: { token: string }) {
+  const invalidate = useThree((state) => state.invalidate);
+  useEffect(() => { invalidate(); }, [token, invalidate]);
+  return null;
+}
+
 export default function OmniPipelineScene() {
   const sim = useMemo<PipeSim>(() => ({ packets: [], time: 0, paused: false }), []);
   const wrapRef = useRef<HTMLDivElement>(null);
   const tourT = useRef(0.5);
-  const [visible, setVisible] = useState(true);
+  const visible = useMotionFocus(wrapRef);
+  // Mobile budget: capped DPR and no post-processing on small or touch screens.
+  const [lite, setLite] = useState(false);
   const [running, setRunning] = useState(true);
   const [reducedMotion, setReducedMotion] = useState(false);
   const [selected, setSelected] = useState<number | null>(null);
+  // null until mounted: the canvas is only created once WebGL is known to work.
+  const [webgl, setWebgl] = useState<boolean | null>(null);
+
+  useEffect(() => { setWebgl(hasWebGL()); }, []);
 
   useEffect(() => {
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -256,11 +280,7 @@ export default function OmniPipelineScene() {
   }, []);
 
   useEffect(() => {
-    const el = wrapRef.current;
-    if (!el || typeof IntersectionObserver === 'undefined') return;
-    const io = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting), { threshold: 0.05 });
-    io.observe(el);
-    return () => io.disconnect();
+    setLite(window.matchMedia('(max-width: 820px), (pointer: coarse)').matches);
   }, []);
 
   const animate = visible && running && !reducedMotion;
@@ -284,11 +304,12 @@ export default function OmniPipelineScene() {
           background: 'radial-gradient(120% 90% at 50% 10%, #0b1526 0%, #05080f 70%)',
         }}
       >
+        {webgl ? (
         <Canvas
-          dpr={[1, 1.5]}
+          dpr={[1, lite ? 1.25 : 1.5]}
           camera={{ position: [0, 5.2, 9.5], fov: 42 }}
           gl={{ antialias: true, powerPreference: 'high-performance' }}
-          frameloop={animate ? 'always' : 'never'}
+          frameloop={animate ? 'always' : 'demand'}
           role="img"
           aria-label="Block-level illustration of the model to NIR to compiler to core pipeline"
           style={{ width: '100%', height: 'min(58vw, 400px)', display: 'block' }}
@@ -300,11 +321,23 @@ export default function OmniPipelineScene() {
           <pointLight position={[0, 5, -6]} intensity={14} color="#38bdf8" />
           <Stations sim={sim} selected={selected} onSelect={setSelected} />
           <PipeCamera sim={sim} selected={selected} tourT={tourT} />
-          <EffectComposer multisampling={0}>
-            <Bloom intensity={1.0} luminanceThreshold={0.5} luminanceSmoothing={0.25} mipmapBlur />
-            <Vignette eskil={false} offset={0.22} darkness={0.78} />
-          </EffectComposer>
+          <RenderOnChange token={`${selected}:${running}:${reducedMotion}`} />
+          {lite ? null : (
+            <EffectComposer multisampling={0}>
+              <Bloom intensity={1.0} luminanceThreshold={0.5} luminanceSmoothing={0.25} mipmapBlur />
+              <Vignette eskil={false} offset={0.22} darkness={0.78} />
+            </EffectComposer>
+          )}
         </Canvas>
+        ) : (
+          <div style={{ height: 'min(58vw, 400px)', display: 'grid', placeItems: 'center', padding: '1rem' }}>
+            {webgl === false && (
+              <p className="figure-caption" style={{ margin: 0, textAlign: 'center' }}>
+                3D view unavailable in this browser. The four stages are described below.
+              </p>
+            )}
+          </div>
+        )}
       </div>
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem', marginTop: '0.9rem' }} role="group" aria-label="Pipeline stages">
         <button
