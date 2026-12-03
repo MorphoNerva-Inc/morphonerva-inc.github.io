@@ -156,3 +156,14 @@
   background: linear-gradient(90deg, rgba(6, 8, 12, 0.82) 0%, rgba(6, 8, 12, 0.35) 38%, rgba(6, 8, 12, 0) 58%);
 }
 @media (max-width: 820px) { .hc-canvas::after { display: none; } }
+
+/* Narrow phones: nothing may clip or overflow (390px and below). */
+.hc-label, .hc-lead, .hc-legend span { overflow-wrap: anywhere; }
+@media (max-width: 480px) {
+  .hc-cta { gap: 0.5rem; }
+  .hc-btn { flex: 1 1 100%; justify-content: center; text-align: center; padding: 0.6rem 1rem; min-height: 44px; white-space: normal; }
+  .hc-controls { margin-right: 0.75rem; max-width: calc(100% - 1.5rem); }
+  .hc-buttons { gap: 0.4rem; }
+  .hc-ctl { min-width: 0; padding: 0 0.65rem; }
+  .hc-readout { flex-basis: 100%; margin-left: 0; }
+}
