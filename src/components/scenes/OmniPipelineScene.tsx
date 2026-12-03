@@ -33,7 +33,7 @@ export const STAGES = [
     name: 'Compiler',
     color: '#f59e0b',
     title: 'Mapped onto core resources',
-    body: 'OmniSDK maps the graph onto core resources: placement, routing and configuration. Block-level view only — no implementation details shown.',
+    body: 'OmniSDK maps the graph onto core resources: placement, routing and configuration.',
   },
   {
     id: 'core',
@@ -337,14 +337,13 @@ export default function OmniPipelineScene() {
           </>
         ) : (
           <p className="prose" style={{ fontSize: '0.95rem' }}>
-            Scroll to fly along the pipeline, or pick a stage. Packets flow from model to core; each block only names
-            its public role.
+            Scroll to fly along the pipeline, or pick a stage. Packets flow from model to core; each block is shown
+            by its role.
           </p>
         )}
       </div>
       <p className="figure-caption">
-        Block-level illustration. No proprietary implementation details. Scroll drives the camera; selecting a stage
-        focuses it.
+        Block-level illustration. Scroll drives the camera; selecting a stage focuses it.
       </p>
     </div>
   );
