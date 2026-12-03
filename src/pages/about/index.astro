@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import AmbientFieldScene from '../../components/scenes/AmbientFieldScene.tsx';
 ---
 <BaseLayout
   title="About · MorphoNerva"
@@ -7,13 +8,16 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
   canonicalPath="/about/"
   activeNav="about"
 >
-  <section class="container">
-    <div class="page-header">
-      <div class="eyebrow">Company</div>
-      <h1>About MorphoNerva</h1>
-      <p class="lead">An engineering R&amp;D company building neuromorphic computing for always-on sensing at the edge.</p>
-    </div>
-  </section>
+  <div class="ambient-host">
+    <AmbientFieldScene client:visible variant="lattice" />
+    <section class="container">
+      <div class="page-header">
+        <div class="eyebrow">Company</div>
+        <h1>About MorphoNerva</h1>
+        <p class="lead">An engineering R&amp;D company building neuromorphic computing for always-on sensing at the edge.</p>
+      </div>
+    </section>
+  </div>
 
   <section class="section">
     <div class="container split-grid">

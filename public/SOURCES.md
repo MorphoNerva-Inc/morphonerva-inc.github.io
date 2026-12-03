@@ -28,6 +28,14 @@ The Retrieved/verified column gives the date the file was downloaded or its lice
 | `assets/images/nasa-engineers-lab.jpg` | Collaborate | A prototype laser optical module for NASA's LISA mission on a table after testing at NASA Goddard, with a vacuum chamber behind (NASA's description of `LISA_TVAC-9.jpg`) | NASA/Sophia Roberts | Public domain (U.S. government work) | Cropped to 21:9; resized | [NASA SVS image record](https://svs.gsfc.nasa.gov/14955/), via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:NASA_Tests_LISA_Development_Units_(SVS14955_-_LISA_TVAC-9).jpg) | 2026-11-28 |
 | `assets/images/mars-curiosity-remote-sensing.jpg` | Home | The arm and remote-sensing mast of NASA's Curiosity rover during assembly at JPL, before launch | NASA/JPL-Caltech | NASA/JPL image, used under the [JPL image use policy](https://www.jpl.nasa.gov/jpl-image-use-policy/) | Cropped to 21:9; resized | [NASA photo record](https://science.nasa.gov/photojournal/arm-and-mast-of-nasa-mars-rover-curiosity/), via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Arm_and_Mast_of_NASA_Mars_Rover_Curiosity_533976main_pia13981-43_full.jpg) | 2026-11-25 |
 
+## Concept art (illustrative)
+
+These images are original concept art we generated with **FLUX.1-schnell** by Black Forest Labs, released under the [Apache License 2.0](https://huggingface.co/black-forest-labs/FLUX.1-schnell). They are illustrations, not photographs. **They do not show MorphoNerva hardware, facilities or measured data.** The prompt, seed and settings for every image are logged in `tools/comfyui/generation_log.jsonl` in the site repository, so each one can be regenerated.
+
+| Image | Page | What it shows | Model (licence) | Backend | Seed | Size, steps | Prompt | Generated (UTC) |
+|---|---|---|---|---|---|---|---|---|
+| `assets/concept/event-vision.webp` | — (candidate) | A hummingbird in flight, as a cyanotype-style print | FLUX.1-schnell (Apache-2.0) | Official Hugging Face Space, free tier | 1301 | 1024×640, 4 steps | "a hummingbird mid-flight rendered as a sparse scatter of tiny dots only where its wings and edges move, the still background left almost blank, editorial cyanotype print and fine ink line illustration, Prussian blue and off-white paper with a single small amber accent, visible paper grain, hand-drawn hatching, restrained composition, generous negative space, no text, no logos, no people's faces" | 2026-12-03 |
+
 ## Social card
 
 | Image | What it shows | Credit | Licence | Source |

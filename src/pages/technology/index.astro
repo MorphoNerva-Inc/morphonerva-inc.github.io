@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { LifNeuronExplorer, EventSensorCompare } from '../../components/TechExplainers.tsx';
+import NeuronSpikeScene from '../../components/scenes/NeuronSpikeScene.tsx';
+import EventCameraScene from '../../components/scenes/EventCameraScene.tsx';
 ---
 <BaseLayout
   title="How it works · MorphoNerva"
@@ -27,7 +28,7 @@ import { LifNeuronExplorer, EventSensorCompare } from '../../components/TechExpl
           A spiking neural network (SNN) adapts this principle to digital hardware: each artificial neuron integrates incoming events, leaks back toward rest over time, and emits a spike only when its membrane potential crosses threshold.
         </p>
       </div>
-      <LifNeuronExplorer client:visible />
+      <NeuronSpikeScene client:visible />
     </div>
   </section>
 
@@ -42,7 +43,7 @@ import { LifNeuronExplorer, EventSensorCompare } from '../../components/TechExpl
           Pairing sparse sensors with an event-driven processor keeps memory traffic and dynamic power proportional to real-world activity.
         </p>
       </div>
-      <EventSensorCompare client:visible />
+      <EventCameraScene client:visible />
     </div>
   </section>
 
