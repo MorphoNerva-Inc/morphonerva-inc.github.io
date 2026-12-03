@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import LivingSiliconHero from '../components/LivingSiliconHero.tsx';
+import HeroClaude from '../components/heroes/HeroClaude.tsx';
 import ActivityComparison from '../components/ActivityComparison.tsx';
 ---
 <BaseLayout
@@ -10,25 +10,8 @@ import ActivityComparison from '../components/ActivityComparison.tsx';
   activeNav="home"
   includeOrgSchema={true}
 >
-  <section class="container">
-    <div class="hero-grid">
-      <div>
-        <div class="eyebrow">Neuromorphic Computing · Prototype 0</div>
-        <h1 class="hero-title">Compute that waits for change.</h1>
-        <p class="hero-lead">
-          MorphoNerva is building a neuromorphic processor core and the software to program it (OmniSim and OmniSDK) for always-on sensing where power, heat and bandwidth are the limits.
-        </p>
-        <div class="cta-row">
-          <a href="collaborate/index.html" class="btn-primary">Tell us your sensing problem</a>
-          <a href="technology/index.html" class="btn-secondary">How it works</a>
-        </div>
-        <div class="evidence-strip">
-          In development: checked in simulation. FPGA prototype next.
-        </div>
-      </div>
-      <LivingSiliconHero client:idle />
-    </div>
-  </section>
+  <HeroClaude client:load base="" />
+  <p class="container figure-caption">Illustration: simulated event-driven activity. Not measured data. In development: checked in simulation, FPGA prototype next.</p>
 
   <section class="section">
     <div class="container">
