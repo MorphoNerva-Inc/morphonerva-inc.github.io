@@ -62,7 +62,7 @@ const VERT = /* glsl */ `
     float dB = fract(head - (pos.x + 11.0) / 22.0); // distance behind the head, 0..1
     float winB = exp(-dB * 14.0) * step(dB, 0.3) * step(0.45, fract(floor(lane * 24.0) * 0.618 + 0.3));
     float rr = length(vec2(pos.x, pos.y / 0.62));
-    float winC = smoothstep(0.35, 0.0, abs(fract(rr * 0.12 - uT * 0.16) - 0.5) - 0.42) * step(0.6, seed);
+    float winC = smoothstep(0.05, 0.0, abs(fract(rr * 0.12 - uT * 0.16) - 0.5) - 0.4) * step(0.72, seed);
     float winD = step(0.93, fract(seed * 17.0 + floor(uT * 0.8 + seed * 5.0) * 0.37));
     float stageB = smoother(0.2, 1.0, p) * (1.0 - smoother(1.0, 1.6, p));
     float stageC = smoother(1.3, 2.0, p) * (1.0 - smoother(2.0, 2.4, p));
@@ -79,7 +79,7 @@ const VERT = /* glsl */ `
 
     vec4 mv = modelViewMatrix * vec4(pos, 1.0);
     gl_Position = projectionMatrix * mv;
-    gl_PointSize = uSize * (1.0 + hot * 2.4) * (8.0 / -mv.z);
+    gl_PointSize = uSize * (1.0 + hot * 1.6) * (8.0 / -mv.z);
   }
 `;
 
@@ -90,11 +90,11 @@ const FRAG = /* glsl */ `
     vec2 c = gl_PointCoord - 0.5;
     float d = length(c);
     if (d > 0.5) discard;
-    float core = smoothstep(0.5, 0.0, d);
-    vec3 ink = vec3(0.50, 0.55, 0.62) * 0.42;
+    float core = 1.0 - smoothstep(0.28, 0.5, d);
+    vec3 ink = vec3(0.74, 0.79, 0.86) * 0.8;
     vec3 amber = vec3(1.0, 0.62, 0.12) * 2.2;
     vec3 col = mix(ink, amber, vHot);
-    float a = clamp(mix(0.55 * vFade, 1.0, vHot), 0.0, 1.0) * core;
+    float a = clamp(mix(0.85 * vFade, 1.0, vHot), 0.0, 1.0) * core;
     gl_FragColor = vec4(col, a);
   }
 `;
@@ -132,15 +132,16 @@ function Cloud({ progress, running, lite, pointer }: FieldProps) {
     return g;
   }, [count]);
 
-  const uniforms = useMemo(() => ({ uT: { value: 0 }, uP: { value: 0 }, uSize: { value: lite ? 2.6 : 2.2 } }), [lite]);
+  const uniforms = useMemo(() => ({ uT: { value: 0 }, uP: { value: 0 }, uSize: { value: lite ? 4.2 : 3.4 } }), [lite]);
 
   useFrame((state, dt) => {
     if (running) t.current += Math.min(dt, 0.05);
-    uniforms.uT.value = t.current;
+    const mu = matRef.current?.uniforms ?? uniforms;
+    mu.uT.value = t.current;
     const p = progress.current;
-    uniforms.uP.value += (p - uniforms.uP.value) * Math.min(1, dt * 6);
+    mu.uP.value += (p - mu.uP.value) * Math.min(1, dt * 6);
     const cam = state.camera as THREE.PerspectiveCamera;
-    const up = uniforms.uP.value;
+    const up = mu.uP.value as number;
     // Dolly: wide establishing shot -> push in along streams -> pull to frontal lattice.
     const z = 11 - 3.2 * Math.sin(Math.min(up * 1.5, 1) * Math.PI * 0.5) + 2.4 * Math.max(0, up - 0.66) * 3;
     cam.position.set(pointer.x * 0.6, 1.6 * (1 - up) + pointer.y * 0.4, z);
