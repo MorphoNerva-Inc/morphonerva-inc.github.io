@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import ResearchFigures from '../../components/figures/ResearchFigures.tsx';
 ---
 <BaseLayout
   title="Research · MorphoNerva"
@@ -84,6 +85,16 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
           <p>Using the open NIR ecosystem so researchers can port spiking models without vendor lock-in.</p>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2 style="font-size: 1.65rem; margin-bottom: 1rem;">Interactive Figures</h2>
+      <p class="prose" style="margin-bottom: 1.5rem;">
+        Animated scientific figures illustrating neuromorphic computing concepts. All data is synthetic and clearly labelled.
+      </p>
+      <ResearchFigures client:visible />
     </div>
   </section>
 </BaseLayout>

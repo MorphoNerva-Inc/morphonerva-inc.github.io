@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import AmbientFieldScene from '../../components/scenes/AmbientFieldScene.tsx';
 ---
 <BaseLayout
   title="Contact · MorphoNerva"
@@ -7,13 +8,16 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
   canonicalPath="/contact/"
   activeNav="contact"
 >
-  <section class="container">
-    <div class="page-header">
-      <div class="eyebrow">Contact</div>
-      <h1>Contact</h1>
-      <p class="lead">The fastest route is the collaboration form.</p>
-    </div>
-  </section>
+  <div class="ambient-host">
+    <AmbientFieldScene client:visible variant="beacon" />
+    <section class="container">
+      <div class="page-header">
+        <div class="eyebrow">Contact</div>
+        <h1>Contact</h1>
+        <p class="lead">The fastest route is the collaboration form.</p>
+      </div>
+    </section>
+  </div>
 
   <section class="section">
     <div class="container split-grid">

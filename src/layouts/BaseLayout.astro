@@ -1,11 +1,12 @@
 ---
 import '../styles/global.css';
+import MotionProvider from '../components/MotionProvider.tsx';
 
 interface Props {
   title: string;
   description: string;
   canonicalPath?: string;
-  activeNav?: 'home' | 'technology' | 'research' | 'roadmap' | 'about' | 'collaborate' | 'contact' | 'docs';
+  activeNav?: 'home' | 'technology' | 'research' | 'roadmap' | 'about' | 'collaborate' | 'contact' | 'docs' | 'platform';
   includeOrgSchema?: boolean;
   is404?: boolean;
 }
@@ -22,7 +23,8 @@ const {
 const siteUrl = 'https://morphonerva-inc.github.io';
 const canonical = `${siteUrl}${canonicalPath}`;
 const ogImage = `${siteUrl}/assets/images/og-image.png`;
-const base = is404 ? '/' : (canonicalPath === '/' ? '' : '../');
+const depth = canonicalPath.split('/').filter(Boolean).length;
+const base = is404 || depth === 0 ? (is404 ? '/' : '') : '../'.repeat(depth);
 
 const orgSchema = {
   '@context': 'https://schema.org',
@@ -37,6 +39,7 @@ const orgSchema = {
 const navItems = [
   { id: 'home', label: 'Home', href: `${base}index.html` },
   { id: 'technology', label: 'Technology', href: `${base}technology/index.html` },
+  { id: 'platform', label: 'Platform', href: `${base}platform/index.html` },
   { id: 'research', label: 'Research', href: `${base}research/index.html` },
   { id: 'roadmap', label: 'Roadmap', href: `${base}roadmap/index.html` },
   { id: 'about', label: 'About', href: `${base}about/index.html` },
@@ -83,6 +86,7 @@ const navItems = [
   </script>
 </head>
 <body>
+  <MotionProvider client:load />
   <a href="#main-content" class="skip-link">Skip to content</a>
 
   <header class="site-header">
@@ -113,16 +117,17 @@ const navItems = [
     <div class="container">
       <div class="footer-grid">
         <div class="footer-col">
-          <h4>MorphoNerva, Inc.</h4>
+          <h2 class="footer-heading">MorphoNerva, Inc.</h2>
           <p style="font-size: 0.9rem; color: var(--text-muted); max-width: 34ch;">
             Neuromorphic processors and software for always-on sensing at the edge. Registered US small business (SAM.gov).
           </p>
         </div>
         <div class="footer-col">
-          <h4>Pages</h4>
+          <h2 class="footer-heading">Pages</h2>
           <ul>
             <li><a href={`${base}index.html`}>Home</a></li>
             <li><a href={`${base}technology/index.html`}>Technology</a></li>
+            <li><a href={`${base}platform/index.html`}>Platform</a></li>
             <li><a href={`${base}research/index.html`}>Research</a></li>
             <li><a href={`${base}roadmap/index.html`}>Roadmap</a></li>
             <li><a href={`${base}about/index.html`}>About</a></li>
@@ -132,7 +137,7 @@ const navItems = [
           </ul>
         </div>
         <div class="footer-col">
-          <h4>Ecosystem</h4>
+          <h2 class="footer-heading">Ecosystem</h2>
           <ul>
             <li><a href="https://github.com/MorphoNerva-Inc">GitHub Organization</a></li>
             <li><a href="https://github.com/neuromorphs/NIR">NIR Standard</a></li>
@@ -140,7 +145,7 @@ const navItems = [
           </ul>
         </div>
         <div class="footer-col">
-          <h4>Standards</h4>
+          <h2 class="footer-heading">Standards</h2>
           <ul>
             <li><a href={`${base}SOURCES.md`}>Image credits</a></li>
             <li><a href="https://github.com/MorphoNerva-Inc/.github/blob/main/CODE_OF_CONDUCT.md">Code of conduct</a></li>
