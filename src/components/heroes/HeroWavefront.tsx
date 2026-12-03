@@ -177,7 +177,7 @@ export default function HeroWavefront({ base = '' }: HeroWavefrontProps) {
         </ol>
 
         <div className="hc-controls">
-          <p className="hc-label">Illustration: simulated event-driven activity. Not measured data.</p>
+          <p className="hc-label">Illustration: synthetic event-driven activity. Not measured data.</p>
           {showScene && (
             <div className="hc-buttons">
               <button type="button" className="hc-ctl" aria-pressed={!running} onClick={() => setRunning((r) => !r)}>
@@ -187,7 +187,7 @@ export default function HeroWavefront({ base = '' }: HeroWavefrontProps) {
                 Burst
               </button>
               <span className="hc-readout" aria-hidden="true">
-                lit tiles (sim) <span ref={readoutRef}>--- / ---</span>
+                lit tiles (synthetic) <span ref={readoutRef}>--- / ---</span>
               </span>
             </div>
           )}
