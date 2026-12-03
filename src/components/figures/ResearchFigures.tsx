@@ -43,7 +43,8 @@ function generateSyntheticActivity() {
     frames.push({
       t,
       eventDriven: isEvent ? activity * 0.85 : activity * 0.04,
-      frameBased: 0.75 + Math.sin(t * 0.02) * 0.08,
+      // A fixed-rate pipeline does the same work on every tick, whatever the input does.
+      frameBased: 1,
     });
   }
   return frames;
@@ -74,7 +75,8 @@ export function SparseEventFigure() {
       .attr('transform', `translate(${margin.left},${margin.top})`);
 
     const x = d3.scaleLinear().domain([0, 200]).range([0, width]);
-    const y = d3.scaleLinear().domain([0, 1]).range([height, 0]);
+    // Headroom above 100 % keeps the legend clear of the fixed-rate line.
+    const y = d3.scaleLinear().domain([0, 1.25]).range([height, 0]);
 
     g.append('g')
       .attr('transform', `translate(0,${height})`)
@@ -84,7 +86,7 @@ export function SparseEventFigure() {
       .call((sel) => sel.selectAll('.tick text').attr('fill', 'var(--text-muted)').attr('font-size', '11'));
 
     g.append('g')
-      .call(d3.axisLeft(y).ticks(4).tickFormat(d3.format('.0%')))
+      .call(d3.axisLeft(y).tickValues([0, 0.25, 0.5, 0.75, 1]).tickFormat(d3.format('.0%')))
       .call((sel) => sel.select('.domain').attr('stroke', 'var(--border)'))
       .call((sel) => sel.selectAll('.tick line').attr('stroke', 'var(--border)'))
       .call((sel) => sel.selectAll('.tick text').attr('fill', 'var(--text-muted)').attr('font-size', '11'));
@@ -470,14 +472,23 @@ export function PipelineFigure() {
         .attr('r', 16);
     }
 
+    // One word per line, so long stage names cannot run into their neighbours.
     nodes.append('text')
       .attr('text-anchor', 'middle')
-      .attr('dy', -26)
       .attr('fill', 'var(--text)')
       .attr('font-size', '11.5')
       .attr('font-weight', '600')
       .attr('font-family', 'var(--font-display)')
-      .text((d) => d.label);
+      .each(function (d) {
+        const words = d.label.split(' ');
+        const label = d3.select(this);
+        words.forEach((word, i) => {
+          label.append('tspan')
+            .attr('x', 0)
+            .attr('dy', i === 0 ? -26 - (words.length - 1) * 13 : 13)
+            .text(word);
+        });
+      });
 
     nodes.append('text')
       .attr('text-anchor', 'middle')

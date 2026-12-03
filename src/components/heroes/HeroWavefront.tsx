@@ -1,10 +1,10 @@
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
-import './claude/hero-claude.css';
+import './wavefront/hero-wavefront.css';
 
-const WavefrontDieScene = lazy(() => import('./claude/WavefrontDieScene'));
+const WavefrontDieScene = lazy(() => import('./wavefront/WavefrontDieScene'));
 
 /*
- * Model-trial candidate (Claude), Art Direction #2: editorial scientific /
+ * Home hero, Art Direction #2: editorial scientific /
  * architectural. A technical plate of a stylised tile array viewed through a
  * telephoto lens; sparse event wavefronts cross it as the reader scrolls.
  *
@@ -15,8 +15,8 @@ const WavefrontDieScene = lazy(() => import('./claude/WavefrontDieScene'));
  *  - desktop: full plate with bloom, depth of field and scroll orbit.
  */
 
-interface HeroClaudeProps {
-  /** Prefix for relative links, e.g. '../../' from /trial/claude/. */
+interface HeroWavefrontProps {
+  /** Prefix for relative links, e.g. '../' from a sub-page. */
   base?: string;
 }
 
@@ -63,7 +63,7 @@ function PosterPlate() {
   );
 }
 
-export default function HeroClaude({ base = '' }: HeroClaudeProps) {
+export default function HeroWavefront({ base = '' }: HeroWavefrontProps) {
   const wrapRef = useRef<HTMLElement | null>(null);
   const readoutRef = useRef<HTMLSpanElement | null>(null);
   const progress = useRef({ current: 0 }).current;
@@ -177,7 +177,7 @@ export default function HeroClaude({ base = '' }: HeroClaudeProps) {
         </ol>
 
         <div className="hc-controls">
-          <p className="hc-label">Illustration: simulated event-driven activity. Not measured data.</p>
+          <p className="hc-label">Illustration: synthetic event-driven activity. Not measured data.</p>
           {showScene && (
             <div className="hc-buttons">
               <button type="button" className="hc-ctl" aria-pressed={!running} onClick={() => setRunning((r) => !r)}>
@@ -187,7 +187,7 @@ export default function HeroClaude({ base = '' }: HeroClaudeProps) {
                 Burst
               </button>
               <span className="hc-readout" aria-hidden="true">
-                lit tiles (sim) <span ref={readoutRef}>--- / ---</span>
+                lit tiles (synthetic) <span ref={readoutRef}>--- / ---</span>
               </span>
             </div>
           )}
