@@ -7,6 +7,23 @@ import { useMotionFocus } from '../../lib/motionFocus';
 
 gsap.registerPlugin(ScrollTrigger);
 
+/** True when the browser can create a WebGL context. */
+function hasWebGL() {
+  try {
+    const c = document.createElement('canvas');
+    return !!(c.getContext('webgl2') || c.getContext('webgl'));
+  } catch {
+    return false;
+  }
+}
+
+/** Requests one frame when `token` changes, so a paused (on-demand) canvas stays in sync. */
+function RenderOnChange({ token }: { token: string }) {
+  const invalidate = useThree((state) => state.invalidate);
+  useEffect(() => { invalidate(); }, [token, invalidate]);
+  return null;
+}
+
 const STAGES = [
   { name: 'Simulation', status: 'In development', detail: 'Models and synthetic activity explore the design space.' },
   { name: 'RTL', status: 'In progress', detail: 'The digital design moves through verification.' },
@@ -77,6 +94,10 @@ export default function RoadmapJourneyScene() {
   const [reduced, setReduced] = useState(false);
   const [lite, setLite] = useState(false);
   const focused = useMotionFocus(root);
+  // null until mounted: the canvas is only created once WebGL is known to work.
+  const [webgl, setWebgl] = useState<boolean | null>(null);
+
+  useEffect(() => { setWebgl(hasWebGL()); }, []);
 
   useEffect(() => {
     const query = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -111,9 +132,13 @@ export default function RoadmapJourneyScene() {
       <div className="roadmap-journey__sticky">
         <div className="roadmap-journey__canvas" aria-hidden="true">
           <div className="roadmap-journey__poster"><span>SIMULATION</span><span>RTL</span><span>FPGA</span><span>SILICON</span></div>
-          <Canvas camera={{ position: [0, 2.6, 7.4], fov: 42 }} dpr={[1, lite ? 1.25 : 1.5]} frameloop={reduced ? 'demand' : focused ? 'always' : 'never'} fallback={<p className="roadmap-journey__fallback">3D journey unavailable. The evidence stages are listed below.</p>}>
+          {webgl && (
+          <Canvas camera={{ position: [0, 2.6, 7.4], fov: 42 }} dpr={[1, lite ? 1.25 : 1.5]} frameloop={reduced ? 'demand' : focused ? 'always' : 'never'}>
             <JourneyGeometry active={active} progress={progress.current} reduced={reduced} />
+            <RenderOnChange token={`${active}:${reduced}`} />
           </Canvas>
+          )}
+          {webgl === false && <p className="roadmap-journey__fallback" style={{ inset: '5rem 1rem auto 1rem', fontSize: '0.85rem', color: '#9fb4c2' }}>3D journey unavailable. The evidence stages are listed below.</p>}
         </div>
         <div className="roadmap-journey__copy" aria-live="polite">
           <p className="eyebrow">Evidence journey</p>
