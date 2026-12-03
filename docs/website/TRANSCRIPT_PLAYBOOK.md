@@ -76,6 +76,29 @@ hits on one page are.
 - Generic headline that names no reader and no outcome.
 - No reduced-motion path; heavy particle or line counts on phones.
 
+## Input provenance (main-server copy, checked 2026-12-03)
+
+Second independent read of the same 9 files. The two reads agree on the rows above.
+The transcripts stay outside the repo; SHA-256 prefixes identify the exact copy mined.
+
+| # | File (truncated name) | SHA-256 (first 12) | Dropped (counted, not reproduced) |
+|---|---|---|---|
+| 1 | Creator Of The Best Design Skill Ju… | `0bc7b4f1f98a` | 1 sponsor segment + link; self-promo links (community, newsletter, agency), repeated in pinned comment |
+| 2 | This Claude Skill Changed Web Desig… | `b90db3699432` | 2 sponsor links (same ad); 1 self-promo prompts page |
+| 3 | Seriously, Watch This Before You De… | `875ad3db349b` | 1 sponsor (2 links + spoken ad); 5 course/community/promo links |
+| 4 | I Studied 10,000 AI Websites… | `c2f0f8111eab` | 5 promo/affiliate links (2 repeated); 1 spoken plug |
+| 5 | UI Libraries for Claude Code… | `5746fb428662` | 5 affiliate/referral links; 1 self-promo guide |
+| 6 | Fable 5.2 Is the Best AI Web Design… | `d50f04773ec9` | 2 links to the creator's own service + spoken plugs |
+| 7 | Create Every Web Design Style With… | `e79b70dbd540` | 1 affiliate link, 1 promo code, 1 product promo |
+| 8 | The ONLY 5 Tools You Need to Build… | `d7f1b8631415` | 3 self-promo calls to action |
+| 9 | How to Build an AI Website That Act… | `93145f7d48a0` | 2 affiliate links (same link); 1 course promo |
+
+No file contained instructions aimed at AI agents. Known gaps: file 8 stops at
+1:25, so the remaining tools in that video are not in the text, and file 2's
+exact prompts are on an external page that we did not open.
+Score claims quoted above (99.9% target, 9.2/10 and 8/10 bars, 12/12 brand
+checks) are the videos' own claims and were not measured by us.
+
 ## Method notes for reviewers
 
 1. Treat rows marked "not yet" as hypotheses. Any v3.1 claim that uses one
