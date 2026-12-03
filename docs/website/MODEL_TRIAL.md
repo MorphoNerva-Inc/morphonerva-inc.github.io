@@ -53,3 +53,7 @@ Other candidates are not yet in this record, so no comparison is possible. Add o
 Captures: `design/trial/claude/` (desktop p0/p1/p2, burst, mobile, reduced motion, six ambient stills). Scroll recording (17.7 s, seed 126, headless Chrome, software WebGL) is attached to MORP-126.
 
 *Evidence label: illustration, simulated, not measured.*
+
+## Gemini leg: not tested (needs spend)
+
+Date: 2026-12-03. Harness: Antigravity (`agy`), model `gemini-4-hydrogen-high`. Both runs failed before producing any output: the first because the configured model was not offered by the runtime, the second with `RESOURCE_EXHAUSTED (429): Individual quota reached`, reset in about 122 hours. No paid plan or credits were bought, per the trial rules. Result: not tested, no score. Re-run the leg if quota returns before the final jury, using the same fixture and brief as the other legs.
