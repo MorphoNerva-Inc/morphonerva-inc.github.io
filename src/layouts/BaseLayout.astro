@@ -74,6 +74,19 @@ const navItems = [
   <link rel="icon" type="image/png" sizes="32x32" href={`${base}assets/images/favicon-32.png`} />
   <link rel="icon" type="image/png" sizes="192x192" href={`${base}assets/images/favicon-192.png`} />
   <link rel="apple-touch-icon" href={`${base}assets/images/apple-touch-icon.png`} />
+  <noscript>
+    <style is:inline>
+      .nav-actions { display: none; }
+      @media (max-width: 860px) {
+        .site-header { position: static; }
+        .nav-inner { flex-wrap: wrap; }
+        #main-nav {
+          position: static; display: flex; flex-flow: row wrap; width: 100%;
+          gap: .5rem 1rem; padding: 0; border: 0; background: transparent;
+        }
+      }
+    </style>
+  </noscript>
   <script is:inline>
     (function() {
       try {
