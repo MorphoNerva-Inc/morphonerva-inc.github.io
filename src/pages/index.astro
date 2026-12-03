@@ -127,28 +127,31 @@ import ActivityComparison from '../components/ActivityComparison.tsx';
       <p class="prose">Always-on intelligence where power, thermal limits, and communication bandwidth define what is possible.</p>
       <div class="photo-grid">
         <article class="photo-card">
-          <img src="assets/images/wind-farm-power-county.jpg" alt="Aerial view of wind turbines in Power County, Idaho" loading="lazy" width="600" height="375" />
+          <img class="rd-dark" src="assets/renders/system-board-dark.webp" alt="Illustrative render of a stylised sensing system board" loading="lazy" width="600" height="375" />
+          <img class="rd-light" src="assets/renders/system-board-light.webp" alt="Illustrative render of a stylised sensing system board" loading="lazy" width="600" height="375" />
           <div class="photo-card-body">
             <h3>Machines and infrastructure</h3>
             <p>Listening for faults in pumps, fans and turbines.</p>
           </div>
-          <div class="photo-card-foot">Photo: U.S. Dept. of Energy (public domain; not MorphoNerva hardware)</div>
+          <div class="photo-card-foot">Illustrative render, stylised and abstract; not a photograph of MorphoNerva hardware</div>
         </article>
         <article class="photo-card">
-          <img src="assets/images/noaa-buoy-service.jpg" alt="U.S. Coast Guard crew servicing an ocean weather buoy" loading="lazy" width="600" height="375" />
+          <img class="rd-dark" src="assets/renders/pipeline-sculpture-dark.webp" alt="Illustrative render of a stylised model-to-core pipeline" loading="lazy" width="600" height="375" />
+          <img class="rd-light" src="assets/renders/pipeline-sculpture-light.webp" alt="Illustrative render of a stylised model-to-core pipeline" loading="lazy" width="600" height="375" />
           <div class="photo-card-body">
             <h3>Remote and harsh places</h3>
             <p>Buoys, field stations and instruments on tight power budgets.</p>
           </div>
-          <div class="photo-card-foot">Photo: U.S. Coast Guard (public domain; not MorphoNerva hardware)</div>
+          <div class="photo-card-foot">Illustrative render, stylised and abstract; not a photograph of MorphoNerva hardware</div>
         </article>
         <article class="photo-card">
-          <img src="assets/images/mars-curiosity-remote-sensing.jpg" alt="Instrument arm and mast on NASA Curiosity rover" loading="lazy" width="600" height="375" />
+          <img class="rd-dark" src="assets/renders/core-die-dark.webp" alt="Illustrative render of a stylised neuromorphic core die" loading="lazy" width="600" height="375" />
+          <img class="rd-light" src="assets/renders/core-die-light.webp" alt="Illustrative render of a stylised neuromorphic core die" loading="lazy" width="600" height="375" />
           <div class="photo-card-body">
             <h3>Vision and robotics</h3>
             <p>Reacting to motion with event cameras.</p>
           </div>
-          <div class="photo-card-foot">Photo: NASA/JPL-Caltech (JPL image-use policy; not MorphoNerva hardware)</div>
+          <div class="photo-card-foot">Illustrative render, stylised and abstract; not a photograph of MorphoNerva hardware</div>
         </article>
       </div>
     </div>
@@ -163,4 +166,9 @@ import ActivityComparison from '../components/ActivityComparison.tsx';
       <a href="collaborate/index.html" class="btn-primary">Tell us your sensing problem</a>
     </div>
   </section>
+<style is:global>
+  .rd-light{display:none}
+  [data-theme="light"] .rd-dark{display:none}
+  [data-theme="light"] .rd-light{display:block}
+</style>
 </BaseLayout>
