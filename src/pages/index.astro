@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import HeroClaude from '../components/heroes/HeroClaude.tsx';
+import HeroWavefront from '../components/heroes/HeroWavefront.tsx';
 import ActivityComparison from '../components/ActivityComparison.tsx';
 ---
 <BaseLayout
@@ -10,7 +10,7 @@ import ActivityComparison from '../components/ActivityComparison.tsx';
   activeNav="home"
   includeOrgSchema={true}
 >
-  <HeroClaude client:load base="" />
+  <HeroWavefront client:load base="" />
   <p class="container figure-caption">Illustration: simulated event-driven activity. Not measured data. In development: checked in simulation, FPGA prototype next.</p>
 
   <section class="section">

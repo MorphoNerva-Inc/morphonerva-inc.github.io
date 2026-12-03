@@ -9,7 +9,7 @@ function hasWebGL() {
   }
 }
 
-/** Capability tiers shared by the trial heroes: reduced motion, lite (mobile), WebGL, on-screen. */
+/** Capability tiers shared by the hero components: reduced motion, lite (mobile), WebGL, on-screen. */
 export function useHeroEnv(wrapRef: React.RefObject<HTMLElement | null>) {
   const [mounted, setMounted] = useState(false);
   const [gl, setGl] = useState(false);
