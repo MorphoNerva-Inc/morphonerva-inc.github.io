@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import AmbientFieldScene from '../../components/scenes/AmbientFieldScene.tsx';
 ---
 <BaseLayout
   title="Work with us · MorphoNerva"
@@ -7,17 +8,20 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
   canonicalPath="/collaborate/"
   activeNav="collaborate"
 >
-  <section class="container">
-    <div class="page-header">
-      <div class="eyebrow">Collaboration</div>
-      <h1>Work with us</h1>
-      <p class="lead">We're a small engineering team at Prototype 0, looking for people with real sensing problems and people who can help build.</p>
-      <div style="margin-top: 1.5rem;">
-        <a href="https://github.com/MorphoNerva-Inc/.github/issues/new?template=collaboration.yml" class="btn-primary">Tell us your sensing problem</a>
-        <p class="figure-caption">A short public form on GitHub. Please keep confidential details out of it; we follow up privately.</p>
+  <div class="ambient-host">
+    <AmbientFieldScene client:visible variant="converge" />
+    <section class="container">
+      <div class="page-header">
+        <div class="eyebrow">Collaboration</div>
+        <h1>Work with us</h1>
+        <p class="lead">We're a small engineering team at Prototype 0, looking for people with real sensing problems and people who can help build.</p>
+        <div style="margin-top: 1.5rem;">
+          <a href="https://github.com/MorphoNerva-Inc/.github/issues/new?template=collaboration.yml" class="btn-primary">Tell us your sensing problem</a>
+          <p class="figure-caption">A short public form on GitHub. Please keep confidential details out of it; we follow up privately.</p>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
+  </div>
 
   <section class="section">
     <div class="container">
