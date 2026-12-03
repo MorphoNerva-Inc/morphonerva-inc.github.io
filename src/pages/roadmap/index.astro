@@ -1,0 +1,55 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+<BaseLayout
+  title="Roadmap · MorphoNerva"
+  description="From research to our first prototype core, FPGA prototypes and custom silicon. We publish only measured results."
+  canonicalPath="/roadmap/"
+  activeNav="roadmap"
+>
+  <section class="container">
+    <div class="page-header">
+      <div class="eyebrow">Execution Plan</div>
+      <h1>Roadmap</h1>
+      <p class="lead">From numerical contract and Prototype 0 RTL verification to FPGA hardware bring-up and custom silicon.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Execution roadmap">
+        <table>
+          <thead>
+            <tr>
+              <th>Phase</th>
+              <th>Focus</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Numerical Contract &amp; Golden Model</strong></td>
+              <td>Fixed-point neuron semantics, OmniSim reference model, and open NIR import path.</td>
+              <td><span class="evidence-tag">active</span></td>
+            </tr>
+            <tr>
+              <td><strong>Prototype 0 RTL &amp; Verification</strong></td>
+              <td>Event-driven core RTL, multi-simulator verification, and planned formal interface checks.</td>
+              <td><span class="evidence-tag">in progress</span></td>
+            </tr>
+            <tr>
+              <td><strong>FPGA Bring-Up</strong></td>
+              <td>Synthesis, place-and-route, and instrumented power/latency measurement on FPGA hardware.</td>
+              <td><span class="evidence-tag">next</span></td>
+            </tr>
+            <tr>
+              <td><strong>Custom Silicon &amp; Heterogeneous Extensibility</strong></td>
+              <td>ASIC tape-out path and heterogeneous host-accelerator integration for edge systems.</td>
+              <td><span class="evidence-tag">roadmap</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

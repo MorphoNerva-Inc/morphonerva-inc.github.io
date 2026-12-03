@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="MorphoNerva icon">
+  <defs>
+    <linearGradient id="fb" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0f3d7a"/><stop offset="100%" stop-color="#2563eb"/></linearGradient>
+    <linearGradient id="ft" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#0f766e"/><stop offset="100%" stop-color="#14b8a6"/></linearGradient>
+    <linearGradient id="fv" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#3730a3"/><stop offset="100%" stop-color="#7c3aed"/></linearGradient>
+  </defs>
+  <path d="M 138.00,232.00 A 118 118 0 1 1 342.00,244.00 A 86 86 0 1 0 138.00,232.00 Z" fill="url(#fb)"/>
+  <path d="M 335.78,165.81 A 118 118 0 1 1 223.39,336.48 A 86 86 0 1 0 335.78,165.81 Z" fill="url(#fv)"/>
+  <path d="M 294.22,370.19 A 118 118 0 1 1 202.61,187.52 A 86 86 0 1 0 294.22,370.19 Z" fill="url(#ft)"/>
+  <circle cx="256" cy="256" r="30" fill="#0ea5e9"/>
+</svg>

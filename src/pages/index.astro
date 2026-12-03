@@ -1,0 +1,166 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import LivingSiliconHero from '../components/LivingSiliconHero.tsx';
+import ActivityComparison from '../components/ActivityComparison.tsx';
+---
+<BaseLayout
+  title="MorphoNerva: neuromorphic computing for always-on sensing"
+  description="MorphoNerva is building a neuromorphic processor core, a simulator and a toolchain for always-on sensing at the edge. In development."
+  canonicalPath="/"
+  activeNav="home"
+  includeOrgSchema={true}
+>
+  <section class="container">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow">Neuromorphic Computing · Prototype 0</div>
+        <h1 class="hero-title">Compute that waits for change.</h1>
+        <p class="hero-lead">
+          MorphoNerva is building a neuromorphic processor core and the software to program it (OmniSim and OmniSDK) for always-on sensing where power, heat and bandwidth are the limits.
+        </p>
+        <div class="cta-row">
+          <a href="collaborate/index.html" class="btn-primary">Tell us your sensing problem</a>
+          <a href="technology/index.html" class="btn-secondary">How it works</a>
+        </div>
+        <div class="evidence-strip">
+          In development: checked in simulation. FPGA prototype next.
+        </div>
+      </div>
+      <LivingSiliconHero client:load />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="split-grid">
+        <div>
+          <div class="eyebrow">The Problem</div>
+          <h2 style="font-size: clamp(1.7rem, 3vw, 2.3rem); margin-bottom: 1rem;">
+            Most sensors watch nothing happen.
+          </h2>
+          <p class="prose">
+            Always-on devices sample and process at a fixed rate, through hours of quiet rooms, healthy machines and empty skies.
+          </p>
+          <p class="prose">
+            On a battery, a buoy or a satellite, that wasted work is the limit. Doing the same work faster doesn't help a device with a fixed energy budget. Doing less work does.
+          </p>
+        </div>
+        <ActivityComparison client:visible />
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="eyebrow">Platform</div>
+      <h2 style="font-size: clamp(1.7rem, 3vw, 2.3rem); margin-bottom: 1rem;">What we build</h2>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Platform components">
+        <table>
+          <thead>
+            <tr>
+              <th>Component</th>
+              <th>Role</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>MorphoNerva core</strong></td>
+              <td>A neuromorphic processor core that works when its inputs change and stays quiet when they don't.</td>
+              <td><span class="evidence-tag">In design</span></td>
+            </tr>
+            <tr>
+              <td><strong>OmniSim</strong></td>
+              <td>A simulator for spiking models, built as the reference our hardware is checked against.</td>
+              <td><span class="evidence-tag">In development</span></td>
+            </tr>
+            <tr>
+              <td><strong>OmniSDK</strong></td>
+              <td>Tools to bring a model from common frameworks through the open NIR format onto our hardware.</td>
+              <td><span class="evidence-tag">In development</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="figure-caption" style="margin-top: 1.25rem;">
+        Neuromorphic first, heterogeneous-ready: the platform is designed so other kinds of processors can work alongside the core later.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="eyebrow">Evidence Status</div>
+      <h2 style="font-size: clamp(1.6rem, 2.8vw, 2.1rem); margin-bottom: 1rem;">Where the core stands today</h2>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Evidence status strip">
+        <table>
+          <thead>
+            <tr>
+              <th>Simulation</th>
+              <th>Verification</th>
+              <th>Synthesis</th>
+              <th>Board measurement</th>
+              <th>Deployed silicon</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>In progress.</strong> Prototype 0 checked on synthetic tasks</td>
+              <td><strong>In progress.</strong> RTL compared against reference model</td>
+              <td><strong>Started.</strong> Early estimates only, not published</td>
+              <td><strong>Next.</strong> FPGA prototype planned</td>
+              <td><strong>Goal</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="figure-caption">
+        Each step is a different kind of evidence. We'll publish performance numbers only after we've measured them on our own hardware. <a href="roadmap/index.html" style="text-decoration:underline;">See the roadmap</a>.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="eyebrow">Applications</div>
+      <h2 style="font-size: clamp(1.7rem, 3vw, 2.3rem); margin-bottom: 0.6rem;">Where it matters</h2>
+      <p class="prose">Always-on intelligence where power, thermal limits, and communication bandwidth define what is possible.</p>
+      <div class="photo-grid">
+        <article class="photo-card">
+          <img src="assets/images/wind-farm-power-county.jpg" alt="Aerial view of wind turbines in Power County, Idaho" loading="lazy" width="600" height="375" />
+          <div class="photo-card-body">
+            <h3>Machines and infrastructure</h3>
+            <p>Listening for faults in pumps, fans and turbines.</p>
+          </div>
+          <div class="photo-card-foot">Photo: U.S. Dept. of Energy (public domain; not MorphoNerva hardware)</div>
+        </article>
+        <article class="photo-card">
+          <img src="assets/images/noaa-buoy-service.jpg" alt="U.S. Coast Guard crew servicing an ocean weather buoy" loading="lazy" width="600" height="375" />
+          <div class="photo-card-body">
+            <h3>Remote and harsh places</h3>
+            <p>Buoys, field stations and instruments on tight power budgets.</p>
+          </div>
+          <div class="photo-card-foot">Photo: U.S. Coast Guard (public domain; not MorphoNerva hardware)</div>
+        </article>
+        <article class="photo-card">
+          <img src="assets/images/mars-curiosity-remote-sensing.jpg" alt="Instrument arm and mast on NASA Curiosity rover" loading="lazy" width="600" height="375" />
+          <div class="photo-card-body">
+            <h3>Vision and robotics</h3>
+            <p>Reacting to motion with event cameras.</p>
+          </div>
+          <div class="photo-card-foot">Photo: NASA/JPL-Caltech (JPL image-use policy; not MorphoNerva hardware)</div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1.5rem;">
+      <div>
+        <h2 style="font-size: 1.55rem; margin-bottom: 0.35rem;">Working on an always-on sensing problem?</h2>
+        <p class="prose">We'd like to hear what limits you today.</p>
+      </div>
+      <a href="collaborate/index.html" class="btn-primary">Tell us your sensing problem</a>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,193 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalPath?: string;
+  activeNav?: 'home' | 'technology' | 'research' | 'roadmap' | 'about' | 'collaborate' | 'contact' | 'docs';
+  includeOrgSchema?: boolean;
+  is404?: boolean;
+}
+
+const {
+  title,
+  description,
+  canonicalPath = '/',
+  activeNav = 'home',
+  includeOrgSchema = false,
+  is404 = false,
+} = Astro.props;
+
+const siteUrl = 'https://morphonerva-inc.github.io';
+const canonical = `${siteUrl}${canonicalPath}`;
+const ogImage = `${siteUrl}/assets/images/og-image.png`;
+const base = is404 ? '/' : (canonicalPath === '/' ? '' : '../');
+
+const orgSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'MorphoNerva, Inc.',
+  url: `${siteUrl}/`,
+  logo: `${siteUrl}/assets/images/logo-mark.png`,
+  description,
+  sameAs: ['https://github.com/MorphoNerva-Inc'],
+};
+
+const navItems = [
+  { id: 'home', label: 'Home', href: `${base}index.html` },
+  { id: 'technology', label: 'Technology', href: `${base}technology/index.html` },
+  { id: 'research', label: 'Research', href: `${base}research/index.html` },
+  { id: 'roadmap', label: 'Roadmap', href: `${base}roadmap/index.html` },
+  { id: 'about', label: 'About', href: `${base}about/index.html` },
+  { id: 'collaborate', label: 'Collaborate', href: `${base}collaborate/index.html` },
+  { id: 'contact', label: 'Contact', href: `${base}contact/index.html` },
+];
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="MorphoNerva" />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={ogImage} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={title} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={ogImage} />
+  {includeOrgSchema && <script type="application/ld+json" set:html={JSON.stringify(orgSchema)} />}
+  <link rel="icon" href={`${base}favicon.ico`} sizes="16x16 32x32 48x48" />
+  <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
+  <link rel="icon" type="image/png" sizes="32x32" href={`${base}assets/images/favicon-32.png`} />
+  <link rel="icon" type="image/png" sizes="192x192" href={`${base}assets/images/favicon-192.png`} />
+  <link rel="apple-touch-icon" href={`${base}assets/images/apple-touch-icon.png`} />
+  <script is:inline>
+    (function() {
+      try {
+        var saved = localStorage.getItem('theme');
+        var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to content</a>
+
+  <header class="site-header">
+    <div class="nav-inner">
+      <a href={`${base}index.html`} class="brand-link">
+        <img src={`${base}assets/images/logo-mark.svg`} alt="MorphoNerva mark" width="30" height="30" />
+        <span>Morpho<span class="brand-accent">Nerva</span></span>
+      </a>
+
+      <nav class="main-nav" id="main-nav" aria-label="Primary">
+        {navItems.map((item) => (
+          <a href={item.href} aria-current={activeNav === item.id ? 'page' : undefined}>{item.label}</a>
+        ))}
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="btn-ghost" id="theme-toggle" title="Toggle color theme">Theme</button>
+        <button type="button" class="btn-ghost mobile-toggle" id="mobile-toggle" aria-expanded="false" aria-controls="main-nav">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <slot />
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4>MorphoNerva, Inc.</h4>
+          <p style="font-size: 0.9rem; color: var(--text-muted); max-width: 34ch;">
+            Neuromorphic processors and software for always-on sensing at the edge. Registered US small business (SAM.gov).
+          </p>
+        </div>
+        <div class="footer-col">
+          <h4>Pages</h4>
+          <ul>
+            <li><a href={`${base}index.html`}>Home</a></li>
+            <li><a href={`${base}technology/index.html`}>Technology</a></li>
+            <li><a href={`${base}research/index.html`}>Research</a></li>
+            <li><a href={`${base}roadmap/index.html`}>Roadmap</a></li>
+            <li><a href={`${base}about/index.html`}>About</a></li>
+            <li><a href={`${base}collaborate/index.html`}>Collaborate</a></li>
+            <li><a href={`${base}contact/index.html`}>Contact</a></li>
+            <li><a href={`${base}docs/index.html`}>Docs (preview)</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Ecosystem</h4>
+          <ul>
+            <li><a href="https://github.com/MorphoNerva-Inc">GitHub Organization</a></li>
+            <li><a href="https://github.com/neuromorphs/NIR">NIR Standard</a></li>
+            <li><a href="https://open-neuromorphic.org/">Open Neuromorphic</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Standards</h4>
+          <ul>
+            <li><a href={`${base}SOURCES.md`}>Image credits</a></li>
+            <li><a href="https://github.com/MorphoNerva-Inc/.github/blob/main/CODE_OF_CONDUCT.md">Code of conduct</a></li>
+            <li><a href="https://github.com/MorphoNerva-Inc/.github/blob/main/SECURITY.md">Security</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 MorphoNerva, Inc.</span>
+        <span>Conceptual figures are illustrative, not hardware measurements.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script is:inline>
+    (function() {
+      var root = document.documentElement;
+      var tBtn = document.getElementById('theme-toggle');
+      var mBtn = document.getElementById('mobile-toggle');
+      var nav = document.getElementById('main-nav');
+      function syncLabel() {
+        if (!tBtn) return;
+        var dark = root.getAttribute('data-theme') === 'dark';
+        tBtn.textContent = dark ? 'Light' : 'Dark';
+      }
+      syncLabel();
+      if (tBtn) {
+        tBtn.addEventListener('click', function() {
+          var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+          root.setAttribute('data-theme', next);
+          try { localStorage.setItem('theme', next); } catch (e) {}
+          syncLabel();
+        });
+      }
+      if (mBtn && nav) {
+        mBtn.addEventListener('click', function() {
+          var open = nav.classList.toggle('open');
+          mBtn.setAttribute('aria-expanded', String(open));
+        });
+        document.addEventListener('keydown', function(e) {
+          if (e.key === 'Escape' && nav.classList.contains('open')) {
+            nav.classList.remove('open');
+            mBtn.setAttribute('aria-expanded', 'false');
+            mBtn.focus();
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

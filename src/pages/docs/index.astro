@@ -1,0 +1,37 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+<BaseLayout
+  title="Docs (preview) · MorphoNerva"
+  description="Preview of the MorphoNerva documentation format. Product documentation will follow the open-source release review."
+  canonicalPath="/docs/"
+  activeNav="docs"
+>
+  <section class="container">
+    <div class="page-header">
+      <div class="eyebrow">Documentation Preview</div>
+      <h1>Docs (preview)</h1>
+      <p class="lead">Preview of the MorphoNerva documentation format. Full OmniSim and OmniSDK documentation will follow the open-source release review.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="instrument-panel">
+        <div class="panel-head">
+          <span>PREVIEW ARTICLES</span>
+          <div style="display: flex; gap: 0.5rem;" id="docs-index">
+            <a href="#welcome" data-doc="welcome" class="btn-ghost">Welcome</a>
+            <a href="#formatting" data-doc="formatting" class="btn-ghost">Formatting</a>
+            <button type="button" id="copy-md" class="btn-ghost">Copy Markdown</button>
+          </div>
+        </div>
+        <div id="docs-body" class="prose" style="max-width: 72ch;">
+          <p>Loading preview document… (JavaScript required for live Markdown rendering; raw files are in <code>docs/pages/</code>.)</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline src="../assets/js/docs.js"></script>
+</BaseLayout>
