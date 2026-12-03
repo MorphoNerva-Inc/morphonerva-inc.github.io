@@ -57,3 +57,68 @@ Captures: `design/trial/claude/` (desktop p0/p1/p2, burst, mobile, reduced motio
 ## Gemini leg: not tested (needs spend)
 
 Date: 2026-12-03. Harness: Antigravity (`agy`), model `gemini-4-hydrogen-high`. Both runs failed before producing any output: the first because the configured model was not offered by the runtime, the second with `RESOURCE_EXHAUSTED (429): Individual quota reached`, reset in about 122 hours. No paid plan or credits were bought, per the trial rules. Result: not tested, no score. Re-run the leg if quota returns before the final jury, using the same fixture and brief as the other legs.
+## Candidate: Art Direction #1 (cinematic, scroll-choreographed)
+
+| Field | Value |
+|---|---|
+| Model | Claude Sonnet 5.5 (`claude-sonnet-5-5`), Claude Code harness |
+| Component | `HeroAd1` (`src/components/heroes/HeroAd1.tsx`, scene `ad1/FieldScene.tsx`) |
+| Preview route | `/trial/ad1/` (trial route, removed before go-live) |
+| Concept | One GPU point field re-arranged by scroll through four chapters: rest, event streams, converging aperture, sparse lattice. Giant chapter type ("Nothing changed." / "Something did." / "Only that part computes.") resolves into the headline and calls to action. Camera dolly plus pointer parallax. |
+| Rendering | Custom GLSL point shader (layouts blended in the vertex shader, comet-trail event windows), bloom, vignette, ACES tone mapping. Palette: ink on near-black with a single amber signal. |
+| Tiers | Desktop 26k points + bloom; mobile 7k points, DPR <= 1.25, no post-processing; reduced motion and no-WebGL get the SVG poster and the final copy, no pinning; Pause/Play control; 3D chunk lazy-loaded |
+| Disclosure shown | "Illustration: simulated event-driven activity. Not measured data." |
+| New dependencies / assets | None (reuses existing `three`, R3F, postprocessing, GSAP). No images. |
+| Build | `npm run build` and `npx tsc --noEmit` pass |
+| Known limits | Captured under software WebGL, so frame rate in the recording is not representative; chapter copy is hidden from the accessibility tree by design (the h1 carries the meaning). |
+| Blind-jury score | Not yet scored (author is Claude; scoring must come from a different vendor) |
+
+### Anti-pattern self-check (`deep-research-report.md`, "Reject stereotypical AI patterns")
+
+| Pattern | Result |
+|---|---|
+| Generic centred gradient hero | Pass: left-aligned oversized type over a full-bleed field, no gradient |
+| Random glassmorphism | Pass: none |
+| Interchangeable three-card sections | Pass: none in the hero |
+| Excessive rounded containers | Pass: square buttons, no cards |
+| Arbitrary purple/cyan glow | Pass: one amber signal on ink; bloom limited to event points |
+| Fake dashboards | Pass: none |
+| Repeated entrance fades | Pass: one chapter transition tied to scroll, not per-element fades |
+| Stock "AI brain" imagery | Pass: none |
+| Meaningless animated particles | Partial: the field is particles, but dim dots are idle units and only event points light up; the lit fraction is the message. Needs jury judgement |
+| Placeholder testimonials / decorative graphs | Pass: none |
+
+Captures and recordings: `C:\MorphoNerva\website_previews\v3.1-ad13\rec\` (`ad1-*`).
+
+*Evidence label: illustration, simulated, not measured.*
+
+## Candidate: Art Direction #3 (restrained scientific-editorial)
+
+| Field | Value |
+|---|---|
+| Model | Claude Sonnet 5.5 (`claude-sonnet-5-5`), Claude Code harness |
+| Component | `HeroAd3` (`src/components/heroes/HeroAd3.tsx`, scene `ad3/RasterScene.tsx`, data `ad3/rasterData.ts`) |
+| Preview route | `/trial/ad3/` (trial route, removed before go-live) |
+| Concept | One honest figure instead of an effect: the same synthetic stimulus (a bump sweeping across 40 channels for 150 ticks, seed 3303) sampled by a clocked system (every sample) and an event-driven one (only samples that changed by more than 0.05). Scroll sweeps time, hover scrubs it. The caption counts are computed from the plotted data. |
+| Rendering | Orthographic R3F instanced quads, flat, no post-processing. Paper ground, ink type, one vermilion mark. |
+| Tiers | No JS / no WebGL / reduced motion: complete server-rendered SVG figure, all copy and links; mobile DPR <= 1.5 and shorter figure; offscreen pause |
+| Disclosure shown | "Illustration: synthetic stimulus. Not measured data. Not a hardware result." The percentage in the caption is a property of the synthetic stimulus and threshold, not a claim about any device. |
+| New dependencies / assets | None |
+| Build | `npm run build` and `npx tsc --noEmit` pass |
+| Known limits | The 20% event share is a function of the chosen stimulus and threshold; it must not be quoted as a hardware or workload result. Recording made under software WebGL. |
+| Blind-jury score | Not yet scored |
+
+### Anti-pattern self-check
+
+| Pattern | Result |
+|---|---|
+| Generic centred gradient hero | Pass: asymmetric two-column editorial layout, flat paper ground |
+| Random glassmorphism / rounded containers / cards | Pass: hairline rules only |
+| Arbitrary purple/cyan glow | Pass: no glow, one vermilion mark |
+| Fake dashboards / decorative graphs | Pass: the figure is the content; axes, caption, seed and threshold are stated and every count is computed from the plotted data |
+| Repeated entrance fades | Pass: none; only time sweep tied to scroll |
+| Meaningless particles / stock imagery | Pass: none |
+
+Captures and recordings: `C:\MorphoNerva\website_previews\v3.1-ad13\rec\` (`ad3-*`).
+
+*Evidence label: illustration, synthetic stimulus, not measured.*
