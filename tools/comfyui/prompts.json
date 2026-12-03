@@ -1,0 +1,29 @@
+{
+  "style_suffix": "editorial cyanotype print and fine ink line illustration, Prussian blue on warm off-white paper with a single small amber accent, visible paper grain, hand-drawn hatching, restrained composition, generous negative space, unsigned print with clean margins, no signature, no text, no lettering, no logos, no watermark, no human faces",
+  "negative_note": "FLUX.1-schnell has no negative prompt; anti-patterns are avoided by wording: no glowing brains, no holograms, no neon, no circuit-board brains, no robots with human faces.",
+  "width": 1024,
+  "height": 640,
+  "steps": 4,
+  "cards": [
+    {
+      "id": "machines-infrastructure",
+      "subject": "a single horizontal-axis wind turbine on a low grassy ridge drawn as an accurate engineering side elevation, three blades, tower and nacelle correctly proportioned, a few tiny concentric sound-wave marks radiating from the gearbox"
+    },
+    {
+      "id": "remote-harsh",
+      "subject": "a lone ocean instrument buoy riding a heavy swell at dusk, spray and rain streaks, a faint thin antenna mast, wide empty sea"
+    },
+    {
+      "id": "orbital-aerospace",
+      "subject": "a small boxy earth-observation satellite with folded solar panels drifting above the curved limb of the earth, thin orbit line arcing across the frame"
+    },
+    {
+      "id": "scientific-computing",
+      "subject": "a laboratory bench seen from above with an oscilloscope trace, a notebook of hand-drawn spike rasters, a coiled probe cable and a small bare development board, all drawn as a technical still life"
+    },
+    {
+      "id": "event-vision",
+      "subject": "a hummingbird mid-flight rendered as a sparse scatter of tiny dots only where its wings and edges move, the still background left almost blank"
+    }
+  ]
+}

@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import RoadmapJourneyScene from '../../components/scenes/RoadmapJourneyScene.tsx';
 ---
 <BaseLayout
   title="Roadmap · MorphoNerva"
@@ -14,6 +15,8 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       <p class="lead">From numerical contract and Prototype 0 RTL verification to FPGA hardware bring-up and custom silicon.</p>
     </div>
   </section>
+
+  <RoadmapJourneyScene client:visible />
 
   <section class="section">
     <div class="container">
