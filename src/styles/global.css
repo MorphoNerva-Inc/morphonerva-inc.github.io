@@ -238,7 +238,7 @@ tr:last-child td { border-bottom: none; }
 .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 2rem; margin-bottom: 2rem; }
 @media (max-width: 820px) { .footer-grid { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 520px) { .footer-grid { grid-template-columns: 1fr; } }
-.footer-col h4 { font-family: var(--font-mono); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.07em; color: var(--text-subtle); margin-bottom: 0.75rem; }
+.footer-col h4, .footer-col .footer-heading { font-weight: 600; line-height: 1.2; font-family: var(--font-mono); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.07em; color: var(--text-subtle); margin-bottom: 0.75rem; }
 .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.45rem; font-size: 0.9rem; }
 .footer-col a { color: var(--text-muted); }
 .footer-col a:hover { color: var(--text); }
