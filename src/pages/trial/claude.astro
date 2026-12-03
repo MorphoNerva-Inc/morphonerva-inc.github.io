@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import HeroClaude from '../../components/heroes/HeroClaude.tsx';
+---
+<BaseLayout
+  title="Hero trial · Claude · MorphoNerva"
+  description="Model-trial preview: Art Direction #2, editorial scientific / architectural 3D hero. Illustration only."
+  canonicalPath="/trial/claude/"
+  activeNav="home"
+>
+  <HeroClaude client:load base="../../" />
+
+  <section class="section">
+    <div class="container">
+      <div class="eyebrow">Model trial · candidate</div>
+      <h2 style="font-size: clamp(1.5rem, 2.6vw, 2rem); margin-bottom: 0.75rem;">Art Direction #2: editorial scientific / architectural</h2>
+      <p class="prose">
+        A technical plate of a stylised tile array, seen through a telephoto lens so it reads almost like an orthographic drawing.
+        Sparse events start wavefronts; only some of the tiles a wavefront touches fire, lift and glow, then settle.
+        Scroll orbits the camera from an isometric plate to a raking elevation to a plan view. Click or drag on the array to add an event.
+      </p>
+      <p class="figure-caption">Illustration: simulated event-driven activity. Not measured data. Tile count, wave speed and firing density are visual choices, not hardware parameters.</p>
+    </div>
+  </section>
+</BaseLayout>
