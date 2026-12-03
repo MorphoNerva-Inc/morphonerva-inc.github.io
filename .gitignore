@@ -3,3 +3,4 @@ dist/
 .astro/
 _site_preview/
 *.log
+__pycache__/

@@ -48,3 +48,13 @@ They are based on textbook models and made-up example data, and the scripts that
 The MorphoNerva logo (`org-logo.png`, `logo-mark.png`, favicons) belongs to MorphoNerva, Inc. and is not covered by the licences above.
 
 > Diagrams on this site are illustrations, not measurement results. Photographs are used under their licences as listed above. None show MorphoNerva hardware.
+
+## 3D concept renders (generated)
+
+Original renders made with open-source Blender 5.3 (Cycles, CPU). Each is a **3D concept render (illustrative, not measured hardware)**; they show abstract tile arrays and make no claim about real layout, RTL or performance. No third-party assets were used. Regenerate with `blender -b -P tools/blender/<script>.py -- theme=<dark|light> w=1600 h=900 samples=24 out=<path>`; shared helpers are in `tools/blender/common.py`.
+
+| Image | Generator | Licence | Generated |
+|---|---|---|---|
+| `assets/renders/core-die-{dark,light}.webp` (+ `-og-1200x630`) | `tools/blender/core_die.py` | Original work (MorphoNerva) | 2026-12-02 |
+| `assets/renders/system-board-{dark,light}.webp` (+ `-og-1200x630`) | `tools/blender/system_board.py` | Original work (MorphoNerva) | 2026-12-02 |
+| `assets/renders/pipeline-sculpture-{dark,light}.webp` (+ `-og-1200x630`) | `tools/blender/pipeline_sculpture.py` | Original work (MorphoNerva) | 2026-12-02 |
