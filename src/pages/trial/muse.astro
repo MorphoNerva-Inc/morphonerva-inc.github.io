@@ -1,0 +1,71 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import HeroMuse from '../../components/heroes/HeroMuse.tsx';
+---
+<BaseLayout
+  title="Model trial · Muse 3D hero candidate — MorphoNerva"
+  description="Standalone preview of the Muse living-silicon 3D hero candidate for Website v3.1: sparse events ripple across a stylised neuromorphic tile field."
+  canonicalPath="/trial/muse/"
+>
+  <section class="container">
+    <div class="page-header">
+      <div class="eyebrow">Model trial · Muse · living silicon</div>
+      <h1>Muse 3D hero candidate</h1>
+      <p class="lead">
+        A full-bleed cinematic 3D hero: an original, stylised neuromorphic tile field where sparse
+        sensor events ripple across cores with bloom and depth of field, reacting to cursor and
+        touch, with the camera choreographed on scroll.
+      </p>
+      <div class="cta-row" style="margin-top: 1.4rem;">
+        <a href="../../index.html" class="btn-primary">Back to home</a>
+        <a href="../../technology/index.html" class="btn-secondary">How it works</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-flush">
+    <div class="container">
+      <HeroMuse client:visible />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="eyebrow">Fixture checklist</div>
+      <h2 style="font-size: clamp(1.5rem, 2.6vw, 2rem); margin-bottom: 1rem;">Guardrails verified on this page</h2>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Muse hero fixture checklist">
+        <table>
+          <thead>
+            <tr><th>Requirement</th><th>How it is met</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Reduced motion</td><td><code>prefers-reduced-motion: reduce</code> freezes the scene to a pre-seeded static frame and stops scroll choreography.</td></tr>
+            <tr><td>Controls</td><td>Pause / Play toggle plus a momentary “Trigger burst” ripple wave, both keyboard-operable buttons.</td></tr>
+            <tr><td>Mobile</td><td>Pixel ratio capped with <code>dpr=[1, 1.5]</code>; post-processing multisampling off; instanced draw calls (3 total).</td></tr>
+            <tr><td>Offscreen</td><td>IntersectionObserver switches the canvas to <code>frameloop="never"</code> when scrolled out of view.</td></tr>
+            <tr><td>No-JS access</td><td>All copy, CTAs, checklist and disclosure are plain HTML; the canvas is labelled illustration only.</td></tr>
+            <tr><td>Disclosure</td><td>“Illustration: simulated event-driven activity. Not measured data.” No mechanisms, no numbers, no hardware photos.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="eyebrow" style="margin-top: 2.25rem;">Trial metadata (for docs/website/MODEL_TRIAL.md)</div>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Muse trial metadata">
+        <table>
+          <thead>
+            <tr><th>Field</th><th>Value</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Model</td><td>Muse Spark, via the Mira coding bench (Meta Muse Code CLI)</td></tr>
+            <tr><td>Reasoning</td><td>Standard (non-extended) session reasoning; deterministic seeded layout, HDR-boosted instancing for bloom</td></tr>
+            <tr><td>Branch</td><td><code>mira/MORP-122-muse-hero-omnisim</code></td></tr>
+            <tr><td>Routes</td><td><code>/trial/muse/</code> (hero) · <code>/trial/omni-pipeline/</code> (pipeline flythrough)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="figure-caption" style="margin-top: 1.25rem;">
+        Record this route with Playwright (or equivalent) for the blind jury: one still plus one scroll-and-burst
+        interaction clip, per the MORP-122 model-trial protocol.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import HeroAd1 from '../../components/heroes/HeroAd1.tsx';
+---
+<BaseLayout
+  title="Hero trial · Art Direction 1 · MorphoNerva"
+  description="Model-trial preview: Art Direction #1, cinematic scroll-choreographed event field. Illustration only."
+  canonicalPath="/trial/ad1/"
+  activeNav="home"
+>
+  <HeroAd1 client:load base="../../" />
+
+  <section class="section">
+    <div class="container">
+      <div class="eyebrow">Trial route · removed before go-live</div>
+      <h2 style="font-size: clamp(1.5rem, 2.6vw, 2rem); margin-bottom: 0.75rem;">Art Direction #1: cinematic, scroll-choreographed</h2>
+      <p class="prose">
+        One field of points is re-arranged by scroll through four chapters: rest, event, focus, sparse.
+        Nearly every point stays dim; only points inside a travelling event light up, so the picture itself says that most of the system is idle.
+      </p>
+      <p class="figure-caption">Illustration: simulated event-driven activity. Not measured data. Point counts, speeds and layouts are visual choices, not hardware parameters.</p>
+    </div>
+  </section>
+</BaseLayout>
