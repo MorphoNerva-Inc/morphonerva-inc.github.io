@@ -22,7 +22,8 @@ const {
 const siteUrl = 'https://morphonerva-inc.github.io';
 const canonical = `${siteUrl}${canonicalPath}`;
 const ogImage = `${siteUrl}/assets/images/og-image.png`;
-const base = is404 ? '/' : (canonicalPath === '/' ? '' : '../');
+const depth = canonicalPath.split('/').filter(Boolean).length;
+const base = is404 || depth === 0 ? (is404 ? '/' : '') : '../'.repeat(depth);
 
 const orgSchema = {
   '@context': 'https://schema.org',
