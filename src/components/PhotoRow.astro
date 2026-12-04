@@ -1,0 +1,36 @@
+---
+/**
+ * A section of two or three credited photographs, used as the "image slot" on each page.
+ *
+ *   <PhotoRow slugs={['fpga-board-redpitaya', 'oscilloscope-probes-pcb']} />
+ *   <PhotoRow slugs={['wind-farm-seymour']} wide />
+ */
+import PhotoFigure from './PhotoFigure.astro';
+import photos from '../data/photos.json';
+
+interface Props {
+  slugs: (keyof typeof photos)[];
+  /** One full-width photograph instead of a grid. */
+  wide?: boolean;
+  label?: string;
+}
+
+const { slugs, wide = false, label = 'Photographs' } = Astro.props;
+const sizes = wide ? '(min-width: 1200px) 1200px, 100vw' : slugs.length >= 3 ? '(min-width: 900px) 33vw, 100vw' : '(min-width: 900px) 50vw, 100vw';
+---
+<section class="section photo-row-section" aria-label={label}>
+  <div class:list={['container', 'photo-row', { 'is-wide': wide, 'is-three': slugs.length >= 3 }]}>
+    {slugs.map((slug) => <PhotoFigure slug={slug} sizes={sizes} />)}
+  </div>
+</section>
+
+<style>
+  .photo-row { display: grid; gap: 1.5rem 2rem; grid-template-columns: 1fr; align-items: start; }
+  @media (min-width: 760px) {
+    .photo-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .photo-row.is-wide { grid-template-columns: 1fr; }
+  }
+  @media (min-width: 1000px) {
+    .photo-row.is-three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+</style>

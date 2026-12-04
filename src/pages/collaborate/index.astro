@@ -1,6 +1,39 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import AmbientFieldScene from '../../components/scenes/AmbientFieldScene.tsx';
+import PhotoRow from '../../components/PhotoRow.astro';
+import MachineFigure from '../../components/applications/MachineFigure.tsx';
+import GestureFigure from '../../components/applications/GestureFigure.tsx';
+import RobotFigure from '../../components/applications/RobotFigure.tsx';
+import AudioFigure from '../../components/applications/AudioFigure.tsx';
+import '../../components/applications/applications.css';
+
+const apps = [
+  {
+    id: 'industrial-sensing',
+    name: 'Industrial sensing',
+    what: 'Vibration and machine-health monitoring on pumps, fans, motors and turbines, where a sensor node must run for years on a small power budget and only report when a machine changes.',
+    why: 'A healthy machine produces a steady, predictable signal. The information is in the rare changes: an impact from a cracked bearing, a new resonance. Event-driven processing spends its work on those changes and idles in between.',
+  },
+  {
+    id: 'event-vision',
+    name: 'Event vision',
+    what: 'Gesture, motion and change detection with event cameras, whose pixels report brightness changes on their own instead of sending whole frames.',
+    why: 'An event camera already delivers sparse, timed changes. Processing them as events keeps the microsecond timing and avoids rebuilding frames only to throw most pixels away.',
+  },
+  {
+    id: 'robotics',
+    name: 'Robotics',
+    what: 'Fast reactions for small robots and drones: obstacle approach, collision avoidance and motion tracking, on a tight power and weight budget.',
+    why: 'The moments that need the fastest response, such as an obstacle closing in, are also the moments with the most change. Event-driven work scales with that change, and costs little while the robot is idle.',
+  },
+  {
+    id: 'edge-audio',
+    name: 'Edge audio',
+    what: 'Always-on listening for wake words and acoustic events such as knocks, alarms or breaking glass, in devices that must listen for months on a battery.',
+    why: 'Most of the time nothing is happening. A cochlea-style front end that reports only level changes leaves the processor almost idle in silence, and wakes the rest of the system only when sound appears.',
+  },
+];
 ---
 <BaseLayout
   title="Work with us · MorphoNerva"
@@ -23,6 +56,35 @@ import AmbientFieldScene from '../../components/scenes/AmbientFieldScene.tsx';
     </section>
   </div>
 
+  <section class="section" id="applications">
+    <div class="container">
+      <div class="eyebrow">Applications</div>
+      <h2 style="font-size: clamp(1.6rem, 3vw, 2.1rem); margin-bottom: 0.8rem;">Where event-driven sensing should pay off</h2>
+      <p class="prose">
+        These are the problems we are designing for. Each one comes with a small synthetic sensor scenario built from a textbook physical model, so
+        you can see the dynamics an event-driven processor would face. They are intended uses: nothing here is deployed, and no MorphoNerva hardware has
+        processed these signals. If one of them is your problem, we want to hear about it.
+      </p>
+      {apps.map((a, i) => (
+        <article class="ap-block" id={a.id}>
+          <div class="ap-block-head">
+            <h3>{a.name}</h3>
+            <span class="ap-status">Intended use · not deployed</span>
+          </div>
+          <div class="ap-cols">
+            <p>{a.what}</p>
+            <p class="ap-why"><strong>Why event-driven helps here</strong>{a.why}</p>
+          </div>
+          <div class="ap-photo" data-photo-slot={a.id}></div>
+          {i === 0 && <MachineFigure client:visible />}
+          {i === 1 && <GestureFigure client:visible />}
+          {i === 2 && <RobotFigure client:visible />}
+          {i === 3 && <AudioFigure client:visible />}
+        </article>
+      ))}
+    </div>
+  </section>
+
   <section class="section">
     <div class="container">
       <h2 style="font-size: 1.55rem; margin-bottom: 1rem;">Who we want to hear from</h2>
@@ -42,4 +104,8 @@ import AmbientFieldScene from '../../components/scenes/AmbientFieldScene.tsx';
       </div>
     </div>
   </section>
+
+  {/* Image slot (imagery track): credited photographs; see tools/photos/manifest.json. */}
+  <PhotoRow slugs={['nasa-engineers-lab']} wide label="Photograph: bench evaluation" />
+  <PhotoRow slugs={['pipeline-inspection-robot', 'robot-arm-factory', 'weather-station-alpine']} label="Photographs: candidate application settings" />
 </BaseLayout>

@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { readFileSync } from 'node:fs';
 import { renderPreview } from '../../lib/renderPreview.js';
+import PhotoFigure from '../../components/PhotoFigure.astro';
 
 const articles = ['welcome', 'formatting'].map((id) => {
   const source = readFileSync(new URL(`../../../public/docs/pages/${id}.md`, import.meta.url), 'utf8');
@@ -19,6 +20,13 @@ const articles = ['welcome', 'formatting'].map((id) => {
       <div class="eyebrow">Documentation Preview</div>
       <h1>Docs (preview)</h1>
       <p class="lead">Preview of the MorphoNerva documentation format. Full OmniSim and OmniSDK documentation will follow the open-source release review.</p>
+    </div>
+    <div class="docs-photo">
+      <PhotoFigure
+        slug="electronics-workbench"
+        sizes="(min-width: 900px) 720px, 100vw"
+        caption="An electronics workbench. Documentation is written for the people at benches like this: engineers bringing up a board and checking it against a reference."
+      />
     </div>
   </section>
 
@@ -49,5 +57,6 @@ const articles = ['welcome', 'formatting'].map((id) => {
   .docs-toolbar, #docs-index { flex-wrap: wrap; }
   #docs-index { display: flex; gap: 0.5rem; }
   article { scroll-margin-top: 5rem; }
+  .docs-photo { max-width: 720px; padding: 1.5rem 0 3rem; }
   #docs-body :global(pre) { overflow-x: auto; }
 </style>
