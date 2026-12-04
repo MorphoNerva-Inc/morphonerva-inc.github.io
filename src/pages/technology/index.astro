@@ -1,7 +1,9 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import NeuronSpikeScene from '../../components/scenes/NeuronSpikeScene.tsx';
-import EventCameraScene from '../../components/scenes/EventCameraScene.tsx';
+import SensorFlagship from '../../components/flagship/SensorFlagship.tsx';
+import HardwareZoom from '../../components/flagship/HardwareZoom.tsx';
+import { TimelineFigure, MembraneFigure, OperatorConcepts } from '../../components/flagship/PaperFigures.tsx';
 ---
 <BaseLayout
   title="How it works · MorphoNerva"
@@ -34,7 +36,19 @@ import EventCameraScene from '../../components/scenes/EventCameraScene.tsx';
   </section>
 
   <section class="section">
-    <div class="container split-grid">
+    <div class="container">
+      <div class="eyebrow">Concepts</div>
+      <h2>Time, state and the operators</h2>
+      <p class="prose">Two ideas carry the rest of this page: work follows events instead of a clock, and each neuron holds a small state that changes only when something touches it.</p>
+      <TimelineFigure client:visible />
+      <MembraneFigure client:visible />
+      <h3>Operator concepts</h3>
+      <OperatorConcepts client:visible />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
       <div>
         <h2>Sensors can work the same way</h2>
         <p class="prose">
@@ -44,7 +58,10 @@ import EventCameraScene from '../../components/scenes/EventCameraScene.tsx';
           Pairing sparse sensors with an event-driven processor keeps memory traffic and dynamic power proportional to real-world activity.
         </p>
       </div>
-      <EventCameraScene client:visible />
+      <SensorFlagship client:visible />
+      <h3 style="margin-top:2rem">Under the hood: sensor, package, die, architecture</h3>
+      <p class="prose">Follow the event stream into a processor. The levels below are a theoretical, generic picture, labelled as such, and will be updated as designs are cleared for release.</p>
+      <HardwareZoom client:visible />
     </div>
   </section>
 
