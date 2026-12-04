@@ -91,6 +91,7 @@ const navItems = [
   </noscript>
   <script is:inline>
     (function() {
+      document.documentElement.classList.add('js');
       try {
         var q = new URLSearchParams(location.search).get('theme');
         var saved = (q === 'light' || q === 'dark') ? q : localStorage.getItem('theme');

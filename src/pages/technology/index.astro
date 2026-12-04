@@ -2,6 +2,10 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import NeuronSpikeScene from '../../components/scenes/NeuronSpikeScene.tsx';
 import EventCameraScene from '../../components/scenes/EventCameraScene.tsx';
+import PhotoRow from '../../components/PhotoRow.astro';
+import SensorFlagship from '../../components/flagship/SensorFlagship.tsx';
+import HardwareZoom from '../../components/flagship/HardwareZoom.tsx';
+import { TimelineFigure, MembraneFigure, OperatorConcepts } from '../../components/flagship/PaperFigures.tsx';
 ---
 <BaseLayout
   title="How it works · MorphoNerva"
@@ -34,17 +38,32 @@ import EventCameraScene from '../../components/scenes/EventCameraScene.tsx';
   </section>
 
   <section class="section">
-    <div class="container split-grid">
+    <div class="container">
+      <div class="eyebrow">Concepts</div>
+      <h2>Time, state and the operators</h2>
+      <p class="prose">Two ideas carry the rest of this page: work follows events instead of a clock, and each neuron holds a small state that changes only when something touches it.</p>
+      <TimelineFigure client:visible />
+      <MembraneFigure client:visible />
+      <h3>Operator concepts</h3>
+      <OperatorConcepts client:visible />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
       <div>
         <h2>Sensors can work the same way</h2>
         <p class="prose">
-          Conventional frame cameras and ADCs transmit every sample on every tick, even when a scene is completely static. Event-based sensors emit packets only where brightness or signal amplitude changes.
+          A frame camera samples a full image at a configured rate. An event camera reports local brightness changes with a timestamp and polarity. These are different representations of the same changing scene; their data volumes depend on the scene, sensor settings and encoding.
         </p>
         <p class="prose">
-          Pairing sparse sensors with an event-driven processor keeps memory traffic and dynamic power proportional to real-world activity.
+          The comparison below is an original synthetic scene and an illustrative readout-energy model. It isolates a few assumptions for teaching and does not predict the energy of a particular sensor or processor.
         </p>
       </div>
-      <EventCameraScene client:visible />
+      <SensorFlagship client:visible />
+      <h3 style="margin-top:2rem">Under the hood: sensor, package, die, architecture</h3>
+      <p class="prose">Follow a generic sensor module through a package and die to a conceptual set of processing roles. The drawing is theoretical, uses schematic coordinates, and contains no MorphoNerva floorplan or internal data paths.</p>
+      <HardwareZoom client:visible />
     </div>
   </section>
 
@@ -71,4 +90,8 @@ import EventCameraScene from '../../components/scenes/EventCameraScene.tsx';
       </div>
     </div>
   </section>
+
+  {/* Image slot (imagery track): credited photographs; see tools/photos/manifest.json. */}
+  <PhotoRow slugs={['event-camera-comparison']} wide label="Photograph: frames versus events" />
+  <PhotoRow slugs={['prophesee-event-camera-kit', 'transistor-die-bond-wires', 'die-shot-hd61700']} label="Photographs: sensor, package and die" />
 </BaseLayout>

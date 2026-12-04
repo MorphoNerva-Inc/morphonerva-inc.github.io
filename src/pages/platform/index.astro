@@ -1,55 +1,143 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import OmniPipelineScene from '../../components/scenes/OmniPipelineScene.tsx';
+import PlatformExplorer from '../../components/platform/PlatformExplorer.tsx';
+import WorkedExample from '../../components/platform/WorkedExample.tsx';
+import PhotoRow from '../../components/PhotoRow.astro';
+import { BLOCKS, LANES } from '../../components/platform/blocks';
 ---
 <BaseLayout
   title="OmniSim / OmniSDK platform — MorphoNerva"
-  description="The OmniSim / OmniSDK workflow as a 3D flythrough: model to NIR to compiler to core at block level."
+  description="The MorphoNerva platform as six explorable blocks, from a model in your framework to an FPGA prototype and an evidence bundle, with a worked example you can step through."
   canonicalPath="/platform/"
   activeNav="platform"
 >
+  <noscript><style is:inline>.pf-needs-js { display: none !important; }</style></noscript>
+
   <section class="container">
     <div class="page-header">
-      <div class="eyebrow">OmniSim / OmniSDK</div>
-      <h1>From model to core</h1>
-      <p class="lead">
-        From a model in a familiar framework to event-driven execution on the core — a 3D
-        flythrough of the pipeline, shown at block level. Scroll to glide along the spine,
-        or pick a stage to focus it.
+      <div class="eyebrow">OmniSim / OmniSDK · platform note</div>
+      <h1>From model to core, block by block</h1>
+      <p class="lead pf-abstract">
+        A public, block-level view of a possible path from a spiking model through model exchange, simulation, compilation,
+        a prototype target, and an evidence bundle. This describes development goals and intended interfaces, not a claim
+        that every block is complete or that a hardware implementation has been verified. The worked example below is a
+        textbook-style synthetic demonstration; its parameters and results are not MorphoNerva product rules.
       </p>
       <div class="cta-row" style="margin-top: 1.4rem;">
-        <a href="../technology/index.html" class="btn-primary">How it works</a>
-        <a href="../collaborate/index.html" class="btn-secondary">Tell us your sensing problem</a>
+        <a href="#fig-1" class="btn-primary">Explore the blocks</a>
+        <a href="#fig-2" class="btn-secondary">Step through the example</a>
       </div>
-    </div>
-  </section>
-
-  <section class="section-flush">
-    <div class="container">
-      <OmniPipelineScene client:visible />
     </div>
   </section>
 
   <section class="section">
     <div class="container">
-      <div class="eyebrow">What each block means</div>
-      <h2 style="font-size: clamp(1.5rem, 2.6vw, 2rem); margin-bottom: 1rem;">The four stages</h2>
-      <div class="table-wrap" tabindex="0" role="region" aria-label="Pipeline stages">
-        <table>
-          <thead>
-            <tr><th>Stage</th><th>Role</th></tr>
-          </thead>
-          <tbody>
-            <tr><td><strong>01 · Model</strong></td><td>Train or import a spiking model with familiar tools.</td></tr>
-            <tr><td><strong>02 · NIR graph</strong></td><td>An open, framework-neutral graph both OmniSim and the toolchain share.</td></tr>
-            <tr><td><strong>03 · Compiler</strong></td><td>Maps the graph onto core resources.</td></tr>
-            <tr><td><strong>04 · Core</strong></td><td>Runs the network event by event; quiet inputs cost quiet work.</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="figure-caption" style="margin-top: 1.25rem;">
-        Block-level illustration, not a hardware or compiler specification.
+      <div class="eyebrow">1 · Motivation</div>
+      <h2 style="font-size: clamp(1.5rem, 2.6vw, 2rem); margin-bottom: 0.9rem;">Why a platform, not just a chip</h2>
+      <p class="prose">
+        A usable neuromorphic platform should let researchers move models between tools and inspect how results change
+        across representations. The planned platform is intended to support those workflows, including comparison between
+        a reference model and a hardware target. These are development and verification goals; each capability needs
+        implementation evidence before it can be described as delivered.
       </p>
     </div>
   </section>
+
+  <section class="section-flush">
+    <div class="container">
+      <div class="eyebrow">2 · Architecture</div>
+      <h2 style="font-size: clamp(1.5rem, 2.6vw, 2rem); margin-bottom: 0.4rem;">Six blocks, five layers</h2>
+      <p class="prose" style="margin-bottom: 1.2rem;">
+        Select a block, or tab to it and press Enter. The panel opens in layers: what it is and why it matters first, then its
+        typed inputs and outputs, then where it sits and how much evidence stands behind it.
+      </p>
+      <PlatformExplorer client:visible />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="eyebrow">3 · Worked example</div>
+      <h2 style="font-size: clamp(1.5rem, 2.6vw, 2rem); margin-bottom: 0.4rem;">One vibration record, through every block</h2>
+      <p class="prose" style="margin-bottom: 1.2rem;">
+        In this textbook-style example, synthetic sensor signals pass through a small illustrative model. Use the stepper
+        to move between blocks and the scrubber to move through time. Its chosen parameters and computed values explain
+        the example only; they do not define product behavior or the hardware numerical contract.
+      </p>
+      <WorkedExample client:visible />
+      <noscript><WorkedExample staticOnly /></noscript>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="eyebrow">4 · Reference table</div>
+      <h2 style="font-size: clamp(1.5rem, 2.6vw, 2rem); margin-bottom: 1rem;">Table 1. Blocks, inputs and outputs</h2>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Table 1: platform blocks with inputs and outputs">
+        <table>
+          <thead>
+            <tr><th>Step · block</th><th>Layer</th><th>Inputs</th><th>Outputs</th><th>Evidence</th></tr>
+          </thead>
+          <tbody>
+            {BLOCKS.map((b) => (
+              <tr>
+                <td><strong>{String(b.step).padStart(2, '0')} · {b.name}</strong><br /><span style="color: var(--text-muted); font-size: 0.86rem;">{b.gist}</span></td>
+                <td>{LANES.find((l) => l.id === b.lane)?.label}</td>
+                <td>{b.inputs.map((p) => <div><strong>{p.name}</strong>: {p.type}</div>)}</td>
+                <td>{b.outputs.map((p) => <div><strong>{p.name}</strong>: {p.type}</div>)}</td>
+                <td><span class="evidence-tag">{b.tier}</span></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="figure-caption" style="max-width: 92ch;">
+        Table 1. The same six blocks as Fig. 1, in one place for reading or printing. Types give format and units where they
+        exist. Evidence: CONCEPTUAL; this is a public block-level description, not a hardware or compiler specification.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container split-grid">
+      <div>
+        <div class="eyebrow">5 · What this means for hardware</div>
+        <div class="pf-hw">
+          <h3>For a hardware engineer</h3>
+          <p>
+            A verification goal is to compare hardware behavior with a documented reference model and investigate any
+            differences. Fig. 2 illustrates how two deliberately simplified textbook models can produce different traces
+            under one synthetic input. It is not evidence of agreement with hardware, a statement of the product's
+            numerical rules, or a measurement of work or energy.
+          </p>
+        </div>
+      </div>
+      <div>
+        <div class="eyebrow">6 · Limitations</div>
+        <ul class="prose" style="padding-left: 1.1rem; display: grid; gap: 0.4rem; font-size: 0.98rem;">
+          <li>Fig. 1 is a public, block-level view. Compiler internals and the core’s numerical format are not shown.</li>
+          <li>Fig. 2 is a textbook-style synthetic demonstration with illustrative parameters and a browser-emulated target. It is not a hardware run, does not define product rules, and implies nothing about energy or speed.</li>
+          <li>No FPGA measurements are published yet. FPGA bring-up is the next step on the <a href="../roadmap/index.html">roadmap</a>.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="eyebrow">References</div>
+      <ol class="pf-refs">
+        <li>J. E. Pedersen et al., “Neuromorphic intermediate representation: A unified instruction set for interoperable brain-inspired computing,” <em>Nature Communications</em> 15, 8122 (2024). <a href="https://doi.org/10.1038/s41467-024-52259-9">doi:10.1038/s41467-024-52259-9</a>; project: <a href="https://neuroir.org">neuroir.org</a>.</li>
+        <li>J. K. Eshraghian et al., “Training spiking neural networks using lessons from deep learning,” <em>Proceedings of the IEEE</em> 111(9), 2023. <a href="https://doi.org/10.1109/JPROC.2023.3308088">doi:10.1109/JPROC.2023.3308088</a>; snnTorch: <a href="https://github.com/jeshraghian/snntorch">github.com/jeshraghian/snntorch</a>.</li>
+        <li>Open Neuromorphic community, <a href="https://open-neuromorphic.org">open-neuromorphic.org</a>.</li>
+      </ol>
+      <div class="cta-row" style="margin-top: 1.6rem;">
+        <a href="../technology/index.html" class="btn-primary">How the core works</a>
+        <a href="../collaborate/index.html" class="btn-secondary">Tell us your sensing problem</a>
+      </div>
+    </div>
+  </section>
+  <PhotoRow slugs={['fpga-board-redpitaya', 'oscilloscope-probes-pcb']} label="Photographs: FPGA target and board measurement" />
+  <PhotoRow slugs={['die-shot-hd61700-cells']} wide label="Photograph: standard cells on a die" />
+
 </BaseLayout>
