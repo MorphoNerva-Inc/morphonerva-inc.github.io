@@ -5,16 +5,17 @@
 //
 // Usage (from repo root):
 //   node tools/perf/measure.mjs --dist dist --out docs/perf/receipts/<run-id>
-//     [--chrome "C:\Program Files\Google\Chrome\Application\chrome.exe"]
+//     [--chrome <path-to-chrome>]   (or env CHROME_PATH; autodetected otherwise)
 //     [--pages /,/technology/,/platform/] [--quick]
 //
 // Evidence label for every number this script emits: MEASURED (lab).
 // Same-machine, same-build comparisons only — never a universal claim.
-import { spawn } from 'node:child_process';
+import { spawn, execFileSync } from 'node:child_process';
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
-import { join, extname } from 'node:path';
+import { join, extname, isAbsolute } from 'node:path';
+import { gzipSync } from 'node:zlib';
 import { tmpdir } from 'node:os';
 
 const raw = process.argv.slice(2);
@@ -28,9 +29,16 @@ for (let i = 0; i < raw.length; i++) {
   else args[a.slice(2)] = true;
 }
 const DIST = args.dist ?? 'dist';
-const OUT = args.out ?? `docs/perf/receipts/local-${Date.now()}`;
-const CHROME =
-  args.chrome ?? 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
+const OUT = args.out ?? 'docs/perf/receipts/local';
+const CHROME_CANDIDATES = [
+  process.env.CHROME_PATH,
+  'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
+  '/usr/bin/google-chrome', '/usr/bin/chromium', '/usr/bin/chromium-browser',
+  '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+];
+const CHROME = args.chrome ?? CHROME_CANDIDATES.find((c) => c && existsSync(c));
+if (!CHROME) { console.error('FATAL: no Chrome found; pass --chrome or set CHROME_PATH'); process.exit(1); }
+const TRACE_PAGES = String(args['trace-pages'] ?? '/').split(',');
 const PAGES = String(args.pages ?? '/,/technology/,/platform/').split(',');
 const QUICK = Boolean(args.quick);
 const FPS_MS = QUICK ? 2500 : 6000;
@@ -81,7 +89,7 @@ class Cdp {
 async function launchChrome(port, userDir) {
   const proc = spawn(CHROME, [
     `--remote-debugging-port=${port}`, '--headless=new', '--no-first-run',
-    '--no-default-browser-check', `--user-data-dir=${userDir}`,
+    '--no-default-browser-check', `--user-data-dir=${userDir}`, '--enable-precise-memory-info',
     // Uncapped BeginFrames: rAF deltas then measure true production cost
     // (JS + GPU) instead of vsync-idle. Lab-only; absolute numbers are NOT
     // comparable across machines — only before/after on the same host.
@@ -180,6 +188,197 @@ async function fpsSample(cdp, sessionId, ms) {
   return summarize(await evaluate(cdp, sessionId, SAMPLE_FN.replaceAll('__MS__', String(ms)), true));
 }
 
+// ---------------------------------------------------------------------------
+// Lifecycle probes (MORP-184 rerun). Run in a dedicated target, never the one
+// used for fps timing, because they wrap rAF / WebGL draw calls.
+// ---------------------------------------------------------------------------
+const INSTR = `(() => {
+  const S = window.__mnp = { rafCbs: 0, draws: 0, ctxs: [], created: 0, lost: 0 };
+  const raf = window.requestAnimationFrame.bind(window);
+  window.requestAnimationFrame = (cb) => raf((t) => { S.rafCbs++; cb(t); });
+  for (const C of [window.WebGLRenderingContext, window.WebGL2RenderingContext]) {
+    if (!C) continue;
+    for (const m of ['drawArrays', 'drawElements', 'drawArraysInstanced', 'drawElementsInstanced']) {
+      const o = C.prototype[m]; if (!o) continue;
+      C.prototype[m] = function (...a) { S.draws++; return o.apply(this, a); };
+    }
+  }
+  const gc = HTMLCanvasElement.prototype.getContext;
+  HTMLCanvasElement.prototype.getContext = function (t, ...r) {
+    const c = gc.call(this, t, ...r);
+    if (c && /webgl/.test(t) && !S.ctxs.some((w) => w.deref() === this)) {
+      S.created++; S.ctxs.push(new WeakRef(this));
+      this.addEventListener('webglcontextlost', () => S.lost++);
+    }
+    return c;
+  };
+  S.snap = () => {
+    const live = S.ctxs.map((w) => w.deref()).filter((c) => c && c.isConnected);
+    return { t: performance.now(), rafCbs: S.rafCbs, draws: S.draws, created: S.created, lost: S.lost,
+      liveWebglCanvases: live.length,
+      backingStoreMiB: +(live.reduce((a, c) => a + c.width * c.height * 4, 0) / 1048576).toFixed(2),
+      visibility: document.visibilityState,
+      heapKiB: performance.memory ? Math.round(performance.memory.usedJSHeapSize / 1024) : null };
+  };
+})()`;
+
+const IXN_FN = (clicks) => `(() => new Promise((resolve) => {
+  window.__ixn = []; window.__ixnPO?.disconnect();
+  try { window.__ixnPO = new PerformanceObserver((l) => { for (const e of l.getEntries()) if (e.interactionId) window.__ixn.push(e.duration); })
+    .observe({ type: 'event', durationThreshold: 16, buffered: false }); } catch (e) { resolve({ unsupported: String(e).slice(0, 80) }); return; }
+  const r = document.getElementById('theme-toggle')?.getBoundingClientRect();
+  resolve(r ? { x: r.x + r.width / 2, y: r.y + r.height / 2 } : { missing: true });
+}))()`;
+
+function pctl(a, p) { if (!a.length) return null; const s = [...a].sort((x, y) => x - y); return +s[Math.min(s.length - 1, Math.floor(p * s.length))].toFixed(1); }
+
+function gpuProcessMemMiB(procs) {
+  // Working set of the Chrome GPU process via the OS; null when not readable.
+  const g = procs.find((p) => p.type === 'GPU' || p.type === 'gpu');
+  if (!g) return null;
+  try {
+    if (process.platform === 'win32') {
+      const out = execFileSync('tasklist', ['/FI', `PID eq ${g.id}`, '/FO', 'CSV', '/NH'], { encoding: 'utf8' });
+      const kb = out.split('","')[4]?.replace(/[^\d]/g, '');
+      return kb ? +(Number(kb) / 1024).toFixed(1) : null;
+    }
+    return +(Number(execFileSync('ps', ['-o', 'rss=', '-p', String(g.id)], { encoding: 'utf8' }).trim()) / 1024).toFixed(1);
+  } catch { return null; }
+}
+async function gpuMem(cdp) {
+  const r = await cdp.send('SystemInfo.getProcessInfo').catch(() => null);
+  return r ? gpuProcessMemMiB(r.processInfo) : null;
+}
+
+function summarizeTrace(events) {
+  const tasks = events.filter((e) => e.ph === 'X' && e.name === 'RunTask' && e.dur);
+  const ms = (e) => e.dur / 1000;
+  const gpuTasks = events.filter((e) => e.ph === 'X' && /^GPUTask$/.test(e.name) && e.dur);
+  const frames = events.filter((e) => e.name === 'DrawFrame' || e.name === 'BeginFrame').length;
+  return {
+    totalEvents: events.length,
+    runTasks: tasks.length, runTaskMs: +tasks.reduce((a, e) => a + ms(e), 0).toFixed(1),
+    runTasksOver50ms: tasks.filter((e) => ms(e) > 50).length,
+    maxRunTaskMs: +Math.max(0, ...tasks.map(ms)).toFixed(1),
+    gpuTasks: gpuTasks.length, gpuTaskMs: +gpuTasks.reduce((a, e) => a + ms(e), 0).toFixed(1),
+    functionCalls: events.filter((e) => e.name === 'FunctionCall').length,
+    frameEvents: frames,
+  };
+}
+
+async function probePage(cdp, origin, u, page, slug, writeTrace) {
+  const out = {};
+  const t = await (async () => {
+    const { targetId } = await cdp.send('Target.createTarget', { url: 'about:blank' });
+    const { sessionId } = await cdp.send('Target.attachToTarget', { targetId, flatten: true });
+    return { targetId, sessionId };
+  })();
+  const S = t.sessionId;
+  await cdp.send('Page.enable', {}, S); await cdp.send('Runtime.enable', {}, S);
+  await cdp.send('HeapProfiler.enable', {}, S).catch(() => {});
+  await cdp.send('Emulation.setDeviceMetricsOverride', { width: 1440, height: 900, deviceScaleFactor: 2, mobile: false }, S);
+  await cdp.send('Page.addScriptToEvaluateOnNewDocument', { source: INSTR }, S);
+  await cdp.send('Page.navigate', { url: u }, S);
+  await sleep(5000);
+  const snap = () => evaluate(cdp, S, 'window.__mnp?.snap()');
+  const rate = async (ms) => { const a = await snap(); await sleep(ms); const b = await snap(); const dt = (b.t - a.t) / 1000;
+    return { windowS: +dt.toFixed(2), rafPerSec: +((b.rafCbs - a.rafCbs) / dt).toFixed(1), drawsPerSec: +((b.draws - a.draws) / dt).toFixed(1), visibility: b.visibility, liveWebglCanvases: b.liveWebglCanvases }; };
+  const gc = async () => { await cdp.send('HeapProfiler.collectGarbage', {}, S).catch(() => {}); await sleep(300); };
+
+  out.instrumentation = await snap();
+  out.visibleRate = await rate(3000);
+
+  // Hidden tab: activate a second target; fall back to lifecycle freeze if the headless
+  // build keeps the page 'visible'.
+  const other = await cdp.send('Target.createTarget', { url: 'about:blank' });
+  await cdp.send('Target.activateTarget', { targetId: other.targetId }).catch(() => {});
+  await sleep(600);
+  out.hiddenRate = await rate(3000);
+  out.hiddenRate.note = out.hiddenRate.visibility === 'hidden'
+    ? 'page reported hidden via second-target activation'
+    : 'LIMITATION: headless Chromium kept document.visibilityState=visible after activating another target; this row is NOT a hidden-tab measurement';
+  await cdp.send('Target.activateTarget', { targetId: t.targetId }).catch(() => {});
+  await cdp.send('Target.closeTarget', { targetId: other.targetId }).catch(() => {});
+  await sleep(600);
+  // Emulated hide: dispatch visibilitychange with a forced hidden state (what the page's own pause hooks observe).
+  await evaluate(cdp, S, `(() => { Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => 'hidden' });
+    Object.defineProperty(document, 'hidden', { configurable: true, get: () => true });
+    document.dispatchEvent(new Event('visibilitychange')); })()`);
+  await sleep(500);
+  out.hiddenEmulated = await rate(3000);
+  out.hiddenEmulated.note = 'EMULATED: visibilityState/hidden overridden + visibilitychange dispatched; browser compositor still produces frames, so rafPerSec reflects page-side pausing only';
+  await evaluate(cdp, S, `(() => { delete document.visibilityState; delete document.hidden; document.dispatchEvent(new Event('visibilitychange')); })()`);
+  await sleep(600);
+
+  // Offscreen: scroll the hero out of view.
+  await evaluate(cdp, S, `window.scrollTo(0, document.body.scrollHeight)`);
+  await sleep(800);
+  out.offscreenRate = await rate(3000);
+  await evaluate(cdp, S, `window.scrollTo(0, 0)`); await sleep(600);
+
+  // Resize x12 (three viewports), then settle.
+  const pre = await snap(); await gc(); const preGpu = await gpuMem(cdp);
+  const sizes = [[1100, 700], [1920, 1080], [1440, 900]];
+  for (let i = 0; i < 12; i++) {
+    const [w, h] = sizes[i % 3];
+    await cdp.send('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: 2, mobile: false }, S);
+    await sleep(150);
+  }
+  await sleep(800); await gc();
+  const post = await snap(); const postGpu = await gpuMem(cdp);
+  out.resize12x = { before: pre, after: post, gpuProcessMiBBefore: preGpu, gpuProcessMiBAfter: postGpu, rateAfter: await rate(2000) };
+
+  // Theme 20x with context/loop/GPU accounting.
+  await gc(); const t0 = await snap(); const g0 = await gpuMem(cdp);
+  for (let i = 0; i < 20; i++) { await evaluate(cdp, S, `document.getElementById('theme-toggle')?.click()`); await sleep(150); }
+  await sleep(800); await gc();
+  const t1 = await snap(); const g1 = await gpuMem(cdp);
+  out.theme20x = { before: t0, after: t1, gpuProcessMiBBefore: g0, gpuProcessMiBAfter: g1, rateAfter: await rate(2000) };
+
+  // Interaction latency: real input events at the theme toggle, per CPU tier.
+  out.interaction = {};
+  await evaluate(cdp, S, `window.scrollTo(0,0)`);
+  for (const rateX of [1, 4, 6]) {
+    await cdp.send('Emulation.setCPUThrottlingRate', { rate: rateX }, S);
+    await sleep(500);
+    const pos = await evaluate(cdp, S, IXN_FN(), true);
+    if (!pos || pos.missing || pos.unsupported) { out.interaction[`cpu${rateX}x`] = { limitation: pos?.unsupported ?? 'no #theme-toggle on this page' }; continue; }
+    for (let i = 0; i < 20; i++) {
+      for (const type of ['mousePressed', 'mouseReleased']) {
+        await cdp.send('Input.dispatchMouseEvent', { type, x: pos.x, y: pos.y, button: 'left', clickCount: 1 }, S);
+      }
+      await sleep(350);
+    }
+    await sleep(500);
+    const d = await evaluate(cdp, S, 'window.__ixn');
+    out.interaction[`cpu${rateX}x`] = { interactions: d.length, medianMs: pctl(d, 0.5), p98Ms: pctl(d, 0.98), maxMs: d.length ? +Math.max(...d).toFixed(1) : null,
+      note: 'Event Timing interaction duration (input->next paint, 8 ms granularity)' };
+  }
+  await cdp.send('Emulation.setCPUThrottlingRate', { rate: 1 }, S);
+
+  // DevTools trace: 3 s at DPR2 + 4x CPU throttle.
+  await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 }, S);
+  const events = [];
+  cdp.on('Tracing.dataCollected', (p) => events.push(...p.value));
+  const done = new Promise((res) => cdp.on('Tracing.tracingComplete', res));
+  await cdp.send('Tracing.start', { traceConfig: { includedCategories: ['devtools.timeline', 'disabled-by-default-devtools.timeline', 'gpu', 'v8.execute', 'loading'], recordMode: 'recordUntilFull' }, transferMode: 'ReportEvents' });
+  await sleep(3000);
+  await cdp.send('Tracing.end'); await done;
+  await cdp.send('Emulation.setCPUThrottlingRate', { rate: 1 }, S);
+  out.trace = { window: '3 s, DPR 2, CPU 4x', ...summarizeTrace(events) };
+  if (writeTrace) {
+    const f = `${slug}-trace.json.gz`;
+    writeFileSync(join(OUT, f), gzipSync(JSON.stringify({ traceEvents: events })));
+    out.trace.file = f;
+  }
+  // GPU memory: process working set + derived canvas backing store (the browser exposes no per-context GPU counter).
+  out.gpuMemoryLimitation = 'Chromium exposes no per-page GPU memory counter over CDP; gpuProcessMiB is the whole GPU process working set read from the OS, backingStoreMiB is derived (width*height*4 per live WebGL canvas).';
+  await cdp.send('Target.closeTarget', { targetId: t.targetId }).catch(() => {});
+  return out;
+}
+
+const portable = (k, v) => (typeof v === 'string' && (isAbsolute(v) || v.includes('..')) ? `<${k}>` : v);
+
 async function run() {
   mkdirSync(OUT, { recursive: true });
   const srv = await serve(DIST);
@@ -189,8 +388,14 @@ async function run() {
   const { proc, url } = await launchChrome(dbgPort, join(tmpdir(), `mnperf-${Date.now()}`));
   const cdp = new Cdp(url);
   await cdp.ready;
-  const { execSync } = await import('node:child_process');
-  const commit = execSync('git rev-parse --short HEAD', { encoding: 'utf8' }).trim();
+  // Bind the receipt to the build that is actually served: dist/build-info.json is
+  // stamped at build time (tools/perf/stamp-build.mjs) and read back over HTTP here.
+  const bi = await fetch(origin + '/build-info.json').then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  if (!bi || !/^[0-9a-f]{40}$/.test(bi.sha ?? '')) {
+    console.error('FATAL: served build has no build-info.json with a full 40-char sha; run tools/perf/stamp-build.mjs after the build');
+    process.exit(1);
+  }
+  const harnessSha = execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
   const chromeVer = await cdp.send('Browser.getVersion').then((v) => v.product).catch(() => 'unknown');
 
   const pages = {};
@@ -243,6 +448,12 @@ async function run() {
         if (y >= h) { clearInterval(iv); window.scrollTo(0, 0); res(1); } }, 250);
     })`, true);
     const stressScroll = await fpsSample(cdp, warm.sessionId, STRESS_MS);
+    // 6x tier.
+    await cdp.send('Emulation.setCPUThrottlingRate', { rate: 6 }, warm.sessionId);
+    await sleep(800);
+    const cpu6 = await evaluate(cdp, warm.sessionId, CPU_FN);
+    const stress6 = await fpsSample(cdp, warm.sessionId, STRESS_MS);
+    const gpuStress6 = await evaluate(cdp, warm.sessionId, GPU_FN);
     await cdp.send('Emulation.setCPUThrottlingRate', { rate: 1 }, warm.sessionId).catch(() => {});
     await cdp.send('Emulation.clearDeviceMetricsOverride', {}, warm.sessionId).catch(() => {});
 
@@ -300,7 +511,11 @@ async function run() {
       .catch(() => {});
     await cdp.send('Target.closeTarget', { targetId: nj.targetId }).catch(() => {});
 
+    const slugP = page.replaceAll('/', '_') || 'root';
+    const probes = await probePage(cdp, origin, u, page, slugP, TRACE_PAGES.includes(page));
     pages[page] = {
+      probes,
+      stress_dpr2_cpu6x: { ...stress6, gpu: gpuStress6, busyMs: cpu6.busyMs },
       cold: coldSample, coldConsoleErrors: [...new Set(coldErrors)].slice(0, 10),
       nojs,
       warm: { ...warmSample, gpu: gpuWarm },
@@ -320,17 +535,22 @@ async function run() {
 
   const receipt = {
     runId: OUT.split(/[/\\]/).pop(), startedAt: new Date().toISOString(),
-    evidence: 'MEASURED (lab)', commit, chrome: chromeVer,
+    evidence: 'MEASURED (lab)', buildSha: bi.sha, buildRef: bi.ref ?? null, harnessSha, chrome: chromeVer,
     gpu: await (async () => {
+      // Report class only (accelerated or not + backend); no hardware model strings in committed receipts.
       try {
         const p = await newPage(cdp, url, 'about:blank');
         const r = await evaluate(cdp, p.sessionId,
           `(()=>{try{const c=document.createElement('canvas');const gl=c.getContext('webgl2');const e=gl.getExtension('WEBGL_debug_renderer_info');return e?gl.getParameter(e.UNMASKED_RENDERER_WEBGL):gl.getParameter(gl.RENDERER)}catch(err){return 'unavailable:'+String(err).slice(0,80)}})()`);
         await cdp.send('Target.closeTarget', { targetId: p.targetId }).catch(() => {});
-        return typeof r === 'string' ? r : JSON.stringify(r);
+        const str = typeof r === 'string' ? r : JSON.stringify(r);
+        return { accelerated: !/swiftshader|llvmpipe|software/i.test(str), backend: (str.match(/Direct3D11|D3D11|Metal|OpenGL|Vulkan/i) ?? ['unknown'])[0] };
       } catch { return 'probe-failed'; }
     })(),
-    command: process.argv.slice(1).join(' '),
+    // Portable: no absolute or parent-relative paths, no browser path.
+    command: 'node tools/perf/measure.mjs ' + Object.entries(args).filter(([k]) => k !== 'chrome')
+      .map(([k, v]) => (v === true ? `--${k}` : `--${k} ${portable(k, v)}`)).join(' '),
+    node: process.version, platform: process.platform,
     viewport: { w: 1440, h: 900 }, note: 'Headless lab numbers on this machine only; same-machine before/after comparison.',
     pages,
   };
