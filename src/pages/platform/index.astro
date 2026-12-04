@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import OmniPipelineScene from '../../components/scenes/OmniPipelineScene.tsx';
+import PhotoRow from '../../components/PhotoRow.astro';
 ---
 <BaseLayout
   title="OmniSim / OmniSDK platform — MorphoNerva"
@@ -52,4 +53,8 @@ import OmniPipelineScene from '../../components/scenes/OmniPipelineScene.tsx';
       </p>
     </div>
   </section>
+
+  {/* Image slot (imagery track): credited photographs; see tools/photos/manifest.json. */}
+  <PhotoRow slugs={['fpga-board-nasa', 'oscilloscope-probes-pcb']} label="Photographs: FPGA target and board measurement" />
+  <PhotoRow slugs={['die-shot-hd61700-cells']} wide label="Photograph: standard cells on a die" />
 </BaseLayout>

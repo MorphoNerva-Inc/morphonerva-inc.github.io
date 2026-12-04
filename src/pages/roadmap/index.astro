@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import RoadmapJourneyScene from '../../components/scenes/RoadmapJourneyScene.tsx';
+import PhotoRow from '../../components/PhotoRow.astro';
 ---
 <BaseLayout
   title="Roadmap · MorphoNerva"
@@ -55,4 +56,8 @@ import RoadmapJourneyScene from '../../components/scenes/RoadmapJourneyScene.tsx
       </div>
     </div>
   </section>
+
+  {/* Image slot (imagery track): credited photographs; see tools/photos/manifest.json. */}
+  <PhotoRow slugs={['silicon-wafer-12in']} wide label="Photograph: silicon wafer" />
+  <PhotoRow slugs={['fpga-board-nasa', 'transistor-die-bond-wires']} label="Photographs: from FPGA board to packaged die" />
 </BaseLayout>

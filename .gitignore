@@ -4,3 +4,4 @@ dist/
 _site_preview/
 *.log
 __pycache__/
+tools/photos/.cache/
