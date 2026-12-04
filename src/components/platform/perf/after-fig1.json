@@ -1,0 +1,39 @@
+{
+ "label": "after-fig1-static",
+ "cpu_throttle": "4x",
+ "viewport": "1440x900",
+ "runs": [
+  {
+   "busy_pct_5s": 6.8,
+   "script_ms_5s": 73.3,
+   "heap_mb": 2.4,
+   "js_kb": 363.6,
+   "canvases": 0,
+   "load_ms": 1971
+  },
+  {
+   "busy_pct_5s": 6.5,
+   "script_ms_5s": 70.6,
+   "heap_mb": 2.4,
+   "js_kb": 363.6,
+   "canvases": 0,
+   "load_ms": 1334
+  },
+  {
+   "busy_pct_5s": 7.2,
+   "script_ms_5s": 76.2,
+   "heap_mb": 2.4,
+   "js_kb": 363.6,
+   "canvases": 0,
+   "load_ms": 1505
+  }
+ ],
+ "median": {
+  "busy_pct_5s": 6.8,
+  "script_ms_5s": 73.3,
+  "heap_mb": 2.4,
+  "js_kb": 363.6,
+  "canvases": 0,
+  "load_ms": 1505
+ }
+}

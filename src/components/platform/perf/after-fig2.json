@@ -1,0 +1,39 @@
+{
+ "label": "after-fig2-playing",
+ "cpu_throttle": "4x",
+ "viewport": "1440x900",
+ "runs": [
+  {
+   "busy_pct_5s": 12.7,
+   "script_ms_5s": 148.5,
+   "heap_mb": 3.6,
+   "js_kb": 379.3,
+   "canvases": 0,
+   "load_ms": 2210
+  },
+  {
+   "busy_pct_5s": 12.5,
+   "script_ms_5s": 152.3,
+   "heap_mb": 3.5,
+   "js_kb": 379.3,
+   "canvases": 0,
+   "load_ms": 1600
+  },
+  {
+   "busy_pct_5s": 14.2,
+   "script_ms_5s": 178.2,
+   "heap_mb": 3.6,
+   "js_kb": 379.3,
+   "canvases": 0,
+   "load_ms": 1767
+  }
+ ],
+ "median": {
+  "busy_pct_5s": 12.7,
+  "script_ms_5s": 152.3,
+  "heap_mb": 3.6,
+  "js_kb": 379.3,
+  "canvases": 0,
+  "load_ms": 1767
+ }
+}

@@ -1,0 +1,39 @@
+{
+ "label": "before-3d",
+ "cpu_throttle": "4x",
+ "viewport": "1440x900",
+ "runs": [
+  {
+   "busy_pct_5s": 25.3,
+   "script_ms_5s": 707.6,
+   "heap_mb": 7.7,
+   "js_kb": 1404.7,
+   "canvases": 1,
+   "load_ms": 908
+  },
+  {
+   "busy_pct_5s": 24.7,
+   "script_ms_5s": 784.4,
+   "heap_mb": 7.6,
+   "js_kb": 1404.7,
+   "canvases": 1,
+   "load_ms": 1116
+  },
+  {
+   "busy_pct_5s": 18.8,
+   "script_ms_5s": 587.3,
+   "heap_mb": 7.9,
+   "js_kb": 1404.7,
+   "canvases": 1,
+   "load_ms": 903
+  }
+ ],
+ "median": {
+  "busy_pct_5s": 24.7,
+  "script_ms_5s": 707.6,
+  "heap_mb": 7.7,
+  "js_kb": 1404.7,
+  "canvases": 1,
+  "load_ms": 908
+ }
+}
