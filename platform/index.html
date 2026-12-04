@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Platform · MorphoNerva</title>
+  <meta name="description" content="Explore the public conceptual path from sensor signals through simulation and compilation to an FPGA target and evidence bundle.">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="icon" href="../favicon.ico">
+  <style>
+    .platform-intro{max-width:760px}.platform-map{margin:2rem 0 1rem;padding:1rem;border:1px solid var(--border-color);background:var(--bg-card);border-radius:6px}
+    .flow-axis{display:flex;justify-content:space-between;color:var(--text-subtle);font: .75rem var(--font-mono);padding:0 .3rem .65rem;border-bottom:1px solid var(--border-color)}
+    .flow-list{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.7rem;padding:1rem 0;margin:0}
+    .flow-list li{position:relative}.flow-list li:not(:last-child)::after{content:"→";position:absolute;right:-.65rem;top:1.25rem;color:var(--text-subtle);z-index:1}
+    .flow-node{width:100%;min-height:100%;text-align:left;padding:1rem;background:var(--bg-card-subtle);border:1px solid var(--border-color);border-radius:4px;color:var(--text-main);cursor:pointer;font:inherit}
+    .flow-node:hover,.flow-node:focus-visible,.flow-node[aria-pressed="true"]{border-color:var(--signal);outline:2px solid color-mix(in srgb,var(--signal) 25%,transparent);outline-offset:1px}
+    .flow-node .node-index{display:block;font:.72rem var(--font-mono);color:var(--text-subtle);margin-bottom:.5rem}.flow-node strong{display:block}.flow-node small{display:block;color:var(--text-muted);margin-top:.4rem}
+    .platform-caption{font-size:.92rem;color:var(--text-muted);line-height:1.65;padding:.8rem .2rem .2rem;border-top:1px solid var(--border-color)}.evidence-tag{font: .72rem var(--font-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--signal);white-space:nowrap}
+    .node-detail{padding:1.25rem 1.4rem;background:var(--bg-card);border-left:3px solid var(--signal);margin:1rem 0 2rem}.node-detail h3{margin:0 0 .4rem}.node-detail p{margin:.5rem 0}.node-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem 1.5rem;margin-top:1rem}.node-fields dt{font:.75rem var(--font-mono);color:var(--text-subtle);text-transform:uppercase}.node-fields dd{margin:.2rem 0 0}
+    .example{margin:2rem 0;padding:1.4rem;border:1px solid var(--border-color);border-radius:6px;background:var(--bg-card)}.example-controls{display:flex;align-items:center;gap:.75rem;flex-wrap:wrap;margin:1rem 0}.example-controls button{padding:.55rem .85rem;border:1px solid var(--border-color);border-radius:4px;background:var(--bg-card-subtle);color:var(--text-main);cursor:pointer}.example-controls input{flex:1;min-width:140px;accent-color:var(--signal)}.example-step{font: .78rem var(--font-mono);color:var(--text-subtle)}.step-list{counter-reset:step;display:grid;grid-template-columns:repeat(4,1fr);gap:.75rem;padding:0;list-style:none}.step-list li{padding:1rem;border-top:2px solid var(--border-color);color:var(--text-muted)}.step-list li[aria-current="step"]{border-color:var(--signal);color:var(--text-main);background:var(--bg-card-subtle)}.step-list b{display:block;margin-bottom:.35rem;color:var(--text-main)}
+    .legend{display:flex;gap:1rem;flex-wrap:wrap;color:var(--text-muted);font-size:.86rem}.legend span::before{content:"";display:inline-block;width:.65rem;height:.65rem;margin-right:.4rem;background:var(--signal);border-radius:50%}
+    @media(max-width:720px){.flow-list{grid-template-columns:repeat(2,minmax(0,1fr))}.flow-list li:nth-child(2)::after{content:""}.node-fields{grid-template-columns:1fr}.step-list{grid-template-columns:1fr 1fr}}
+    @media(max-width:440px){.flow-list{grid-template-columns:1fr}.flow-list li::after{content:"↓"!important;right:50%!important;top:auto!important;bottom:-1rem}.flow-list li:last-child::after{content:""!important}.step-list{grid-template-columns:1fr}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+  </style>
+</head>
+<body>
+  <header class="site-header"><div class="nav-container">
+    <a href="../index.html" class="brand-link"><span class="logo-tile"><img src="../assets/images/logo-symbol.png" alt="" class="brand-logo"></span><span class="brand-name">MorphoNerva</span></a>
+    <nav class="main-nav" id="main-nav"><a href="../index.html">Home</a><a href="../technology/index.html">Technology</a><a href="index.html" class="active" aria-current="page">Platform</a><a href="../research/index.html">Research</a><a href="../roadmap/index.html">Roadmap</a><a href="../about/index.html">About</a><a href="../collaborate/index.html">Collaborate</a></nav>
+    <div class="nav-actions"><button class="theme-toggle-btn" id="theme-toggle" title="Switch light or dark theme"><span id="theme-icon" aria-hidden="true">☾</span><span id="theme-text">Dark</span></button><button class="mobile-toggle" id="mobile-toggle" aria-label="Open navigation menu" aria-expanded="false">☰</button></div>
+  </div></header>
+  <main><div class="container">
+    <header class="page-header platform-intro"><p class="evidence-tag">Conceptual · public architecture</p><h1>From changing signals to checkable hardware</h1><p class="lead">A public view of the software and engineering path: each stage transforms a defined representation, and each handoff creates something the next stage can inspect.</p></header>
+    <section aria-labelledby="flow-title">
+      <div class="section-header"><h2 id="flow-title">Figure 1. The engineering path</h2><p>Select a stage with a pointer or keyboard to inspect its role and typed handoff.</p></div>
+      <figure class="platform-map">
+        <div class="flow-axis" aria-label="Horizontal axis: progression through the engineering workflow"><span>INPUTS</span><span>TRANSFORMATIONS</span><span>TARGET &amp; EVIDENCE</span></div>
+        <ol class="flow-list" aria-label="Conceptual workflow stages">
+          <li><button class="flow-node" type="button" data-node="sensor" aria-pressed="true"><span class="node-index">01 · INPUT</span><strong>Sensor signals</strong><small>Samples or timestamped events</small></button></li>
+          <li><button class="flow-node" type="button" data-node="model" aria-pressed="false"><span class="node-index">02 · REPRESENT</span><strong>Model &amp; data</strong><small>Encoded inputs and model definition</small></button></li>
+          <li><button class="flow-node" type="button" data-node="sim" aria-pressed="false"><span class="node-index">03 · SIMULATOR</span><strong>OmniSim</strong><small>Software behavior and traces</small></button></li>
+          <li><button class="flow-node" type="button" data-node="sdk" aria-pressed="false"><span class="node-index">04 · COMPILER / SDK</span><strong>OmniSDK</strong><small>Target-oriented build artifacts</small></button></li>
+          <li><button class="flow-node" type="button" data-node="fpga" aria-pressed="false"><span class="node-index">05 · FPGA TARGET</span><strong>Prototype target</strong><small>Planned validation destination</small></button></li>
+          <li><button class="flow-node" type="button" data-node="evidence" aria-pressed="false"><span class="node-index">06 · EVIDENCE</span><strong>Evidence bundle</strong><small>Results, configuration, provenance</small></button></li>
+        </ol>
+        <figcaption class="platform-caption"><strong>Caption.</strong> Conceptual public architecture: signals become model inputs, pass through software simulation and compilation, and are prepared for an FPGA prototype target with associated evidence. The arrows indicate workflow order only; they do not assert measured performance, supported formats, or completed hardware validation.</figcaption>
+        <div class="legend" aria-label="Figure legend"><span>Selected block</span><span class="evidence-tag">Conceptual</span></div>
+      </figure>
+      <article class="node-detail" id="node-detail" aria-live="polite" aria-atomic="true"><h3>Sensor signals</h3><p>A sensor or prepared dataset supplies observations for a workload. This is the boundary where a physical or recorded signal becomes explicit input data.</p><dl class="node-fields"><div><dt>Inputs</dt><dd>Physical measurements or dataset records; source-dependent units and encoding.</dd></div><div><dt>Outputs</dt><dd>Timestamped event records or sampled arrays; time in seconds, values in source units.</dd></div><div><dt>Where it sits</dt><dd>System boundary, before simulator and compiler.</dd></div><div><dt>Why it matters</dt><dd>Input semantics and timing determine what later stages are asked to preserve.</dd></div></dl></article>
+    </section>
+    <section aria-labelledby="example-title" class="reveal">
+      <div class="section-header"><h2 id="example-title">Figure 2. One synthetic event through the workflow</h2><p>A small, invented example makes the handoffs concrete.</p></div>
+      <figure class="example">
+        <p><span class="evidence-tag">Synthetic · illustrative values</span></p>
+        <p id="example-readout" aria-live="polite">A synthetic sensor record arrives: position changes by 1 arbitrary unit at 0.012 seconds.</p>
+        <div class="example-controls"><button id="step-back" type="button" aria-label="Previous workflow step">← Previous</button><label class="example-step" for="step-scrubber">Step <output id="step-count">1 / 4</output></label><input id="step-scrubber" type="range" min="1" max="4" value="1" step="1" aria-label="Scrub synthetic example steps"><button id="step-next" type="button">Next →</button></div>
+        <ol class="step-list" id="step-list"><li aria-current="step"><b>1 · Encode</b>Represent the synthetic change as a typed event: timestamp (s), position (arbitrary units), polarity (unitless).</li><li><b>2 · Simulate</b>Pass the event and model definition to software; inspect the resulting trace (simulated behavior).</li><li><b>3 · Compile</b>Prepare a target-specific artifact and record its configuration (conceptual handoff).</li><li><b>4 · Validate &amp; record</b>Compare target behavior with the reference and retain logs and provenance; no hardware result is claimed here.</li></ol>
+        <figcaption class="platform-caption"><strong>Caption.</strong> The four steps trace one synthetic record from encoding to an evidence bundle. The values are invented for explanation; “simulated” describes the illustrative software stage, while target execution and validation are conceptual in this figure.</figcaption>
+        <div class="legend"><span>Current step</span><span class="evidence-tag">Synthetic / conceptual</span></div>
+      </figure>
+      <noscript><p><strong>Static walkthrough:</strong> 1) Encode a synthetic timestamped event. 2) Simulate it with a model definition and inspect a trace. 3) Prepare a target-oriented build artifact. 4) Compare target behavior with a reference and retain logs. The example is illustrative and makes no hardware claim.</p></noscript>
+    </section>
+    <section class="reveal" style="margin:3rem 0"><div class="section-header"><h2>Evidence travels with the work</h2></div><p>Simulation can show that software follows a stated model under a stated configuration. A compiled artifact describes a target build. Only a recorded run on physical hardware can support a hardware measurement claim; the workflow diagram itself is conceptual.</p></section>
+    <section class="status-banner" style="margin:3rem 0"><p>Public architecture only. The diagram is conceptual and does not disclose implementation details.</p><a class="btn btn-primary" href="../research/index.html">Explore research</a></section>
+  </div></main>
+  <footer class="site-footer"><div class="footer-bottom"><div>© 2026 MorphoNerva, Inc.</div><div><a href="../SOURCES.html">Image credits</a></div></div></footer>
+  <script src="../assets/js/main.js"></script>
+  <script>
+    (()=>{
+      const details={
+        sensor:['Sensor signals','A sensor or prepared dataset supplies observations for a workload. This is the boundary where a physical or recorded signal becomes explicit input data.','Physical measurements or dataset records; source-dependent units and encoding.','Timestamped event records or sampled arrays; time in seconds, values in source units.','System boundary, before simulator and compiler.','Input semantics and timing determine what later stages are asked to preserve.'],
+        model:['Model & data','A model definition and an encoder describe how records are represented for computation. This stage makes the input meaning explicit.','Sensor or dataset records plus model parameters; units and formats are workload-defined.','Encoded tensors or event sequences with declared shape, time base, and numeric type.','Software preparation, upstream of simulation.','Clear contracts make later comparisons meaningful.'],
+        sim:['OmniSim','The simulator executes the model in software and can produce traces for inspection. It supports repeatable exploration before a target run.','Encoded inputs and a model description; declared numeric types and time units.','Software outputs and traces; values use the model’s declared units and formats.','Simulator.','A software trace offers a reference for checking subsequent stages.'],
+        sdk:['OmniSDK','The compiler and software development kit prepare a model for a selected execution target. This conceptual block groups target-oriented transformation and packaging.','Model, encoded data, and target configuration; formats are target-dependent.','Build artifacts and configuration metadata; exact formats depend on target.','Compiler / SDK.','Making the target and configuration explicit makes builds inspectable.'],
+        fpga:['Prototype target','An FPGA is the planned programmable-hardware destination in this public flow. The diagram does not claim a completed board run or performance result.','Target build artifact and test inputs; formats depend on the selected design.','Output traces and run metadata; physical units depend on the measurement setup.','FPGA target (planned).','A target run can test whether implementation behavior agrees with a reference.'],
+        evidence:['Evidence bundle','A bundle keeps outputs connected to the inputs, configuration, and run record that produced them. It is the audit trail across stages.','Stage outputs, configuration, commands, and provenance records.','Logs, result records, and checksums; timestamps use seconds or UTC as declared by each record.','Evidence and provenance layer, across the workflow.','Traceable records let engineers review how a result was produced.']
+      };
+      const panel=document.getElementById('node-detail');
+      document.querySelectorAll('.flow-node').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.flow-node').forEach(b=>b.setAttribute('aria-pressed','false'));btn.setAttribute('aria-pressed','true');const d=details[btn.dataset.node];panel.innerHTML=`<h3>${d[0]}</h3><p>${d[1]}</p><dl class="node-fields"><div><dt>Inputs</dt><dd>${d[2]}</dd></div><div><dt>Outputs</dt><dd>${d[3]}</dd></div><div><dt>Where it sits</dt><dd>${d[4]}</dd></div><div><dt>Why it matters</dt><dd>${d[5]}</dd></div></dl>`}));
+      const range=document.getElementById('step-scrubber'),items=[...document.querySelectorAll('#step-list li')],count=document.getElementById('step-count'),readout=document.getElementById('example-readout');
+      const text=['A synthetic sensor record arrives: position changes by 1 arbitrary unit at 0.012 seconds.','The record is encoded with timestamp (s), position (arbitrary units), and polarity (unitless).','The event and model definition produce an illustrative software trace; this is simulated behavior.','A target build and validation record are conceptual here; no hardware run or measured result is represented.'];
+      function setStep(n){range.value=n;count.value=`${n} / 4`;readout.textContent=text[n-1];items.forEach((item,i)=>{if(i===n-1)item.setAttribute('aria-current','step');else item.removeAttribute('aria-current')})}
+      range.addEventListener('input',()=>setStep(+range.value));document.getElementById('step-back').addEventListener('click',()=>setStep(Math.max(1,+range.value-1)));document.getElementById('step-next').addEventListener('click',()=>setStep(Math.min(4,+range.value+1)));
+    })();
+  </script>
+</body>
+</html>
