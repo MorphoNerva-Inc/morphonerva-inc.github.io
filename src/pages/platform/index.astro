@@ -18,10 +18,10 @@ import { BLOCKS, LANES } from '../../components/platform/blocks';
       <div class="eyebrow">OmniSim / OmniSDK · platform note</div>
       <h1>From model to core, block by block</h1>
       <p class="lead pf-abstract">
-        A spiking model trained in a standard framework reaches our hardware through six blocks: the model, an open NIR
-        graph, the OmniSim reference simulator, the OmniSDK compiler, the FPGA prototype core, and an evidence bundle that
-        records every result. This page explains what each block takes in, what it hands on and why it exists. A worked
-        example with synthetic sensor data then follows one 200 ms record through all six.
+        A public, block-level view of a possible path from a spiking model through model exchange, simulation, compilation,
+        a prototype target, and an evidence bundle. This describes development goals and intended interfaces, not a claim
+        that every block is complete or that a hardware implementation has been verified. The worked example below is a
+        textbook-style synthetic demonstration; its parameters and results are not MorphoNerva product rules.
       </p>
       <div class="cta-row" style="margin-top: 1.4rem;">
         <a href="#fig-1" class="btn-primary">Explore the blocks</a>
@@ -35,11 +35,10 @@ import { BLOCKS, LANES } from '../../components/platform/blocks';
       <div class="eyebrow">1 · Motivation</div>
       <h2 style="font-size: clamp(1.5rem, 2.6vw, 2rem); margin-bottom: 0.9rem;">Why a platform, not just a chip</h2>
       <p class="prose">
-        A neuromorphic core is only useful if models can reach it without being rewritten, and if its results can be
-        checked by someone else. Researchers train spiking neural networks (SNNs) in Python frameworks; hardware runs
-        fixed-point arithmetic on events. The platform is the path between the two, and each block on it exists to keep
-        one promise: keep your tools, see quantization effects before synthesis, know early whether a model fits, measure
-        on real hardware, and publish only what can be rerun.
+        A usable neuromorphic platform should let researchers move models between tools and inspect how results change
+        across representations. The planned platform is intended to support those workflows, including comparison between
+        a reference model and a hardware target. These are development and verification goals; each capability needs
+        implementation evidence before it can be described as delivered.
       </p>
     </div>
   </section>
@@ -61,9 +60,9 @@ import { BLOCKS, LANES } from '../../components/platform/blocks';
       <div class="eyebrow">3 · Worked example</div>
       <h2 style="font-size: clamp(1.5rem, 2.6vw, 2rem); margin-bottom: 0.4rem;">One vibration record, through every block</h2>
       <p class="prose" style="margin-bottom: 1.2rem;">
-        Four accelerometers watch a machine. Most of the time nothing happens; then a bearing rings. Use the stepper to move
-        between blocks and the scrubber to move through time. Every number is computed in your browser from seeded synthetic
-        data, so it is the same on every visit.
+        In this textbook-style example, synthetic sensor signals pass through a small illustrative model. Use the stepper
+        to move between blocks and the scrubber to move through time. Its chosen parameters and computed values explain
+        the example only; they do not define product behavior or the hardware numerical contract.
       </p>
       <WorkedExample client:visible />
       <noscript><WorkedExample staticOnly /></noscript>
@@ -106,10 +105,10 @@ import { BLOCKS, LANES } from '../../components/platform/blocks';
         <div class="pf-hw">
           <h3>For a hardware engineer</h3>
           <p>
-            The core is judged against OmniSim, not against the float model. Any spike that differs between the two is a
-            bug or a documented quantization effect, and the evidence bundle is where that comparison lives. Fig. 2 shows
-            the second kind: on a coarse grid a few output spikes move by one millisecond. The work the core does follows
-            the input, which is why the quiet stretch in Fig. 2 costs nothing.
+            A verification goal is to compare hardware behavior with a documented reference model and investigate any
+            differences. Fig. 2 illustrates how two deliberately simplified textbook models can produce different traces
+            under one synthetic input. It is not evidence of agreement with hardware, a statement of the product's
+            numerical rules, or a measurement of work or energy.
           </p>
         </div>
       </div>
@@ -117,7 +116,7 @@ import { BLOCKS, LANES } from '../../components/platform/blocks';
         <div class="eyebrow">6 · Limitations</div>
         <ul class="prose" style="padding-left: 1.1rem; display: grid; gap: 0.4rem; font-size: 0.98rem;">
           <li>Fig. 1 is a public, block-level view. Compiler internals and the core’s numerical format are not shown.</li>
-          <li>Fig. 2 uses synthetic data and a teaching fixed-point grid. Its “target” is emulated in the browser; it is not a hardware run and implies nothing about energy or speed.</li>
+          <li>Fig. 2 is a textbook-style synthetic demonstration with illustrative parameters and a browser-emulated target. It is not a hardware run, does not define product rules, and implies nothing about energy or speed.</li>
           <li>No FPGA measurements are published yet. FPGA bring-up is the next step on the <a href="../roadmap/index.html">roadmap</a>.</li>
         </ul>
       </div>

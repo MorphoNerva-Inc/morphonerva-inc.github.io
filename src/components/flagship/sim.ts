@@ -69,19 +69,3 @@ export function lowerBound(a: Float32Array, x: number, n = a.length): number {
   while (lo < hi) { const m = (lo + hi) >> 1; if (a[m] < x) lo = m + 1; else hi = m; }
   return lo;
 }
-
-/* Illustrative energy model (ESTIMATED, pedagogical; not MorphoNerva performance).
- * E = bits moved x energy per bit, plus a fixed idle term for the event array. */
-export const ENERGY = {
-  frameBitsPerPixel: 8,
-  eventBits: 32, // x, y, polarity, timestamp
-  eBitPJ: 10, // pJ/bit, order-of-magnitude link + buffer energy
-  eBitRange: [3, 30] as const, // pJ/bit plausible spread
-  idleEventUW: 5, // uW per event array, fixed
-};
-
-export function energyNJ(framesPerWindow: number, events: number, windowS: number, eBit = ENERGY.eBitPJ) {
-  const frame = (framesPerWindow * W * H * ENERGY.frameBitsPerPixel * eBit) / 1000; // nJ
-  const evt = (events * ENERGY.eventBits * eBit) / 1000 + ENERGY.idleEventUW * windowS * 1000; // nJ (uW*s = uJ -> *1000 nJ)
-  return { frame, evt };
-}

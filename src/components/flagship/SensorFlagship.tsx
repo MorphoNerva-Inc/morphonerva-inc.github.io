@@ -1,11 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useMotionFocus } from '../../lib/motionFocus';
 import {
-  W, H, DURATION, FPS, SIM_DT, CONTRAST, ENERGY, intensity, eventStream, lowerBound, energyNJ, type SceneId,
+  W, H, DURATION, FPS, intensity, eventStream, lowerBound, type SceneId,
 } from './sim';
 
 const CELL = 8; // canvas px per sensor pixel
-const WINDOW_S = 0.1; // event accumulation window shown and used for energy
+const WINDOW_S = 0.1; // event accumulation window shown
 
 function css(name: string, fb: string) {
   if (typeof document === 'undefined') return fb;
@@ -93,11 +93,7 @@ export default function SensorFlagship() {
     const a = lowerBound(es.t, Math.max(0, t - WINDOW_S), es.count);
     const b = lowerBound(es.t, t, es.count);
     const events = b - a;
-    const framesInWindow = WINDOW_S * FPS;
-    const e = energyNJ(framesInWindow, events, WINDOW_S);
-    const lo = energyNJ(framesInWindow, events, WINDOW_S, ENERGY.eBitRange[0]);
-    const hi = energyNJ(framesInWindow, events, WINDOW_S, ENERGY.eBitRange[1]);
-    return { events, framesInWindow, e, lo, hi, total: es.count, windowStart: Math.max(0, t - WINDOW_S), windowEnd: t, lastEventAt: b > a ? es.t[b - 1] : null };
+    return { events, total: es.count, windowStart: Math.max(0, t - WINDOW_S), windowEnd: t, lastEventAt: b > a ? es.t[b - 1] : null };
   }, [ready, scene, t]);
 
   useEffect(() => {
@@ -107,9 +103,6 @@ export default function SensorFlagship() {
     }
   }, [ready, scene, t]);
 
-  const frameBits = WINDOW_S * FPS * W * H * ENERGY.frameBitsPerPixel;
-  const eventBits = stats ? stats.events * ENERGY.eventBits : 0;
-  const cheaper = stats ? (stats.e.evt < stats.e.frame ? 'event readout' : 'frame readout') : '';
 
   return (
     <figure className="flag" ref={root} aria-labelledby="flag-title">
@@ -148,44 +141,20 @@ export default function SensorFlagship() {
         </label>
       </div>
       <div className="flag-read">
-        <p><strong>Frame camera.</strong> {W}x{H} = {W * H} pixels x {ENERGY.frameBitsPerPixel} bit, every {1000 / FPS} ms, whatever changed. In the {WINDOW_S * 1000} ms window: <span className="mono">{(frameBits / 8).toFixed(0)} bytes</span>.</p>
-        <p><strong>Event camera.</strong> A pixel emits an event (x, y, polarity, timestamp) when ln(intensity) moves by {CONTRAST} (about {(100 * (Math.exp(CONTRAST) - 1)).toFixed(0)} % brightness change). This synthetic model checks every {SIM_DT * 1000} ms. In the window: <span className="mono">{stats ? stats.events : '…'} events = {(eventBits / 8).toFixed(0)} bytes</span>.</p>
+        <p><strong>Frame camera.</strong> The frame view samples the whole image at a regular cadence, including pixels that did not change. The interval shown here is part of this synthetic demonstration, not a product specification.</p>
+        <p><strong>Event camera.</strong> The event view marks locations where brightness changes, with polarity and time. Its simplified trigger and sampling rules are teaching choices, not MorphoNerva sensor specifications.</p>
       </div>
       <div className="flag-energy">
-        <div className="flag-label">C. Illustrative energy estimate, not measured MorphoNerva performance <span className="evidence-tag">ESTIMATED · illustrative</span></div>
-        {stats ? (
-          <>
-            <div className="flag-axis-title">Estimated readout energy per {WINDOW_S * 1000} ms (nJ)</div>
-            <div className="flag-axis" aria-hidden="true"><span>0</span><span>{(Math.max(stats.hi.frame, stats.hi.evt) / 2).toFixed(0)}</span><span>{Math.max(stats.hi.frame, stats.hi.evt).toFixed(0)}</span></div>
-            <div className="flag-bars" role="img" aria-label={`Illustrative estimated readout energy for this window: frame ${stats.e.frame.toFixed(0)} nanjoules, event ${stats.e.evt.toFixed(0)} nanojoules`}>
-              {([['Frame readout', stats.e.frame, stats.lo.frame, stats.hi.frame, '#475569'], ['Event readout', stats.e.evt, stats.lo.evt, stats.hi.evt, '#0f766e']] as const).map(([name, v, lo, hi, col]) => {
-                const max = Math.max(stats.hi.frame, stats.hi.evt, 1);
-                return (
-                  <div key={name} className="flag-bar-row" title={`${name}: ${v.toFixed(0)} nJ (range ${lo.toFixed(0)} to ${hi.toFixed(0)} nJ for ${ENERGY.eBitRange[0]} to ${ENERGY.eBitRange[1]} pJ/bit)`}>
-                    <span>{name}</span>
-                    <div className="flag-track"><div style={{ width: `${(100 * v) / max}%`, background: col }} /><i style={{ left: `${(100 * lo) / max}%`, width: `${(100 * (hi - lo)) / max}%` }} /></div>
-                    <span className="mono">{v.toFixed(0)} nJ</span>
-                  </div>
-                );
-              })}
-            </div>
-            <p className="flag-legend"><span className="legend-solid">■</span> central estimate &nbsp; <span className="legend-range">━</span> assumed low-to-high range</p>
-            <p className="flag-note">In this window the <strong>{cheaper}</strong> moves less energy. Move the scrubber or switch scenes: with the whole scene moving, events can match or exceed the frame stream, so event sensing is not always cheaper.</p>
-          </>
-        ) : <p className="flag-note">Generating synthetic event stream…</p>}
-        <details>
-          <summary>Assumptions, units and uncertainty</summary>
-          <ul>
-            <li>E = (bits moved) x (energy per bit). Energy per bit = {ENERGY.eBitPJ} pJ/bit (order of magnitude), bars show {ENERGY.eBitRange[0]} to {ENERGY.eBitRange[1]} pJ/bit.</li>
-            <li>Frame: {W * H} px x {ENERGY.frameBitsPerPixel} bit x {FPS} fps. Event: {ENERGY.eventBits} bit/event plus a fixed {ENERGY.idleEventUW} uW idle term for the event array (baseline assumption).</li>
-            <li>Covers readout and transfer only, not optics, ADC design, processing or the model. Sensor-specific figures differ by an order of magnitude or more; real sensors and processors must be measured.</li>
-            <li>Baseline: a plain fixed-rate frame stream with no compression or region-of-interest readout. Either side can be improved.</li>
-          </ul>
-        </details>
+        <div className="flag-label">C. Qualitative energy illustration <span className="evidence-tag">CONCEPTUAL · no energy values</span></div>
+        <div className="flag-qualitative" role="img" aria-label="Conceptual comparison: frame sensing samples the whole image regularly; event sensing reports changed locations. Energy depends on sensor implementation and scene. No values are shown.">
+          <div><strong>Frame sensing</strong><span>Regular whole-image sampling</span><i aria-hidden="true">▰ ▰ ▰ ▰ ▰</i></div>
+          <div><strong>Event sensing</strong><span>Reports brightness changes</span><i aria-hidden="true">▰ · · ▰ ·</i></div>
+        </div>
+        <p className="flag-note">This concept diagram compares sensing patterns only. It does not estimate energy, predict which approach uses less, or represent MorphoNerva hardware. A valid energy comparison requires a defined system and measured evidence.</p>
       </div>
       <figcaption>
         <strong id="flag-title">Fig. 3. Same scene, two ways of sensing.</strong>{' '}
-        Both sensors watch one synthetic scene over the same {DURATION} s loop (<span className="mono">SYNTHETIC</span>, original procedural render, no third-party data). The frame camera samples every pixel on a fixed clock; the event camera reports only pixels whose log-brightness changed by more than {CONTRAST}, each with a timestamp and polarity, accumulated here over {WINDOW_S * 1000} ms. Paused, the views show one instant: grey image on the left, red and blue change marks on the right. <em>Hardware takeaway: data volume and dynamic power follow scene activity for events and follow resolution x frame rate for frames, so which is cheaper depends on how much of the scene changes.</em>
+        Both views show the same original synthetic scene (<span className="mono">SYNTHETIC</span>; procedural render, no third-party data). The frame view samples the whole image; the event view marks brightness changes with polarity and time. These are simplified textbook-style sensor illustrations, not specifications or measurements. <em>Hardware takeaway: sensing method affects the data presented to downstream hardware; power depends on the complete sensor and processing system and must be measured.</em>
         {total(stats)}
       </figcaption>
       <style>{`
@@ -207,6 +176,9 @@ export default function SensorFlagship() {
         @media(max-width:640px){.flag-read{grid-template-columns:1fr}}
         .flag-read p{font-size:.85rem;background:var(--surface-subtle);padding:.6rem .8rem;border-radius:6px;margin:0;color:var(--text-muted)}
         .flag-energy{margin-top:1rem;border-top:1px solid var(--border);padding-top:.8rem}
+        .flag-qualitative{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin:.7rem 0}
+        .flag-qualitative>div{display:grid;gap:.25rem;padding:.8rem;background:var(--surface-subtle);border:1px solid var(--border);border-radius:4px}
+        .flag-qualitative span{font-size:.8rem;color:var(--text-muted)}.flag-qualitative i{font-style:normal;letter-spacing:.45rem;color:var(--accent);font-size:1.1rem}
         .flag-bar-row{display:grid;grid-template-columns:110px 1fr 70px;gap:.6rem;align-items:center;font-size:.8rem;margin:.3rem 0}
         .flag-track{position:relative;height:14px;background:var(--surface-subtle);border-radius:3px}
         .flag-track div{height:100%;border-radius:3px}
