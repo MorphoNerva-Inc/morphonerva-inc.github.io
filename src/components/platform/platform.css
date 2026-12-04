@@ -135,3 +135,8 @@
 .pf-curtain-head { position: absolute; inset: 0; border-left: 1.5px solid var(--accent-text); will-change: transform; }
 /* The scrubber value changes on every playback tick; its own layer keeps those repaints off the page layer. */
 .pf-scrub label { will-change: transform; contain: layout paint; }
+/* Phones: keep plot text readable and scroll sideways instead of shrinking. */
+@media (max-width: 720px) {
+  .pf-step-plot { overflow-x: auto; }
+  .pf-step-plot > svg.pf-plot, .pf-curtain { min-width: 620px; }
+}
