@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import PhotoFigure from '../components/PhotoFigure.astro';
 ---
 <BaseLayout
   title="Page not found · MorphoNerva"
@@ -17,5 +18,17 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         <a href="/index.html" class="btn-primary">Return home</a>
       </div>
     </div>
+    <div class="notfound-photo">
+      <PhotoFigure
+        slug="wind-farm-seymour"
+        sizes="(min-width: 600px) 480px, 100vw"
+        rootRelative
+        caption="A wind farm on a quiet day: monitored around the clock, with nothing happening. This page is the same."
+      />
+    </div>
   </section>
 </BaseLayout>
+
+<style>
+  .notfound-photo { max-width: 480px; padding-bottom: 4rem; }
+</style>
