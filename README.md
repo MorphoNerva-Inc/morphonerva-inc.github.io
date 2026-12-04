@@ -6,7 +6,7 @@ Source for the public website of **MorphoNerva, Inc.**, served by GitHub Pages a
 
 ## About the company
 
-MorphoNerva is a US engineering R&D company building neuromorphic computing for always-on sensing at the edge: a neuromorphic processor core that does work when its inputs change and stays quiet when they don't, a simulator (OmniSim) that the hardware is checked against, and a toolchain (OmniSDK) that takes models from common frameworks to the core through the open NIR standard. The work is at Prototype 0: checked in simulation, with an FPGA prototype next.
+MorphoNerva is a US engineering R&D company developing neuromorphic computing for always-on sensing at the edge. Development goals include a processor core designed to respond to input events, a simulator (OmniSim) intended to serve as a reference for hardware verification, and a toolchain (OmniSDK) intended to move models from common frameworks toward a core through the open NIR standard. The work is at Prototype 0: checked in simulation, with FPGA prototyping and hardware verification ahead.
 
 The site exists to explain that work honestly to engineers, scientists and partners: what event-driven sensing is, what we are building, how far each part has got, and what we will only claim once we have measured it.
 
@@ -38,13 +38,13 @@ Every figure, number and image on the site carries one evidence label, and the l
 | **CONCEPTUAL** | A diagram of an idea or structure; not a real layout, floorplan or RTL. |
 | **illustrative** | Art or renders that set a scene; makes no technical claim. |
 
-Roadmap stages use the same ladder of evidence: Simulation, Verification, Synthesis, Board measurement, Deployed silicon.
+Roadmap stages describe the intended evidence path: Simulation, Verification, Synthesis, Board measurement, Deployed silicon. These are development stages, not a claim that each has been completed.
 
 Photographs are labelled separately: each says "Third-party photograph, not MorphoNerva hardware" in its caption.
 
 ## Disclosure policy
 
-The site describes architecture at block level only. It never shows mechanisms, unpublished numbers, internal plans, real floorplans or RTL, and it never reports an estimated or simulated number as measured. Third-party code, text and images are used only under a licence that allows it and are credited. Changes that touch claims or numbers get a disclosure review before merge.
+The site is intended to describe architecture at block level only. It avoids mechanisms, unpublished numbers, internal plans, real floorplans and RTL, and distinguishes estimates or simulations from measurements. Third-party code, text and images are used only under a licence that allows it and are credited. Changes that touch claims or numbers should receive disclosure review before merge.
 
 ---
 

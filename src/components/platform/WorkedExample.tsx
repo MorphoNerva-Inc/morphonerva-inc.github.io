@@ -287,9 +287,9 @@ const STEPS: StepDef[] = [
     block: 'model',
     title: 'Sensor input becomes events',
     body: (r) => (
-      <>Four accelerometers on a machine hum quietly for 80 ms, then a struck bearing rings on sensors 0–2, reaching each a few
-      milliseconds later; at 148 ms a smaller knock hits sensor 3 alone. A send-on-change encoder emits an event only when a
-      signal moves by {ENC_STEP_G} g, so the quiet first 80 ms produce no events and the whole run produces {r.events.length}.</>
+      <>This textbook-style synthetic signal contains a quiet interval followed by two illustrative vibration bursts. A
+      simplified send-on-change encoder converts the generated signal into events. Its timing, trigger choice and output
+      count are set only to make this example explorable; they are not sensor or product specifications.</>
     ),
     plot: (r, t) => <SensorPlot run={r} t={t} />,
   },
@@ -305,12 +305,11 @@ const STEPS: StepDef[] = [
   },
   {
     block: 'sim',
-    title: 'Fixed-point reference run',
+    title: 'Textbook numerical comparison',
     body: (r) => (
-      <>The same events drive the network twice: once in float, once on an integer grid of 1/{Q} (an illustrative fixed-point
-      choice for teaching, not the core’s format). Output 0 fires {r.fixed.outSpikes.filter((s) => s.n === 0).length} times and
-      also catches the lone knock at 148 ms; output 1 fires only during the multi-sensor burst. The dashed and solid traces
-      stay close but are not identical.</>
+      <>The generated events drive two simplified textbook versions of the same small network: a floating-point reference
+      and a coarse integer-grid illustration. The grid and network parameters are teaching choices, not the core's format
+      or product rules. Their traces show how changing numerical representation can affect an example response.</>
     ),
     plot: (r, t) => <MembranePlot run={r} t={t} />,
   },
@@ -331,22 +330,20 @@ const STEPS: StepDef[] = [
       const ev = r.opsEvent.reduce((a, b) => a + b, 0);
       const dn = r.opsDense.reduce((a, b) => a + b, 0);
       return (
-        <>Run event by event, the network does {ev} synaptic updates in 200 ms; stepping every synapse every millisecond would
-        take {dn}. Work tracks the input: zero in the quiet stretch, a burst when the bearing rings. This target run is
-        emulated in your browser with the same fixed-point model. It is not a hardware measurement and says nothing about
-        energy.</>
+        <>This target stage runs a simplified textbook model on the synthetic input in your browser. Its computed work values
+        are illustrative only. It is not a hardware measurement, does not establish activity-only behavior, and says nothing
+        about energy.</>
       );
     },
     plot: (r, t) => <TargetPlot run={r} t={t} />,
   },
   {
     block: 'evidence',
-    title: 'Agreement check and manifest',
+    title: 'Illustrative comparison manifest',
     body: (r) => (
-      <>The bundle compares the reference and the run under test. Here {r.agreement.matched} output spikes match to the
-      millisecond and {r.agreement.within1ms} of {r.float.outSpikes.length} float spikes have a fixed-point partner within ±1 ms:
-      quantization shifts a few spikes by one step. On real hardware the same check compares OmniSim with the FPGA, and the
-      manifest below lists this run’s numbers; a real bundle also stores a SHA-256 for every result file.</>
+      <>This illustrative bundle view places the two textbook traces side by side. Its comparison is computed from the
+      synthetic models shown above; it is not a hardware agreement result. A future verification workflow is intended to
+      compare a documented reference against an FPGA implementation and preserve the evidence for review.</>
     ),
     plot: (r, t) => <EvidencePlot run={r} t={t} />,
   },
@@ -399,12 +396,12 @@ function StepBlock({ run, i, t, headingLevel = 'h3' }: { run: ExampleRun; i: num
 
 const CAPTION = (
   <figcaption className="figure-caption pf-caption">
-    <strong>Fig. 2. A worked example through all six blocks.</strong> A 200 ms vibration record from four synthetic
-    accelerometers (seed {SEED}) is turned into events, run through a small 8-4-2 spiking network in float and in an
-    illustrative fixed-point grid, mapped, executed event by event, and checked. Every curve and count is computed in your
-    browser from the same seeded data, so the figure is reproducible but is not a measurement of MorphoNerva hardware.
-    Time axes are in milliseconds (1 ms steps); acceleration in g; work in synaptic updates per 10 ms bin. Evidence:
-    SYNTHETIC.
+    <strong>Fig. 2. Textbook illustration of a model workflow.</strong> Synthetic vibration signals are encoded, processed by
+    a small illustrative spiking network, and compared in two simplified numerical forms. Every curve and count is generated
+    in the browser from seeded synthetic input. Axes show the quantities used to explain this example; its dimensions,
+    thresholds, encoding choices and numerical formats are teaching parameters, not product rules or hardware claims.
+    Evidence: SYNTHETIC. <em>Hardware takeaway: the figure demonstrates a possible verification workflow; validating any
+    implementation requires a separately documented numerical contract and hardware evidence.</em>
   </figcaption>
 );
 
