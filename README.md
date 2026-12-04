@@ -1,6 +1,6 @@
 # MorphoNerva public website
 
-This repository contains the static Astro website for MorphoNerva, Inc., published through GitHub Pages. It explains the company’s research direction, public evidence standards, technology concepts and collaboration routes. Public pages avoid unpublished mechanisms and distinguish measured results from simulated, synthetic, estimated and conceptual material.
+This repository contains the static Astro website for MorphoNerva, Inc., with React islands for interactive figures, published through GitHub Pages. It explains the company’s research direction, public evidence standards, technology concepts and collaboration routes. Public pages avoid unpublished mechanisms and distinguish measured results from simulated, synthetic, estimated and conceptual material.
 
 ## Build and preview
 
@@ -13,7 +13,7 @@ npm run build
 npm run preview
 ```
 
-`npm run build` writes the static site to `dist/`. The GitHub Pages workflow builds pull requests targeting `main` and publishes pushes to `main`; the v3.2 integration branch is a review target and does not publish directly.
+`npm run build` writes the static site to `dist/`. There is no separate `npm test` script in `package.json`; the pull-request workflow runs the production build. GitHub Pages publishes pushes to `main`; review branches do not publish directly.
 
 ## Routes
 
@@ -33,7 +33,7 @@ The site supports light and dark themes, follows the visitor’s system preferen
 
 ## Evidence and public disclosure
 
-Every public technical figure should identify its evidence tier, include units and an explanatory caption, and provide a static interpretation. Conceptual hardware artwork must be labelled illustrative or conceptual and must not imply an existing MorphoNerva device. Do not publish internal mechanisms, unpublished measurements, confidential data, or claims of customer deployment without the appropriate disclosure review. `noindex` is an indexing instruction, not an access-control mechanism.
+Public evidence is described using the site's five stages: **Simulation**, **Verification**, **Synthesis**, **Board measurement** and **Deployed silicon**. Each stage describes a different kind of evidence; an estimate or simulation is not a physical measurement. Every public technical figure should include its evidence label, units, explanatory caption and a static interpretation. Conceptual hardware artwork must be labelled illustrative or conceptual and must not imply an existing MorphoNerva device. Do not publish internal mechanisms, unpublished measurements, confidential data, or claims of customer deployment without the appropriate disclosure review. `noindex` is an indexing instruction, not an access-control mechanism.
 
 ## Assets and provenance
 
