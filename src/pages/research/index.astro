@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ResearchFigures from '../../components/figures/ResearchFigures.tsx';
+import PhotoRow from '../../components/PhotoRow.astro';
 ---
 <BaseLayout
   title="Research · MorphoNerva"
@@ -97,4 +98,9 @@ import ResearchFigures from '../../components/figures/ResearchFigures.tsx';
       <ResearchFigures client:visible />
     </div>
   </section>
+
+  {/* Image slot (imagery track): credited photographs; see tools/photos/manifest.json. */}
+  <PhotoRow slugs={['spinnaker-machine']} wide label="Photograph: a published neuromorphic machine" />
+  <PhotoRow slugs={['darpa-synapse-board', 'neuromorphic-nanowire-network']} label="Photographs: neuromorphic hardware in the literature" />
+  <PhotoRow slugs={['cortical-neuron-microscopy', 'cajal-purkinje-cell', 'cerebellum-silver-stain']} label="Photographs: the biology that inspires the field" />
 </BaseLayout>

@@ -1,0 +1,53 @@
+{
+  "_note": "THEORETICAL, generic, public-level geometry. Representative of a typical event-sensor + digital-accelerator system; not a MorphoNerva floorplan. Swap this file to change what each zoom level shows. Coordinates are in a 800x450 box; the centre 160x90 rectangle is what the next level expands.",
+  "evidence": "CONCEPTUAL",
+  "layers": [
+    {
+      "id": "module", "title": "Sensor module on a board", "scale": "centimetres",
+      "caption": "A generic sensor module sits on a carrier board beside a processing package. The lens faces the scene, while digital signals travel from the sensor toward the processor.",
+      "shapes": [
+        {"t": "rect", "x": 40, "y": 40, "w": 720, "h": 370, "k": "board", "label": "Carrier board (generic)"},
+        {"t": "rect", "x": 80, "y": 80, "w": 190, "h": 120, "k": "block", "label": "Event sensor module"},
+        {"t": "rect", "x": 560, "y": 250, "w": 160, "h": 110, "k": "block", "label": "Memory / power"},
+        {"t": "rect", "x": 320, "y": 180, "w": 160, "h": 90, "k": "focus", "label": "Processor package"},
+        {"t": "link", "x1": 270, "y1": 140, "x2": 320, "y2": 215, "label": "events"}
+      ]
+    },
+    {
+      "id": "package", "title": "Package", "scale": "about 10 to 20 millimetres",
+      "caption": "The package carries the die, spreads heat and routes signals to the board. A ball grid underneath gives hundreds of connections; the die sits under the lid.",
+      "shapes": [
+        {"t": "rect", "x": 160, "y": 25, "w": 480, "h": 400, "k": "board", "label": "Package substrate (top view)"},
+        {"t": "grid", "x": 190, "y": 55, "cols": 20, "rows": 17, "pitch": 22, "r": 3},
+        {"t": "rect", "x": 320, "y": 180, "w": 160, "h": 90, "k": "focus", "label": "Die"}
+      ]
+    },
+    {
+      "id": "die", "title": "Die", "scale": "a few millimetres",
+      "caption": "A generic die drawing shows broad interface, processing and support regions. The blocks and proportions are illustrative and do not describe a specific implementation.",
+      "shapes": [
+        {"t": "rect", "x": 140, "y": 40, "w": 520, "h": 370, "k": "board", "label": "Die outline (generic)"},
+        {"t": "rect", "x": 160, "y": 60, "w": 480, "h": 40, "k": "block", "label": "Input / output interface"},
+        {"t": "rect", "x": 160, "y": 350, "w": 480, "h": 40, "k": "block", "label": "Clock, power, test"},
+        {"t": "grid", "x": 190, "y": 125, "cols": 5, "rows": 3, "pitch": 80, "r": 22, "square": true},
+        {"t": "rect", "x": 320, "y": 180, "w": 160, "h": 90, "k": "focus", "label": "One compute tile"}
+      ]
+    },
+    {
+      "id": "architecture", "title": "Illustrative processing blocks", "scale": "conceptual, not to scale",
+      "caption": "A high-level teaching diagram groups input, processing, storage and output roles. It is a generic conceptual view, not a description of MorphoNerva hardware or its internal data paths.",
+      "shapes": [
+        {"t": "rect", "x": 60, "y": 60, "w": 680, "h": 330, "k": "board", "label": "Generic processor (conceptual)"},
+        {"t": "rect", "x": 90, "y": 190, "w": 120, "h": 70, "k": "block", "label": "Input interface"},
+        {"t": "rect", "x": 250, "y": 190, "w": 120, "h": 70, "k": "block", "label": "Input handling"},
+        {"t": "rect", "x": 410, "y": 100, "w": 150, "h": 70, "k": "block", "label": "Storage"},
+        {"t": "rect", "x": 410, "y": 280, "w": 150, "h": 70, "k": "block", "label": "Processing"},
+        {"t": "rect", "x": 600, "y": 190, "w": 110, "h": 70, "k": "block", "label": "Output interface"},
+        {"t": "link", "x1": 210, "y1": 225, "x2": 250, "y2": 225, "label": ""},
+        {"t": "link", "x1": 370, "y1": 225, "x2": 410, "y2": 140, "label": ""},
+        {"t": "link", "x1": 370, "y1": 225, "x2": 410, "y2": 310, "label": ""},
+        {"t": "link", "x1": 560, "y1": 310, "x2": 600, "y2": 235, "label": ""}
+      ]
+    }
+  ]
+}

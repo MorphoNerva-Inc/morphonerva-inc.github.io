@@ -37,6 +37,20 @@ export function startMotionSystem(root: ParentNode = document): () => void {
   gsap.ticker.add(ticker);
   gsap.ticker.lagSmoothing(0);
 
+  // Trigger positions are measured now, but webfonts and late images shift
+  // layout afterwards — reveals then fire at stale positions ("odd movement",
+  // elements jumping in late). Re-measure once the page settles.
+  // This refresh is cheap (one pass) and idempotent.
+  const refresh = () => ScrollTrigger.refresh();
+  if (typeof document !== 'undefined' && document.readyState !== 'complete') {
+    window.addEventListener('load', refresh, { once: true });
+  }
+  try {
+    void document.fonts?.ready.then(refresh).catch(() => {});
+  } catch {
+    /* fonts API unavailable — load listener above still covers images */
+  }
+
   const triggers: ScrollTrigger[] = [];
   root.querySelectorAll<HTMLElement>('[data-gsap-reveal]').forEach((element) => {
     const animation = gsap.fromTo(
@@ -69,6 +83,7 @@ export function startMotionSystem(root: ParentNode = document): () => void {
   };
   reduced.addEventListener('change', onPreferenceChange);
   const cleanup = () => {
+    window.removeEventListener('load', refresh);
     reduced.removeEventListener('change', onPreferenceChange);
     triggers.forEach((trigger) => trigger.kill());
     root.querySelectorAll<HTMLElement>('[data-gsap-reveal]').forEach((element) => {

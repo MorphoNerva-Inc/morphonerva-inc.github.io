@@ -1,0 +1,142 @@
+/* Platform page figures (Fig. 1, Fig. 2). Light mode first; dark overrides below. */
+:root {
+  --pf-framework: #475569;
+  --pf-sdk: #0369a1;
+  --pf-sim: #0f766e;
+  --pf-fpga: #b45309;
+  --pf-evidence: #6d28d9;
+  --pf-edge: #94a3b8;
+  --pf-lane: #f1f5f9;
+}
+:root[data-theme='dark'] {
+  --pf-framework: #94a3b8;
+  --pf-sdk: #38bdf8;
+  --pf-sim: #2dd4bf;
+  --pf-fpga: #f59e0b;
+  --pf-evidence: #a78bfa;
+  --pf-edge: #475569;
+  --pf-lane: #111b2e;
+}
+
+.pf-figure { margin: 0; }
+.pf-diagram-wrap { overflow-x: auto; }
+.pf-diagram { width: 100%; min-width: 760px; height: auto; display: block; font-family: var(--font-sans); }
+.pf-lane { fill: var(--pf-lane); }
+.pf-axis-text { fill: var(--text-muted); font-size: 12px; font-family: var(--font-mono); }
+.pf-axis-title { fill: var(--text-muted); font-size: 12px; font-weight: 500; }
+.pf-axis-line { stroke: var(--border-strong); stroke-width: 1; }
+
+.pf-edge path { fill: none; stroke: var(--pf-edge); stroke-width: 1.6; }
+.pf-edge.is-on path { stroke: var(--text); stroke-width: 2.2; }
+.pf-edge-label { fill: var(--text-subtle); font-size: 10.5px; font-family: var(--font-mono); paint-order: stroke; stroke: var(--pf-lane); stroke-width: 4px; }
+.pf-edge.is-on .pf-edge-label { fill: var(--text); font-weight: 600; }
+
+.pf-block { cursor: pointer; outline: none; }
+.pf-block-box { fill: var(--surface); stroke-width: 1.4; transition: fill 0.15s ease; }
+.pf-block:hover .pf-block-box { fill: var(--surface-subtle); }
+.pf-block.is-selected .pf-block-box { stroke-width: 3; fill: var(--surface-subtle); }
+.pf-block:focus-visible .pf-block-box { stroke: var(--accent-text) !important; stroke-width: 3; stroke-dasharray: 4 3; }
+.pf-block-name { fill: var(--text); font-family: var(--font-display); font-weight: 700; font-size: 13px; }
+.pf-block-sub { fill: var(--text-subtle); font-size: 10.5px; font-family: var(--font-mono); }
+
+.pf-hint { margin: 0.65rem 0 0; font-size: 0.92rem; color: var(--text-muted); min-height: 1.5em; }
+.pf-hint-key { color: var(--text-subtle); font-size: 0.82rem; }
+
+.pf-legend { display: flex; flex-wrap: wrap; gap: 0.35rem 1.1rem; margin-top: 0.7rem; font-size: 0.8rem; color: var(--text-muted); }
+.pf-legend span { display: inline-flex; align-items: center; gap: 0.4rem; }
+.pf-legend i { display: inline-block; width: 14px; height: 10px; border-radius: 2px; }
+.pf-legend i.pf-legend-edge { height: 0; border-top: 2px solid var(--pf-edge); background: none; border-radius: 0; width: 22px; }
+.pf-legend i.pf-legend-edge.is-on { border-top-color: var(--text); }
+.pf-legend-sm { margin-top: 0.35rem; font-size: 0.76rem; }
+.pf-legend i.pf-key-line { height: 3px; width: 18px; }
+.pf-legend i.pf-key-box { width: 12px; height: 12px; }
+.pf-legend i.pf-key-dash { height: 0; width: 18px; border-top: 2px dashed; background: none; }
+.pf-legend i.pf-key-dot { width: 7px; height: 7px; border-radius: 50%; }
+
+.pf-detail { margin-top: 1.1rem; padding: 1rem 1.1rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg); }
+.pf-detail-head { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; margin-bottom: 0.45rem; }
+.pf-detail-head h3 { font-size: 1.15rem; }
+.pf-detail-step {
+  display: inline-grid; place-items: center; min-width: 1.9rem; height: 1.5rem; padding: 0 0.3rem; border-radius: 4px;
+  color: #fff; font-family: var(--font-mono); font-size: 0.74rem; font-weight: 600;
+}
+:root[data-theme='dark'] .pf-detail-step { color: #05080f; }
+.pf-detail-what, .pf-detail-why { max-width: 74ch; font-size: 0.95rem; color: var(--text-muted); }
+.pf-detail-why { margin-top: 0.5rem; }
+.pf-more { margin-top: 0.7rem; border-top: 1px solid var(--border); padding-top: 0.55rem; }
+.pf-more summary { cursor: pointer; font-weight: 600; font-size: 0.92rem; }
+.pf-more summary span { font-weight: 400; color: var(--text-subtle); font-family: var(--font-mono); font-size: 0.76rem; margin-left: 0.5rem; }
+.pf-io { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 0.6rem; }
+@media (max-width: 720px) { .pf-io { grid-template-columns: 1fr; } }
+.pf-io h4 { font-family: var(--font-mono); font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-subtle); margin-bottom: 0.35rem; }
+.pf-io ul { list-style: none; display: grid; gap: 0.45rem; }
+.pf-io li { display: grid; gap: 0.1rem; font-size: 0.9rem; }
+.pf-io code, .pf-hash code { font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-muted); word-break: break-word; }
+.pf-dl { display: grid; grid-template-columns: max-content 1fr; gap: 0.3rem 1rem; margin-top: 0.6rem; font-size: 0.9rem; }
+.pf-dl dt { font-weight: 600; }
+.pf-dl dd { color: var(--text-muted); }
+.pf-jump { margin-top: 0.85rem; }
+.pf-caption { max-width: 92ch; }
+
+/* Fig. 2 */
+.pf-controls { display: grid; gap: 0.6rem; margin-bottom: 0.9rem; }
+.pf-stepper { display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; }
+.pf-chip-btn {
+  font: 500 0.82rem var(--font-sans); padding: 0.36rem 0.7rem; border-radius: 6px; cursor: pointer;
+  border: 1px solid var(--border); background: var(--surface); color: var(--text-muted);
+  border-left: 4px solid var(--chip);
+}
+.pf-chip-btn:hover { background: var(--surface-subtle); }
+.pf-chip-btn.is-on { color: var(--text); background: var(--surface-subtle); border-color: var(--chip); font-weight: 600; }
+.pf-scrub { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
+.pf-scrub label { display: flex; align-items: center; gap: 0.6rem; flex: 1; min-width: 220px; font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-muted); }
+.pf-scrub label span { min-width: 7.5em; }
+.pf-scrub input[type='range'] { flex: 1; accent-color: var(--accent-text); }
+.pf-note { font-size: 0.8rem; color: var(--text-subtle); }
+.btn-ghost:disabled { opacity: 0.45; cursor: default; }
+
+.pf-step-title { display: flex; align-items: center; gap: 0.55rem; font-size: 1.05rem; margin-bottom: 0.5rem; }
+.pf-step-plot { position: relative; contain: layout paint; border: 1px solid var(--border); border-radius: 6px; padding: 0.5rem 0.6rem 0.55rem; background: var(--surface); }
+.pf-plot { width: 100%; height: auto; display: block; font-family: var(--font-sans); }
+.pf-axes line { stroke: var(--border-strong); }
+.pf-axes text { fill: var(--text-muted); font-size: 10.5px; font-family: var(--font-mono); }
+.pf-axes .pf-axis-title, .pf-plot .pf-axis-title { font-family: var(--font-sans); font-size: 11px; }
+.pf-grid { stroke: var(--border); stroke-dasharray: 3 3; }
+.pf-trace { fill: none; stroke-width: 1.4; stroke-linejoin: round; }
+.pf-dash { stroke-dasharray: 4 3; opacity: 0.75; }
+.pf-tick { stroke-width: 1.6; }
+.pf-threshold, .pf-dense { stroke: var(--text-muted); stroke-dasharray: 6 4; stroke-width: 1.2; }
+.pf-playhead { stroke: var(--accent-text); stroke-width: 1.2; opacity: 0.8; }
+.pf-annot { fill: var(--text-muted); font-size: 10px; font-family: var(--font-mono); }
+.pf-chip { fill: var(--surface-subtle); stroke: var(--border-strong); }
+.pf-chip-text { fill: var(--text); font-size: 10.5px; font-family: var(--font-mono); }
+.pf-chain-arrow { stroke: var(--text-muted); fill: none; stroke-width: 1.4; }
+.pf-step-body { margin-top: 0.7rem; max-width: 80ch; font-size: 0.95rem; color: var(--text-muted); }
+
+.pf-steps-static { list-style: none; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.6rem; }
+.pf-manifest { margin-top: 0.8rem; display: grid; gap: 0.4rem; }
+.pf-manifest pre {
+  background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: 0.7rem 0.9rem;
+  font-family: var(--font-mono); font-size: 0.76rem; color: var(--text-muted); overflow-x: auto;
+}
+.pf-hash { font-size: 0.82rem; color: var(--text-subtle); }
+
+/* Paper sections */
+.pf-abstract { border-left: 3px solid var(--accent-teal); padding-left: 1rem; }
+.pf-refs { font-size: 0.9rem; color: var(--text-muted); display: grid; gap: 0.45rem; padding-left: 1.2rem; max-width: 92ch; }
+.pf-hw { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.1rem 1.25rem; max-width: 80ch; }
+.pf-hw h3 { font-size: 1.05rem; margin-bottom: 0.4rem; }
+.pf-hw p { color: var(--text-muted); font-size: 0.95rem; }
+
+/* Playback curtain: hides the not-yet-played part of a timed plot. Transform-only, so playback never repaints the SVG. */
+.pf-curtain { position: absolute; top: 0.5rem; left: 0.6rem; width: calc(100% - 1.2rem); pointer-events: none; }
+.pf-curtain-area { position: absolute; overflow: hidden; }
+.pf-curtain-mask { position: absolute; inset: 0; background: var(--surface); opacity: 0.88; transform-origin: right center; will-change: transform; }
+.pf-curtain-head { position: absolute; inset: 0; border-left: 1.5px solid var(--accent-text); will-change: transform; }
+/* The scrubber value changes on every playback tick; its own layer keeps those repaints off the page layer. */
+.pf-scrub label { will-change: transform; contain: layout paint; }
+/* Phones: keep plot text readable and scroll sideways instead of shrinking. */
+@media (max-width: 720px) {
+  .pf-step-plot { overflow-x: auto; }
+  .pf-step-plot > svg.pf-plot, .pf-curtain { min-width: 620px; }
+}

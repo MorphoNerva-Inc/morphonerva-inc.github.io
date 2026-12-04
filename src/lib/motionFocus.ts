@@ -19,12 +19,27 @@ function visibleShare(el: Element): number {
   return shown > 0 ? shown / vh : 0;
 }
 
+/** Lab/CI hook: how many islands are registered and which is focused. */
+export function motionFocusStats(): { registered: number; hasFocus: boolean } {
+  return { registered: entries.size, hasFocus: focus !== null };
+}
+
+let pickQueued = false;
+function pickSoon() {
+  if (pickQueued) return;
+  pickQueued = true;
+  requestAnimationFrame(() => { pickQueued = false; pick(); });
+}
+
 function pick() {
   let best: Element | null = null;
   let bestShare = 0;
   if (typeof document === 'undefined' || !document.hidden) {
-    entries.forEach((entry, el) => {
-      if (entry.ratio <= 0) return;
+    // Measure directly instead of trusting the last IntersectionObserver ratio:
+    // ratios go stale across hidden-tab returns and fast scroll flings, which
+    // left every island paused (or the wrong one animating) until the next
+    // observer delivery. getBoundingClientRect over a handful of islands is cheap.
+    entries.forEach((_entry, el) => {
       const share = visibleShare(el);
       if (share > bestShare) { best = el; bestShare = share; }
     });
@@ -52,8 +67,10 @@ function ensureObserver() {
   );
   if (!listening) {
     listening = true;
-    document.addEventListener('visibilitychange', pick);
-    window.addEventListener('resize', pick, { passive: true });
+    // rAF-throttled: resize fires per pixel during window drags and
+    // visibilitychange can race observer delivery; both just need "pick soon".
+    document.addEventListener('visibilitychange', pickSoon);
+    window.addEventListener('resize', pickSoon, { passive: true });
   }
   return observer;
 }

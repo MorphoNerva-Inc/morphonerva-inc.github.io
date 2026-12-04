@@ -1,0 +1,84 @@
+---
+/**
+ * A credited, responsive photograph ("Plate") for any page.
+ *
+ *   <PhotoFigure slug="fpga-board-redpitaya" />
+ *   <PhotoFigure slug="wind-farm-seymour" sizes="100vw" eager />
+ *
+ * Photos, credits and licences live in tools/photos/manifest.json; run
+ * `python tools/photos/build_photos.py` after changing it. Plates are numbered
+ * with their own counter so they never shift the "Fig. NN" figure numbers.
+ */
+import photos from '../data/photos.json';
+
+type Photo = (typeof photos)[keyof typeof photos];
+
+interface Props {
+  slug: keyof typeof photos;
+  /** The `sizes` attribute; defaults to a half-column layout. */
+  sizes?: string;
+  /** Load eagerly with high priority (use only for the first photo above the fold). */
+  eager?: boolean;
+  /** Replace the manifest caption for this placement. */
+  caption?: string;
+  /** Hide the caption visually (it stays in the accessible name via alt). */
+  bare?: boolean;
+  /** Use root-relative URLs (the 404 page is served from any path). */
+  rootRelative?: boolean;
+  class?: string;
+}
+
+const { slug, sizes = '(min-width: 900px) 50vw, 100vw', eager = false, caption, bare = false, rootRelative = false, class: className } = Astro.props;
+const photo: Photo | undefined = photos[slug];
+if (!photo) throw new Error(`PhotoFigure: unknown photo "${String(slug)}"; add it to tools/photos/manifest.json`);
+
+// Pages use relative URLs so the site also works from a sub-path preview.
+const segments = Astro.url.pathname.split('/').filter((s) => s && !s.endsWith('.html'));
+const base = rootRelative ? '/' : '../'.repeat(segments.length);
+const dir = `${base}assets/photos/`;
+const srcset = (ext: string) => photo.widths.map((w) => `${dir}${slug}-${w}.${ext} ${w}w`).join(', ');
+const [w, h] = photo.aspect;
+const credits = `${base}SOURCES.md`;
+---
+<figure class:list={['plate', className]}>
+  <picture>
+    <source type="image/avif" srcset={srcset('avif')} sizes={sizes} />
+    <source type="image/webp" srcset={srcset('webp')} sizes={sizes} />
+    <img
+      src={`${dir}${photo.fallback}`}
+      alt={photo.alt}
+      width={w}
+      height={h}
+      loading={eager ? 'eager' : 'lazy'}
+      fetchpriority={eager ? 'high' : 'auto'}
+      decoding="async"
+    />
+  </picture>
+  {!bare && (
+    <figcaption class="plate-cap">
+      {caption ?? photo.caption}
+      <span class="plate-credit">
+        Photo: <a href={photo.sourceUrl} rel="noopener">{photo.credit}</a>,
+        {photo.licenceUrl ? <a href={photo.licenceUrl} rel="license noopener">{photo.licence}</a> : <span>{photo.licence}</span>}{photo.graded ? ', colour-graded' : ''}.
+        Third-party photograph, not MorphoNerva hardware. <a href={credits}>Credits</a>
+      </span>
+    </figcaption>
+  )}
+</figure>
+
+<style>
+  /* Reset on <html> because body already carries the figure counter's reset. */
+  :global(html) { counter-reset: plate; }
+  .plate { margin: 0; counter-increment: plate; }
+  .plate picture { display: block; background: var(--surface-subtle); border: 1px solid var(--border); }
+  .plate img { display: block; width: 100%; height: auto; }
+  .plate-cap { margin-top: 0.6rem; font-size: 0.88rem; line-height: 1.55; color: var(--text-muted); max-width: 78ch; }
+  .plate-cap::before {
+    content: 'Plate ' counter(plate, upper-roman) ' · ';
+    font-family: var(--font-mono); font-size: 0.75rem; font-weight: 500; letter-spacing: 0.04em; color: var(--text);
+  }
+  .plate-credit { display: block; margin-top: 0.3rem; font-family: var(--font-mono); font-size: 0.7rem; line-height: 1.5; color: var(--text-subtle); }
+  .plate-credit a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+  .plate-credit a:hover { color: var(--accent-text); }
+  :global(:root[data-theme='dark']) .plate img { filter: brightness(0.92); }
+</style>

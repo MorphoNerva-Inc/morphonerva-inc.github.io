@@ -1,0 +1,474 @@
+{
+ "_comment": "Source of truth for every third-party photograph on the site. Run `python tools/photos/build_photos.py` to fetch, crop, grade and encode; it writes public/assets/photos/ and src/data/photos.json. Edit alt text and captions here, never in the generated JSON.",
+ "photos": [
+  {
+   "slug": "wind-farm-seymour",
+   "commons": "File:Wind farm in the Town of Seymour, Wisconsin.jpg",
+   "status": "new",
+   "pages": [
+    "home",
+    "404"
+   ],
+   "aspect": "21:9",
+   "focus": [
+    0.5,
+    0.55
+   ],
+   "grade": true,
+   "alt": "Drone view of wind turbines and a collector substation across open farmland in the Town of Seymour, Wisconsin.",
+   "caption": "Remote infrastructure such as a wind farm is monitored around the clock, yet most of the time nothing changes. Shown here when animation is off."
+  },
+  {
+   "slug": "noaa-buoy-service",
+   "commons": "File:USCGC Maple servicing NOAA buoy.jpg",
+   "status": "restored",
+   "pages": [
+    "home"
+   ],
+   "aspect": "3:2",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "grade": true,
+   "alt": "A Coast Guard cutter crew hoisting a large NOAA ocean buoy on deck in the Pacific.",
+   "caption": "Ocean buoys run for months on a fixed energy budget, so every joule spent on processing is a joule not spent on sensing or radio.",
+   "credit": "U.S. Coast Guard photo by Petty Officer 1st Class Brad Dawson",
+   "licence_note": "U.S. government work"
+  },
+  {
+   "slug": "mass-spectrometer-lab",
+   "commons": "File:Thermal ionization mass spectrometer.jpg",
+   "status": "new",
+   "pages": [
+    "home"
+   ],
+   "aspect": "3:2",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "grade": true,
+   "alt": "A thermal ionization mass spectrometer in a laboratory: stainless-steel vacuum housings and ion-optics tubes around a large green magnet.",
+   "caption": "Scientific instruments are calibrated against reference standards before anyone trusts their readings. We hold our own hardware to the same discipline."
+  },
+  {
+   "slug": "flight-detector-goddard",
+   "commons": "File:EXCITE 2024- Infrared Detector and Spectrometer (SVS14650 - EXCITE Detector-15).jpg",
+   "status": "restored",
+   "pages": [
+    "about"
+   ],
+   "aspect": "4:3",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "grade": true,
+   "alt": "An infrared detector on a copper mount on a laboratory bench; only a gloved hand is visible.",
+   "caption": "A flight detector on the bench at NASA Goddard. Careful bench work is where a sensing system earns trust before it ever flies.",
+   "credit": "NASA/Sophia Roberts",
+   "licence_note": "used under [NASA's media guidelines](https://www.nasa.gov/nasa-brand-center/images-and-media/); no NASA affiliation or endorsement implied"
+  },
+  {
+   "slug": "spinnaker-machine",
+   "commons": "File:Spinn 1m pano (cropped).jpg",
+   "status": "restored",
+   "pages": [
+    "research"
+   ],
+   "aspect": "21:9",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "grade": false,
+   "alt": "Racks of the SpiNNaker million-core neuromorphic computer with their circuit boards exposed.",
+   "caption": "SpiNNaker, a million-core research machine for spiking neural networks at the University of Manchester. Published neuromorphic systems like this shape the questions we study."
+  },
+  {
+   "slug": "neuromorphic-nanowire-network",
+   "commons": "File:Neuromorphic Nanowire Network.jpg",
+   "status": "restored",
+   "pages": [
+    "research"
+   ],
+   "aspect": "4:3",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "grade": false,
+   "alt": "Optical micrograph of a tangled silver nanowire network between metal electrodes.",
+   "caption": "A neuromorphic nanowire network under an optical microscope: one of many physical substrates researchers use to explore brain-inspired computing."
+  },
+  {
+   "slug": "cerebellum-silver-stain",
+   "commons": "File:Cerebellum silver stain.jpg",
+   "status": "restored",
+   "pages": [
+    "research"
+   ],
+   "aspect": "4:3",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "grade": false,
+   "alt": "Silver-stained cerebellum tissue showing dark Purkinje cell bodies and branching fibres.",
+   "caption": "Silver-stained cerebellum. Biological neurons communicate with sparse, timed spikes, which is the idea event-driven hardware borrows."
+  },
+  {
+   "slug": "silicon-wafer-12in",
+   "commons": "File:12-inch silicon wafer.jpg",
+   "status": "restored",
+   "pages": [
+    "roadmap"
+   ],
+   "aspect": "21:9",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "grade": true,
+   "alt": "A 300 mm silicon wafer patterned with a grid of chips, reflecting rainbow colours.",
+   "caption": "A 300 mm silicon wafer. Silicon is the last stage of our roadmap, after simulation, verification, synthesis and board measurement."
+  },
+  {
+   "slug": "nasa-engineers-lab",
+   "commons": "File:NASA Tests LISA Development Units (SVS14955 - LISA TVAC-9).jpg",
+   "status": "restored",
+   "pages": [
+    "collaborate"
+   ],
+   "aspect": "21:9",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "grade": true,
+   "alt": "A prototype laser optical module on a lab table with a large vacuum test chamber behind it.",
+   "caption": "A prototype optical module after vacuum testing at NASA Goddard. Pilots with partners start with this kind of bench evaluation.",
+   "credit": "NASA/Sophia Roberts",
+   "licence_note": "used under [NASA's media guidelines](https://www.nasa.gov/nasa-brand-center/images-and-media/); no NASA affiliation or endorsement implied"
+  },
+  {
+   "slug": "mars-curiosity-remote-sensing",
+   "commons": "File:Arm and Mast of NASA Mars Rover Curiosity 533976main pia13981-43 full.jpg",
+   "status": "restored",
+   "pages": [
+    "contact"
+   ],
+   "aspect": "21:9",
+   "focus": [
+    0.5,
+    0.4
+   ],
+   "grade": true,
+   "alt": "The robotic arm and camera mast of NASA's Curiosity rover during assembly in a cleanroom at JPL.",
+   "caption": "Curiosity's remote-sensing mast during assembly at JPL. Planetary rovers are the extreme case of sensing far from power and bandwidth.",
+   "licence_note": "NASA/JPL image, used under the [JPL image use policy](https://www.jpl.nasa.gov/jpl-image-use-policy/)"
+  },
+  {
+   "slug": "darpa-synapse-board",
+   "commons": "File:DARPA SyNAPSE 16 Chip Board.jpg",
+   "status": "restored-v2",
+   "pages": [
+    "research"
+   ],
+   "aspect": "3:2",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "grade": false,
+   "alt": "A circuit board carrying a four-by-four array of brain-inspired processor chips.",
+   "caption": "A 16-chip board from DARPA's SyNAPSE programme (2014), an early large-scale digital neuromorphic system. Shown as published prior art, not MorphoNerva hardware.",
+   "credit": "DARPA",
+   "licence_note": "U.S. government work"
+  },
+  {
+   "slug": "cortical-neuron-microscopy",
+   "commons": "File:PLoSBiol4.e126.Fig6fNeuron.jpg",
+   "status": "restored-v2",
+   "pages": [
+    "research"
+   ],
+   "aspect": "4:3",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "grade": false,
+   "alt": "Confocal microscope image of a green-labelled pyramidal neuron with branching dendrites on a red background.",
+   "caption": "A pyramidal neuron in mouse visual cortex, confocal microscopy (Lee et al., PLoS Biology, 2006). Each branch collects input; the cell fires only when enough arrives.",
+   "credit": "Lee, Huang, Feng, Sanes, Brown, So and Nedivi, PLoS Biology (2006)"
+  },
+  {
+   "slug": "cajal-purkinje-cell",
+   "commons": "File:PurkinjeCell.jpg",
+   "status": "restored-v2",
+   "pages": [
+    "research"
+   ],
+   "aspect": "4:3",
+   "focus": [
+    0.5,
+    0.45
+   ],
+   "grade": false,
+   "alt": "Ink drawing by Santiago Ramón y Cajal of two Purkinje cells with dense branching dendrites.",
+   "caption": "Purkinje cells (A) and granule cells (B), drawn by Santiago Ramón y Cajal in 1899. Neuroscience has studied spiking cells for over a century.",
+   "credit": "Santiago Ramón y Cajal (1899)",
+   "licence_note": "author died 1934"
+  },
+  {
+   "slug": "event-camera-comparison",
+   "commons": "File:Event camera comparison.jpg",
+   "status": "restored-v2",
+   "pages": [
+    "technology"
+   ],
+   "aspect": null,
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "grade": false,
+   "alt": "Diagram comparing a film strip of camera frames of a running cheetah with a 3D scatter of event-camera events over time.",
+   "caption": "The same motion seen as frames (top) and as an event stream over time (bottom). A frame camera records everything at a fixed rate; an event camera reports only the pixels that change."
+  },
+  {
+   "slug": "prophesee-event-camera-kit",
+   "commons": "File:Prophesee Event Camera Evaluation Kit.jpg",
+   "status": "restored-v2",
+   "pages": [
+    "technology"
+   ],
+   "aspect": "4:3",
+   "focus": [
+    0.5,
+    0.45
+   ],
+   "grade": false,
+   "alt": "A compact event-based camera with a lens mounted on a small tripod.",
+   "caption": "A commercial event-camera evaluation kit. Event sensors like this already exist; the processing behind them is what we work on. Third-party product, no affiliation."
+  },
+  {
+   "slug": "die-shot-hd61700",
+   "commons": "File:Hitachi HD61700 microprocessor top metal die shot.jpg",
+   "status": "new",
+   "pages": [
+    "technology"
+   ],
+   "aspect": "1:1",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "grade": false,
+   "alt": "Top-metal photograph of a microprocessor die showing memory arrays, logic blocks and bond pads around the edge.",
+   "caption": "A whole microprocessor die (Hitachi HD61700) under the microscope. The regular blocks are memories; the irregular areas are logic. Shown to give a sense of scale and texture, not our design."
+  },
+  {
+   "slug": "transistor-die-bond-wires",
+   "commons": "File:2N1307 transistor die with bond wires attached.jpg",
+   "status": "new",
+   "pages": [
+    "technology",
+    "roadmap"
+   ],
+   "aspect": "3:2",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "grade": false,
+   "alt": "Macro photograph of a small silicon die on a metal header with fine bond wires running to the package leads.",
+   "caption": "Inside a package: a silicon die joined to its leads by hair-thin bond wires. Every chip ends up packaged like this before it reaches a board."
+  },
+  {
+   "slug": "fpga-board-redpitaya",
+   "commons": "File:RedPitaya STEMLab FPGA v1.1 topview.jpg",
+   "status": "new",
+   "pages": [
+    "platform",
+    "roadmap"
+   ],
+   "aspect": "4:3",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "grade": true,
+   "alt": "Top view of a red FPGA development board: a finned heatsink over the FPGA, memory and power chips, gold RF connectors on the left and pin headers top and bottom.",
+   "caption": "An FPGA development board (Red Pitaya STEMlab). FPGAs let a digital design run on real hardware before any chip is made; our Prototype 0 targets one next. Third-party product, no affiliation."
+  },
+  {
+   "slug": "oscilloscope-probes-pcb",
+   "commons": "File:PCBite handsfree oscilloscope probes measuring a circuit board.jpg",
+   "status": "new",
+   "pages": [
+    "platform"
+   ],
+   "aspect": "4:3",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "grade": true,
+   "alt": "Hands-free oscilloscope probes held on a small circuit board, with an oscilloscope and signal generator behind.",
+   "caption": "Probing a circuit board with an oscilloscope. Board measurement is the evidence tier that turns a simulated number into a measured one. Third-party product, no affiliation."
+  },
+  {
+   "slug": "die-shot-hd61700-cells",
+   "commons": "File:Hitachi HD61700 microprocessor top metal die shot - standard cells close-up.jpg",
+   "status": "new",
+   "pages": [
+    "platform"
+   ],
+   "aspect": "21:9",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "grade": false,
+   "alt": "Close-up micrograph of rows of standard logic cells and metal wiring on a chip.",
+   "caption": "Rows of standard logic cells on a real die. A compiler and toolchain decide what ends up in cells like these; ours targets an FPGA first."
+  },
+  {
+   "slug": "pipeline-inspection-robot",
+   "commons": "File:Bominwell electric pipeline inspection robot.jpg",
+   "status": "new",
+   "pages": [
+    "collaborate"
+   ],
+   "aspect": "4:3",
+   "focus": [
+    0.5,
+    0.55
+   ],
+   "grade": true,
+   "alt": "A tracked pipeline inspection robot with a camera head, tethered by cable to an orange control case.",
+   "caption": "A tethered pipe-inspection robot. Industrial inspection is a candidate application: long, mostly uneventful runs where only defects matter. Third-party product, no affiliation."
+  },
+  {
+   "slug": "robot-arm-factory",
+   "commons": "File:Robotic Arm Polishing Guitars at Martin Guitar Factory.jpg",
+   "status": "new",
+   "pages": [
+    "collaborate"
+   ],
+   "aspect": "4:3",
+   "focus": [
+    0.5,
+    0.62
+   ],
+   "grade": true,
+   "alt": "An industrial robot arm holding a guitar body against a polishing wheel in a factory cell.",
+   "caption": "A robot arm polishing guitar bodies. Robotics needs fast reactions to change within a tight power budget, which is where event-driven processing is intended to help."
+  },
+  {
+   "slug": "weather-station-alpine",
+   "commons": "File:22 August 2020, automatic weather station, Monte Generoso.jpg",
+   "status": "new",
+   "pages": [
+    "collaborate",
+    "contact"
+   ],
+   "aspect": "3:2",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "grade": true,
+   "alt": "An automatic weather station with wind and radiation sensors on a mast above a mountain-top railing, under cloud.",
+   "caption": "An automatic weather station on Monte Generoso. Environmental monitoring stations sit unattended for months, which is the always-on case we design for."
+  },
+  {
+   "slug": "electronics-workbench",
+   "commons": "File:Electronics workbench.jpg",
+   "status": "new",
+   "pages": [
+    "about",
+    "docs"
+   ],
+   "aspect": "3:2",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "grade": true,
+   "alt": "A cluttered electronics workbench with an oscilloscope, bench power supplies, a multimeter, tools and wires.",
+   "caption": "An electronics workbench: power supplies, an oscilloscope and a multimeter. Most of our engineering happens in simulation today; this is where it goes next."
+  },
+  {
+   "slug": "seismometer-lab",
+   "commons": "File:\"Сейсмограф\" Seismometer in Moscow Institute of Physics and Technology 20260330 133932.jpg",
+   "status": "new",
+   "pages": [
+    "contact"
+   ],
+   "aspect": "4:3",
+   "focus": [
+    0.45,
+    0.4
+   ],
+   "crop_frac": [
+    0.0,
+    0.0,
+    0.88,
+    0.9
+   ],
+   "grade": true,
+   "alt": "A yellow spherical seismometer housing in a metal stand in a university laboratory.",
+   "caption": "A seismometer in a university lab. Seismic sensing is the classic sparse signal: long silence, then brief events that matter."
+  }
+ ],
+ "considered_not_used": [
+  {
+   "slug": "neuron-blausen",
+   "reason": "v2 image. An illustration rather than a photograph; the site now draws its own neuron figures."
+  },
+  {
+   "slug": "moores-law-owid",
+   "reason": "v2 image. A data chart with numbers; figures belong to the figure tracks and carry their own evidence labels."
+  },
+  {
+   "slug": "nist-frequency-comb",
+   "reason": "v2 image. On inspection it is a schematic illustration, not a photograph of an instrument."
+  },
+  {
+   "slug": "hero-clean, hero-banner-real",
+   "reason": "v2 collages; replaced by single credited photographs and the hero fallback component."
+  },
+  {
+   "slug": "goddard-cleanroom-osam",
+   "reason": "Candidate rejected: shows an identifiable person's face."
+  },
+  {
+   "slug": "hydrophone-arrays",
+   "reason": "Candidate rejected: archive photograph whose CC0 tag on Commons is not clearly backed by the holding archive."
+  },
+  {
+   "slug": "precision-wafer-processing",
+   "reason": "Candidate rejected: appears to be AI-generated; we use real photographs."
+  },
+  {
+   "slug": "semiconductor-cleanroom",
+   "reason": "Candidate rejected: a named technician is central and only partly masked; we avoid identifiable people."
+  },
+  {
+   "slug": "wind-farm-power-county",
+   "reason": "Removed in v3.2 release gate: the Commons page tags it as a U.S. government work, but the file's embedded copyright and usage notice names a private photographer and limits use to a third-party company, so the public-domain tag is not reliable."
+  },
+  {
+   "slug": "nasa-hubble-spectrograph",
+   "reason": "Removed in v3.2 release gate: shows recognisable faces and visible agency and contractor marks; replaced by a CC0 instrument photograph with no people or marks."
+  },
+  {
+   "slug": "fpga-board-nasa",
+   "reason": "Removed in v3.2 release gate: the Commons page tags it as a NASA work, but NASA's own image record credits the photographer as \"NASA/Firefly Aerospace\", a private company, so \"solely created by NASA\" is not established. Replaced by a CC BY-SA 4.0 own-work photograph of an FPGA development board."
+  }
+ ]
+}

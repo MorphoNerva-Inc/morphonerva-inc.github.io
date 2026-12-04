@@ -1,0 +1,365 @@
+{
+ "wind-farm-seymour": {
+  "commons_title": "File:Wind farm in the Town of Seymour, Wisconsin.jpg",
+  "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Wind_farm_in_the_Town_of_Seymour%2C_Wisconsin.jpg/3840px-Wind_farm_in_the_Town_of_Seymour%2C_Wisconsin.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "source_sha256": "9d905f635a5e7194abc52135ce3b80143b5237fb0eec85cfbe8320e6c39a9408",
+  "retrieved": "2026-12-04",
+  "outputs": {
+   "wind-farm-seymour-480.webp": "1531ac6fae410f1c3e248cb28406c14157a5201dcc93a842fad0d4093e3bac2f",
+   "wind-farm-seymour-480.avif": "beb6c7a19bacc7c92a837d5e46e8a232f6cbc129298203cab47e68598baa1f0d",
+   "wind-farm-seymour-960.webp": "fac98ad8e4cb88e9ec830cf9ab74075fdea4b3c9866a97c88fa46e59e52a0e01",
+   "wind-farm-seymour-960.avif": "d0c1a07955d918e0e9e3c9cddcf0d390eab7f6833e2a64c08a8842fdaba1f6ef",
+   "wind-farm-seymour-1600.webp": "92d3bfdfabbaa353d2f1063d03e9d0fb9f266313525e17131969198aa2a72984",
+   "wind-farm-seymour-1600.avif": "4e11fae95b05a1f7a6df5371fe1e5907ee03b2364ae82dea406eedc85cd665b1",
+   "wind-farm-seymour-960.jpg": "2917c9ddccb3f89a31c803a6c15eba42455764f1bd375498be33c818d50c03e7"
+  }
+ },
+ "noaa-buoy-service": {
+  "commons_title": "File:USCGC Maple servicing NOAA buoy.jpg",
+  "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/USCGC_Maple_servicing_NOAA_buoy.jpg/3840px-USCGC_Maple_servicing_NOAA_buoy.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "source_sha256": "44877d8d6e9d2c6f3593511d76df6d683483b8f6594a64d1a7b696db6c4b2176",
+  "retrieved": "2026-12-04",
+  "outputs": {
+   "noaa-buoy-service-480.webp": "385c60d318d83f1971072eb0bb4803f373938523672519ef80cccac40ba53372",
+   "noaa-buoy-service-480.avif": "c32ad05ade27e4b4e391bba84197ed25332a519bf835bb0e735fcba5318c1ccd",
+   "noaa-buoy-service-960.webp": "b00669e70ddd444406d8287bad2bfc74d631c53a6ff62b2d53d9b76c8e9df41c",
+   "noaa-buoy-service-960.avif": "9c6e12591c333b5d85967fbefdac6b6eea2063ee15adb2247d31f8d7a9068bb1",
+   "noaa-buoy-service-1600.webp": "492e7e6cd21926275239d7aea8af0d19c0e7d7656c2b4b6427d16ab020245e03",
+   "noaa-buoy-service-1600.avif": "26877cb17de481672640dbad23f2050561bb9cf2f1c913c6b1d666165c13a601",
+   "noaa-buoy-service-960.jpg": "6462000a44988e29f768906fa24b023c4bcd6508f039be5d701c5be3e2eaa57a"
+  }
+ },
+ "mass-spectrometer-lab": {
+  "commons_title": "File:Thermal ionization mass spectrometer.jpg",
+  "download_url": "https://upload.wikimedia.org/wikipedia/commons/1/16/Thermal_ionization_mass_spectrometer.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+  "source_sha256": "bc04a48b70e2614a21e81b36d7d69c3dc7f53a0a6779f79cda8b0c8eb3f5d773",
+  "retrieved": "2026-12-04",
+  "outputs": {
+   "mass-spectrometer-lab-480.webp": "b399f8b93e0c05c32ca6525dfc50105466345eebbf5c8afdad73ca39e86aa9f1",
+   "mass-spectrometer-lab-480.avif": "7609d66f0bd8f525c72b962c20cf0f8b2dd689d2f925036e0a94b21ab1a22ab4",
+   "mass-spectrometer-lab-960.webp": "579d42b639f9cdafd5a5485891d8b23d9f743c403a59d02ae65861e2bf58d8b8",
+   "mass-spectrometer-lab-960.avif": "139602061715aae02e22ca6ce820d76d616a61946f9ceef2974f4e3d8f69d9bc",
+   "mass-spectrometer-lab-1600.webp": "7b72f4a4963b4ec761051d24469da8e207a0ce35c76a10d7baf60bc2c41c074f",
+   "mass-spectrometer-lab-1600.avif": "2646059ad4afecbe233344d1e1a0ef5ae39b2db0a7b167b8f8f620afec08da33",
+   "mass-spectrometer-lab-960.jpg": "109da3070cca5e77b4fb670f85b34a51c185f1431ca43b7a48d7302461257ea4"
+  }
+ },
+ "flight-detector-goddard": {
+  "commons_title": "File:EXCITE 2024- Infrared Detector and Spectrometer (SVS14650 - EXCITE Detector-15).jpg",
+  "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/EXCITE_2024-_Infrared_Detector_and_Spectrometer_%28SVS14650_-_EXCITE_Detector-15%29.jpg/3840px-EXCITE_2024-_Infrared_Detector_and_Spectrometer_%28SVS14650_-_EXCITE_Detector-15%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "source_sha256": "fbf025d326afebecc82549a3a4e3104cbab8f47e9955d2a97c28579387d66d32",
+  "retrieved": "2026-12-04",
+  "outputs": {
+   "flight-detector-goddard-480.webp": "f73d302901b6adf87ded51a3bcd7f0ee49f0fe01bbfc238a0a30f7772717a896",
+   "flight-detector-goddard-480.avif": "555629c886b8bd2b429115f3a8b01476efbc07a61c503393c7f0db1b34b604b8",
+   "flight-detector-goddard-960.webp": "87400a6f00651f31c05ca0d15fca3d1e93c261ad76cc673e4e6a6954019c717e",
+   "flight-detector-goddard-960.avif": "ba9841c192213195196eef020b66e464ebe808ad08af98f70f3eef6994c23fc2",
+   "flight-detector-goddard-1600.webp": "04abb30745f8db8d14404e344589c4bf3144bb84bed4475010569cf4b2160cdc",
+   "flight-detector-goddard-1600.avif": "63a38a290d7fb254d33e0659f8c2173f589609ccbe91d825cf3657e79474459b",
+   "flight-detector-goddard-960.jpg": "4f01dccc0e05a387085ddb262d2d84bd78135d5939f4bc3b7e4321c8e5174f88"
+  }
+ },
+ "spinnaker-machine": {
+  "commons_title": "File:Spinn 1m pano (cropped).jpg",
+  "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Spinn_1m_pano_%28cropped%29.jpg/3840px-Spinn_1m_pano_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "source_sha256": "cc8bc14a504b06b044e201d72177aa15da5bfa2d0cc0ba0ef54b33a8f3d59617",
+  "retrieved": "2026-12-04",
+  "outputs": {
+   "spinnaker-machine-480.webp": "9d6a2f4f252c48ad8510ec2ba673b893c7ed3e82d5134910ebf29e756dcfa8b3",
+   "spinnaker-machine-480.avif": "10cd2549750a26f61a41e71aa38feb8b6ff1a098c8cf632a835fdc8d9bb9ae8c",
+   "spinnaker-machine-960.webp": "2b1d7822db29568c356706eb93eb39d5a50fd6539b965be99a1179cf29d96b61",
+   "spinnaker-machine-960.avif": "1f5dc8462ceb52bb1391920be8d062874c032059f0fb3206b945566f72f7a9bb",
+   "spinnaker-machine-1600.webp": "618367d90544137f2d244f73e41e89f3046798b5535d2887be05a17c1ea016e9",
+   "spinnaker-machine-1600.avif": "2181742ee1fa89281f532caf4d72a309b5db26c1766ff5e632f5e1f81d751b8b",
+   "spinnaker-machine-960.jpg": "2d4d2d02fb02ac82f8a0f78684cb34dbac4095ab2f704f005f20d096959df5e0"
+  }
+ },
+ "neuromorphic-nanowire-network": {
+  "commons_title": "File:Neuromorphic Nanowire Network.jpg",
+  "download_url": "https://upload.wikimedia.org/wikipedia/commons/6/6f/Neuromorphic_Nanowire_Network.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "source_sha256": "ab590b29fb8175ca2565b999cd0f8547f2d407d61883117dbf1938f7862fd24d",
+  "retrieved": "2026-12-04",
+  "outputs": {
+   "neuromorphic-nanowire-network-480.webp": "2384ca6aaaaa08ae4bc061b617971914a0f2c74440c3ba51ac6689fa3461388f",
+   "neuromorphic-nanowire-network-480.avif": "7db2b17cc514365b67ec8c9d940019537e93d5b7432b5dea3554f76312151429",
+   "neuromorphic-nanowire-network-960.webp": "e6be006b7cc0832ee84a39145c46b44735fa1eb7768fc6f31b453639b9625129",
+   "neuromorphic-nanowire-network-960.avif": "d74a9d8c9298bf0ebc60211574ec80089e5d57e2988a2fde0343ebd1cc1806f6",
+   "neuromorphic-nanowire-network-1600.webp": "ee7782ffdb12f8f1bbe64b124544785a656a7ba9a729cd51e58b528536bd91cc",
+   "neuromorphic-nanowire-network-1600.avif": "5f4a4f4f8a046f4e31acd8d9861ad0ea7b7adada1d467f98eb7e35f52335895e",
+   "neuromorphic-nanowire-network-960.jpg": "68c4f8dd9a8a186cfaf6fff56f5cc8aa604916532b2ee1d361cd0b93191b9dc1"
+  }
+ },
+ "cerebellum-silver-stain": {
+  "commons_title": "File:Cerebellum silver stain.jpg",
+  "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Cerebellum_silver_stain.jpg/3840px-Cerebellum_silver_stain.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "source_sha256": "8f9e76cf0ba75a29d6c87b9ba80d8fe89cb6d97834c60c497372b60fe44d5a51",
+  "retrieved": "2026-12-04",
+  "outputs": {
+   "cerebellum-silver-stain-480.webp": "1cade291c0bd8deb12efbce5743887443e7cf04bcfbfc3ff112aa10840f8949a",
+   "cerebellum-silver-stain-480.avif": "2ae0de7384d3d142ca7ea3832b2fa1e910914266e66521f1b4c94dd60a69da5a",
+   "cerebellum-silver-stain-960.webp": "fbb8494d06cc2ae23896cd06dcd60215ee264d255efe89a072e6e4fa6a99aae2",
+   "cerebellum-silver-stain-960.avif": "dbe5d1522d8ee700b5877bbc9193d23e2bf665628d5994cfd84a32798cb1869e",
+   "cerebellum-silver-stain-1600.webp": "fa17450504b0ed14f6057e25cdc379ae692a9b4acb43ac36161a2f2fc0c99bfe",
+   "cerebellum-silver-stain-1600.avif": "ab50a6be849c984af3c7eaa91969a579948ed9dffc92a747c8c7d76b46e706d6",
+   "cerebellum-silver-stain-960.jpg": "6fe873749b5b423e8d87515b10958f510388148ea2fc4df10266c34b8c1c9fce"
+  }
+ },
+ "silicon-wafer-12in": {
+  "commons_title": "File:12-inch silicon wafer.jpg",
+  "download_url": "https://upload.wikimedia.org/wikipedia/commons/e/eb/12-inch_silicon_wafer.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "source_sha256": "be623185ac757ffc8cc8f10d28389986c22f29c8582727701cea5b27091f42a8",
+  "retrieved": "2026-12-04",
+  "outputs": {
+   "silicon-wafer-12in-480.webp": "e156a9297e3fa7180a37b1c52e7f3c818c3d541a56637ad4235d9de9190d93c0",
+   "silicon-wafer-12in-480.avif": "cd42bbc5882f5f6754dff8ed473f303986003705cbe01e10e46b9731a2c4fdab",
+   "silicon-wafer-12in-960.webp": "aed564deb7a780e3a54e3e2dbf7e715e645d56547bafb7354eca346dd521a70a",
+   "silicon-wafer-12in-960.avif": "b5b26f17ab13d6d76f48055d188e2a31450b44817259066de9c372d78cbc64cc",
+   "silicon-wafer-12in-1600.webp": "67d86ca34c3a8fde4143e4eec10e9b3c90337479cea38a5de9d48f1b4c78170a",
+   "silicon-wafer-12in-1600.avif": "baa13305b3cf9d2935ae90db2f5b2502de8e8b68a72b027b55db1f942733a533",
+   "silicon-wafer-12in-960.jpg": "df6585a31e27937c188d6695b1c159aef9b104358d367a29a6ddb646c3fce9b2"
+  }
+ },
+ "nasa-engineers-lab": {
+  "commons_title": "File:NASA Tests LISA Development Units (SVS14955 - LISA TVAC-9).jpg",
+  "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/NASA_Tests_LISA_Development_Units_%28SVS14955_-_LISA_TVAC-9%29.jpg/3840px-NASA_Tests_LISA_Development_Units_%28SVS14955_-_LISA_TVAC-9%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "source_sha256": "6fcf0d94076818cb08c39643ea249794523afe40dabe3682e68e6e218ea29fc0",
+  "retrieved": "2026-12-04",
+  "outputs": {
+   "nasa-engineers-lab-480.webp": "a163f52748646075fb116ac108db0965acc897bd8260dbbd2723b0589dae5f5d",
+   "nasa-engineers-lab-480.avif": "f663e6ce50483d4489a31167424d6d42154ecc9320c51cb3963917453d33d180",
+   "nasa-engineers-lab-960.webp": "21ffdc106ce9f46025f87c61fba1251feef186d7dbb7d07af93b353b528b3774",
+   "nasa-engineers-lab-960.avif": "5d856c0a427bf9b5c85f782c79d10a49a9cefc413f19dde25ecf691db627a61a",
+   "nasa-engineers-lab-1600.webp": "a36b967eb78e3220f38a1daf37c7933d3fc59b9092eb040857aad0b567cedcc4",
+   "nasa-engineers-lab-1600.avif": "281af09e5ec46a62c755fc7aabee2051208aae3f9e46dd453529d39ccc7c2229",
+   "nasa-engineers-lab-960.jpg": "30c0aaee96c22754aa29d75bec614ebca6f5aaabbc517233294fbe21476f5cd1"
+  }
+ },
+ "mars-curiosity-remote-sensing": {
+  "commons_title": "File:Arm and Mast of NASA Mars Rover Curiosity 533976main pia13981-43 full.jpg",
+  "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Arm_and_Mast_of_NASA_Mars_Rover_Curiosity_533976main_pia13981-43_full.jpg/3840px-Arm_and_Mast_of_NASA_Mars_Rover_Curiosity_533976main_pia13981-43_full.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "source_sha256": "e3e2dec9f34152cf987c7fcfe90ebe4c77769bfcc108fb2f6f6b48cea5e8ac3b",
+  "retrieved": "2026-12-04",
+  "outputs": {
+   "mars-curiosity-remote-sensing-480.webp": "6139371b6367a0d77dffddf800eb7003439295de799ee5532eb20eedc79479c0",
+   "mars-curiosity-remote-sensing-480.avif": "58719af9b3dda1c711c0badcbe371469a96f60e0e3e869f7538b54518daa5739",
+   "mars-curiosity-remote-sensing-960.webp": "8b6d96dc764527da84bf91402318f32b7f464bc93b655a7b990d160dfc6b8c21",
+   "mars-curiosity-remote-sensing-960.avif": "7d67793031dbaa8bb46b038b3145cb593294c1d73f87ea047a0bbab41aebc405",
+   "mars-curiosity-remote-sensing-1600.webp": "f2f6453c3959875236ae7c35bb822dfc7478f12d0881267168adea6f5b89d7f8",
+   "mars-curiosity-remote-sensing-1600.avif": "2212867eda6512c714588d9550113553c7dc71b4a0e0589850c1e9d573c83723",
+   "mars-curiosity-remote-sensing-960.jpg": "afb604d6f4960b855a34d0a3070b63ab5cc0f62e576386df8c0f08703a009ffc"
+  }
+ },
+ "darpa-synapse-board": {
+  "commons_title": "File:DARPA SyNAPSE 16 Chip Board.jpg",
+  "download_url": "https://upload.wikimedia.org/wikipedia/commons/9/9c/DARPA_SyNAPSE_16_Chip_Board.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "source_sha256": "78770b29680b1018cf32ee9d089edad4165981ec34e6a842e8c1048b9c5be91f",
+  "retrieved": "2026-12-04",
+  "outputs": {
+   "darpa-synapse-board-480.webp": "b547efc3eb295c751e5caacff7d73678cd6384f26fba77c641efd37c9f2efc7f",
+   "darpa-synapse-board-480.avif": "78ee16d3e50a01235b4b05f0b45039bd0687396b48669a00b30b58ae4c7fca08",
+   "darpa-synapse-board-960.webp": "5d2ea1973d0164512db8087cf1bcba473d84c78151ce25214ba8d023d247e5a5",
+   "darpa-synapse-board-960.avif": "295c474bf5900c8e891dd4f20dd601a0ddb10dda404dc0e5575db4c64e6c8559",
+   "darpa-synapse-board-960.jpg": "fdf13e63d6b624bc9c1b10c4d7a89bd86f67bfd0873c9b9311c1d68807104614"
+  }
+ },
+ "cortical-neuron-microscopy": {
+  "commons_title": "File:PLoSBiol4.e126.Fig6fNeuron.jpg",
+  "download_url": "https://upload.wikimedia.org/wikipedia/commons/d/dc/PLoSBiol4.e126.Fig6fNeuron.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "source_sha256": "d7181bc25567926f9e5df1ddd11022a4d45ea0022229e2a85b4f27adc6f107d3",
+  "retrieved": "2026-12-04",
+  "outputs": {
+   "cortical-neuron-microscopy-480.webp": "f4213b020e27a8512c129b7efd04ad047f98608797631e524f402d02e6ac8b2c",
+   "cortical-neuron-microscopy-480.avif": "da5586b566f3250167dfe34c715a5acd9e67a186adf6056f2001bec488c5b817",
+   "cortical-neuron-microscopy-480.jpg": "931129aebade58bbafe70ec33efd41c1f1ca58b0d520a9af2a9f43de6072f4be"
+  }
+ },
+ "cajal-purkinje-cell": {
+  "commons_title": "File:PurkinjeCell.jpg",
+  "download_url": "https://upload.wikimedia.org/wikipedia/commons/1/15/PurkinjeCell.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "source_sha256": "d726b26445d47aea435ed930e0e77670199236389a519ce002d2ef1f8055da11",
+  "retrieved": "2026-12-04",
+  "outputs": {
+   "cajal-purkinje-cell-480.webp": "a429a2951caa2e52bb804d5108a2e6392caebfd9c904a5acb461b98e6a8a98fe",
+   "cajal-purkinje-cell-480.avif": "d3a5a191a9b17501c281c601b564fa366ed8f44049e7fdb6590251d1c5eac82c",
+   "cajal-purkinje-cell-480.jpg": "7ba20128cc9436048f7e80493e7684fd46c5f38b45eeb22e78d9b5511848c79a"
+  }
+ },
+ "event-camera-comparison": {
+  "commons_title": "File:Event camera comparison.jpg",
+  "download_url": "https://upload.wikimedia.org/wikipedia/commons/2/26/Event_camera_comparison.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "source_sha256": "96db91f75473277a6078edd438b4dc83aa29942a516f817f0df8d251547885dd",
+  "retrieved": "2026-12-04",
+  "outputs": {
+   "event-camera-comparison-480.webp": "073979e7176a260bdb5989076b46be3a32111007e1afe232c33257a23dec1b0c",
+   "event-camera-comparison-480.avif": "f744860ac00fd828d867f0eb0b6185d525593d94ff1d173518f6111bdad2e830",
+   "event-camera-comparison-960.webp": "58d68afbe368d24703cbe89352cb9ce2309a2703f4154d667d40b70ccfcff350",
+   "event-camera-comparison-960.avif": "f0e9851f7bb760f69ce65be93b594b6a7922ff9dcb8aa733ef8bcaf00ff5a80f",
+   "event-camera-comparison-960.jpg": "0b5b8af07173ce79718a5dc3f81db585b429fbbb26a013e002bd6385d3abadf8"
+  }
+ },
+ "prophesee-event-camera-kit": {
+  "commons_title": "File:Prophesee Event Camera Evaluation Kit.jpg",
+  "download_url": "https://upload.wikimedia.org/wikipedia/commons/4/4c/Prophesee_Event_Camera_Evaluation_Kit.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "source_sha256": "f19001b9df69d8a41a65b747a5facd1a8b1d18a1a096eee22510b2aa8eb85984",
+  "retrieved": "2026-12-04",
+  "outputs": {
+   "prophesee-event-camera-kit-480.webp": "dd422adf776e40c9cf9f3129c329fa0a5b8f740e2b4e9c80efc1ed560f271a8a",
+   "prophesee-event-camera-kit-480.avif": "a75a1fbf3f9ddeca604c1d23ee1e4bf6a81f33f7086082b9fcf03883fe82316f",
+   "prophesee-event-camera-kit-960.webp": "39ced0f2782ebb32e24f4f2f7ba7bbd065de54f299693e5df6d4c5b96100bf6c",
+   "prophesee-event-camera-kit-960.avif": "21d37be327bc7460ec898566df83b006d0e03f5cd9dcf9c99dc35e2329f42e93",
+   "prophesee-event-camera-kit-1600.webp": "e0767b8a389e09dd4e49dac4b225679577a6300ac1527b8fb52736c27f12d9cb",
+   "prophesee-event-camera-kit-1600.avif": "d613cc777f19288f03dd7ddd1834b35a29725b632653a7d18f8a8d505d880a63",
+   "prophesee-event-camera-kit-960.jpg": "a24d7534a7e4f54e3b131db6b65eb270a278699d4f4a14e7b227d8bd29415aa8"
+  }
+ },
+ "die-shot-hd61700": {
+  "commons_title": "File:Hitachi HD61700 microprocessor top metal die shot.jpg",
+  "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Hitachi_HD61700_microprocessor_top_metal_die_shot.jpg/3840px-Hitachi_HD61700_microprocessor_top_metal_die_shot.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "source_sha256": "6b5d80499ad03b2c496a04d224fe9d1ff90d3acf93b9598a5be3e7d218134bed",
+  "retrieved": "2026-12-04",
+  "outputs": {
+   "die-shot-hd61700-480.webp": "c958f7440a9a287c328dea011f192c68b9d41077f5488227678d7c019b8f41da",
+   "die-shot-hd61700-480.avif": "fcb2b83f495608e14204269c939dc623356f18ef028a74d2e34c2eb88fb935f0",
+   "die-shot-hd61700-960.webp": "8699d680badf57d0e0d56121afa59db2ce2bb39ff1bec59a31292493febe1c44",
+   "die-shot-hd61700-960.avif": "56c3e69b8a8e9e85da0e5b8b24f068254b49606d4e85502cf9c1836af0810431",
+   "die-shot-hd61700-1600.webp": "0ff187cbc210a1e0ec5838ba86ecce9cf3ea4e75e3a293464eedea357a1797f7",
+   "die-shot-hd61700-1600.avif": "23c1284a9359617a32211695f9e4af09d669063b7e202aa331eb72604a73f2ee",
+   "die-shot-hd61700-960.jpg": "71cba2ac0c14183043a940155dbf42f245158287208275c0f19f4dbba38d4c90"
+  }
+ },
+ "transistor-die-bond-wires": {
+  "commons_title": "File:2N1307 transistor die with bond wires attached.jpg",
+  "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/2N1307_transistor_die_with_bond_wires_attached.jpg/3840px-2N1307_transistor_die_with_bond_wires_attached.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "source_sha256": "e6672500b2b752b21658f79fccff5b519600fb59bb9d96d432753b78ff7000e3",
+  "retrieved": "2026-12-04",
+  "outputs": {
+   "transistor-die-bond-wires-480.webp": "27b74152aa70e6d31fc7df7eabd5a8c0f3ef1669c238f1df348fc0656c9be73c",
+   "transistor-die-bond-wires-480.avif": "833208b03add8b71b35b253f552a9f03c0b1ea63f16faa4a91566f98ba9fd673",
+   "transistor-die-bond-wires-960.webp": "eaa55a076996efeb4781215b63124f6f53263efc44dac21d5afc56a7eb22ea24",
+   "transistor-die-bond-wires-960.avif": "8a2b41f3e814d33162d70c2d3e73a8037eb552a18966def5edad5f26abd85c4b",
+   "transistor-die-bond-wires-1600.webp": "79c61c687ec121eb03c507322662f8d9605d516263023f99ce623d2442118c7d",
+   "transistor-die-bond-wires-1600.avif": "5e492eff918df2d0e63f67d8126de30b363d853bc3417f32e5095de9adeb1b0c",
+   "transistor-die-bond-wires-960.jpg": "5e7505274d7ae3ed690eec12115b7bfcf0942a45bbfa09cb224471f0d67f4407"
+  }
+ },
+ "fpga-board-redpitaya": {
+  "commons_title": "File:RedPitaya STEMLab FPGA v1.1 topview.jpg",
+  "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/RedPitaya_STEMLab_FPGA_v1.1_topview.jpg/3840px-RedPitaya_STEMLab_FPGA_v1.1_topview.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "source_sha256": "513c197046362fb0385094410dd2c671ee3fbd5c3f1893e0ab626575b7c86879",
+  "retrieved": "2026-12-04",
+  "outputs": {
+   "fpga-board-redpitaya-480.webp": "767dca142917361cc2a6c3b67f5dd00e28a3d1e62a71b2ce432b8b0e71f13f5f",
+   "fpga-board-redpitaya-480.avif": "61e28b967df7259928656d42e892aa84f2794a742ef0daf817c108271e14c02e",
+   "fpga-board-redpitaya-960.webp": "f31d176845c26368f4504946e43a4a58615f0ec69fd0a7205a454e3f4ed4d1b4",
+   "fpga-board-redpitaya-960.avif": "33f0858c684740a81a532e96e55082714d2743c0c1ba52049ef2ae880c87eefd",
+   "fpga-board-redpitaya-1600.webp": "223757c4d0790cf4fdb700af88850ee96fb1136b180d8d2397718e04358142b9",
+   "fpga-board-redpitaya-1600.avif": "0e09e2a6ff643861d586227c7f07472affc3ef96359722fadcd4d231014c53b4",
+   "fpga-board-redpitaya-960.jpg": "a263a2a1fff62b3b89e8b7bb9d5a5f0f5cb91bcd188d618678521313229f88d4"
+  }
+ },
+ "oscilloscope-probes-pcb": {
+  "commons_title": "File:PCBite handsfree oscilloscope probes measuring a circuit board.jpg",
+  "download_url": "https://upload.wikimedia.org/wikipedia/commons/a/a6/PCBite_handsfree_oscilloscope_probes_measuring_a_circuit_board.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+  "source_sha256": "b18720902fcea0cdea1aab017950ccfd55d0d883f0c837c9047ab289dce56d94",
+  "retrieved": "2026-12-04",
+  "outputs": {
+   "oscilloscope-probes-pcb-480.webp": "d02ba03b83bf7a5222e545ed7f3025c4ab0ecd66858edae0c9b9d224a1e54288",
+   "oscilloscope-probes-pcb-480.avif": "a02399afdaa1996da7bee1f6b8fb7e596c7c6f6c67966b44f188e061401d7370",
+   "oscilloscope-probes-pcb-960.webp": "0cc0a3acd1f316aa4164711ec93da4d0ffa0c7780bf2f446b4365b7a0beca3b3",
+   "oscilloscope-probes-pcb-960.avif": "eeec5f2c443374a4f69c41c2b7293324547e47e763899b73c63378aaeeda1066",
+   "oscilloscope-probes-pcb-1600.webp": "bc2cbd66ba9408e34ced383314d3897b9a9cc680662b7ac47f4aa85cf33a83e5",
+   "oscilloscope-probes-pcb-1600.avif": "23c65bf179d2d406979a9e39734ec84c180e207efb799bb6fa84307ad27b45f8",
+   "oscilloscope-probes-pcb-960.jpg": "7624d6b883742bc6cf3d0daa7f14aacc5f0915158023cbf65f1a3a6f929dbf53"
+  }
+ },
+ "die-shot-hd61700-cells": {
+  "commons_title": "File:Hitachi HD61700 microprocessor top metal die shot - standard cells close-up.jpg",
+  "download_url": "https://upload.wikimedia.org/wikipedia/commons/7/78/Hitachi_HD61700_microprocessor_top_metal_die_shot_-_standard_cells_close-up.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "source_sha256": "76c32271467d03b55cc4e76793857413d76c175b5003da9871dc7ccafc180842",
+  "retrieved": "2026-12-04",
+  "outputs": {
+   "die-shot-hd61700-cells-480.webp": "abfe39878a10339f982960b86c6cf5b4791b685102f34f813f046b4eae3d0a39",
+   "die-shot-hd61700-cells-480.avif": "7dfb28e07387a4c786f9a29e7644c1c8efab962cf56a7b5f7cf9af5a9c8c8d09",
+   "die-shot-hd61700-cells-960.webp": "1a0217f8507a9d271b87581b405c8b734cb711690032e8eb42b65a391b3fd9b4",
+   "die-shot-hd61700-cells-960.avif": "fb348deb192bef19452ddacf7587305bc046ddb3cc5824d8de3bcb540513e019",
+   "die-shot-hd61700-cells-1600.webp": "3fc6623008983bd6ba626b406fd6565167513c23c4798021699e60f76684406e",
+   "die-shot-hd61700-cells-1600.avif": "53cff6973a2132c428ccd5bded03e819deb2a01edfef8ff1085b683de41eb175",
+   "die-shot-hd61700-cells-960.jpg": "9acea73ed3355ddfd80bbd6ab59a9d4aa11a7146523ab389b45a8ba9d60eb094"
+  }
+ },
+ "pipeline-inspection-robot": {
+  "commons_title": "File:Bominwell electric pipeline inspection robot.jpg",
+  "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Bominwell_electric_pipeline_inspection_robot.jpg/3840px-Bominwell_electric_pipeline_inspection_robot.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "source_sha256": "a0829ca12153664089d06d79c090f5bbe4469bf218f0faccc14af64497e5d166",
+  "retrieved": "2026-12-04",
+  "outputs": {
+   "pipeline-inspection-robot-480.webp": "d4e7c150583626a9e41eedd546d68947cf9c477dda959c2d6ec8016a1519a769",
+   "pipeline-inspection-robot-480.avif": "b4ea5129f8e220a1a5354bf9f507aca08a7115db009ac03d9b5a916250f43225",
+   "pipeline-inspection-robot-960.webp": "27aa5ea6f80bddb7cd71177e3207c6d98bc331952be54bf093c844fd40be0de5",
+   "pipeline-inspection-robot-960.avif": "cfa57217fef69ade639f77ac55e7b297fa1418a5d4479292e45e9e319caccaef",
+   "pipeline-inspection-robot-1600.webp": "134d40a84dd9d727cc7e6379922d8e37deee26071e713a78db9e4ea8afb1010e",
+   "pipeline-inspection-robot-1600.avif": "9b71606c180a775cfb6cec4029f66d87bdc74218b407627ab9246ba0cf59dd7c",
+   "pipeline-inspection-robot-960.jpg": "ed924f73d721e13dd9369c9d9ef743284bc66fa7dcdc5d9e667963475cd0680e"
+  }
+ },
+ "robot-arm-factory": {
+  "commons_title": "File:Robotic Arm Polishing Guitars at Martin Guitar Factory.jpg",
+  "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Robotic_Arm_Polishing_Guitars_at_Martin_Guitar_Factory.jpg/3840px-Robotic_Arm_Polishing_Guitars_at_Martin_Guitar_Factory.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "source_sha256": "439fdd3646801288e53dd5f1659b17a7113dc59b2d87207b392d0072f8bcc315",
+  "retrieved": "2026-12-04",
+  "outputs": {
+   "robot-arm-factory-480.webp": "b4a979f3b872e18aeb995e663f114f54d0563bc82b3a7f93ba4875865dc131b3",
+   "robot-arm-factory-480.avif": "503efa3922a8aaeb028e923f747b5287651c5cb169905b42021d0e50a546a526",
+   "robot-arm-factory-960.webp": "442080ac23069b89df6b9d4e768e157f2c3782ff1b4e55a264d27fa48d51b06d",
+   "robot-arm-factory-960.avif": "37c6e642666901c33c333a03dcd9727119d655765dcfae0cab43eb2238e635be",
+   "robot-arm-factory-1600.webp": "ed097c34bb0114f6437b101adfc04edbeb4f479d5596829c27e58b279331dc61",
+   "robot-arm-factory-1600.avif": "2701c8ab4c42c03fdf94fae689e1e303d5005f3034a9b1bac12052ecffe6859d",
+   "robot-arm-factory-960.jpg": "b806acf8f66df1c93c92ffe9d092d9f8fbc0e3fb0f851ee55bd5c81c4723bb17"
+  }
+ },
+ "weather-station-alpine": {
+  "commons_title": "File:22 August 2020, automatic weather station, Monte Generoso.jpg",
+  "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/22_August_2020%2C_automatic_weather_station%2C_Monte_Generoso.jpg/3840px-22_August_2020%2C_automatic_weather_station%2C_Monte_Generoso.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "source_sha256": "29c247c357feb5d888e8ad13de17c81c1b9fd7c6db6abfed427856512901fc14",
+  "retrieved": "2026-12-04",
+  "outputs": {
+   "weather-station-alpine-480.webp": "316535135334181e7e369710b79fa67407762a2de07b2cf1804be4da0e213eab",
+   "weather-station-alpine-480.avif": "169cf57196021688afd37e960cc9d90170723d903d205b382fffee0e416ea1d1",
+   "weather-station-alpine-960.webp": "f910432b8ce8ca77b711fd80c5f714d8b8c241b9973e8014a2e8070adcdf989c",
+   "weather-station-alpine-960.avif": "7bbf18fd67bf1bd78ba76ffd699def0f44d5b6d9db498a0eb179688df9ceabe0",
+   "weather-station-alpine-1600.webp": "2565907e5f1f9788ed44ebe9cb73839a5d142eea3ae30c59713ed6b2f4a9910b",
+   "weather-station-alpine-1600.avif": "3f175d98e1f81e9471e52252708913d030687a11590576077a292074ede21fd9",
+   "weather-station-alpine-960.jpg": "c3242b98aba1c98386f4f80597e97254e2b606656dffc9dae39f5fbb970d12a0"
+  }
+ },
+ "electronics-workbench": {
+  "commons_title": "File:Electronics workbench.jpg",
+  "download_url": "https://upload.wikimedia.org/wikipedia/commons/7/7a/Electronics_workbench.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+  "source_sha256": "d1d889ae3107ebc2fb6b23edc7702a5b0fa254c96f62ffb6f3cc9c9be730f6c0",
+  "retrieved": "2026-12-04",
+  "outputs": {
+   "electronics-workbench-480.webp": "266db1b4fb640ce1818add18f906f5796b7e68f3ff9d6601a099f7d04eba3888",
+   "electronics-workbench-480.avif": "062a0f7176953e3d485ab1dfbd2088902d2c36fa045fc388413e1c89e942054f",
+   "electronics-workbench-960.webp": "7a1761e9ce7f5b0e233fccc8f628eff0cc087b963ece77a961fcb3d3fe096d30",
+   "electronics-workbench-960.avif": "6616fda7bcfaeb118e054b8ac0c6a266f604943602c1a3af145ca0fdce2a9518",
+   "electronics-workbench-1600.webp": "f578c033e412aae868e224d2323c8361e1cc0336f299cecbbef28c9fe6d048d8",
+   "electronics-workbench-1600.avif": "e8a60e78ed8e3458429fa5ad36643116a27b878923804f620fdc59564a1c9f0b",
+   "electronics-workbench-960.jpg": "98dc154ceaf559bacb22272e8851ce1f20196a38e7c63e925f22df24e5f8716a"
+  }
+ },
+ "seismometer-lab": {
+  "commons_title": "File:\"Сейсмограф\" Seismometer in Moscow Institute of Physics and Technology 20260330 133932.jpg",
+  "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/%22%D0%A1%D0%B5%D0%B9%D1%81%D0%BC%D0%BE%D0%B3%D1%80%D0%B0%D1%84%22_Seismometer_in_Moscow_Institute_of_Physics_and_Technology_20260330_133932.jpg/3840px-%22%D0%A1%D0%B5%D0%B9%D1%81%D0%BC%D0%BE%D0%B3%D1%80%D0%B0%D1%84%22_Seismometer_in_Moscow_Institute_of_Physics_and_Technology_20260330_133932.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "source_sha256": "17142da6ca23b50d02d76004d24f4ffeafc5d0d5b6a6e966fc147599b6f08847",
+  "retrieved": "2026-12-04",
+  "outputs": {
+   "seismometer-lab-480.webp": "4ef2b587fa659c454c60954ef595cde3f6e6e12550f5c8985bd9055a7dde9514",
+   "seismometer-lab-480.avif": "e7183377e6d81f162b8331a89a067542ecea8dc2662e1c43aa4c210408470b32",
+   "seismometer-lab-960.webp": "a2b11711b3f159d3ea85e055f300fbf5f9911111c9ab0af48b704270591e565a",
+   "seismometer-lab-960.avif": "e16ee70b6bbe0048dc52a0210db6d183a77199ad0279c0f6845582e99f42df09",
+   "seismometer-lab-1600.webp": "6ab3258381b5471068c699449d139a62721f03e2d36abd27c822db66d1abd680",
+   "seismometer-lab-1600.avif": "f48438a796c5f1e7358923f24f4cf749c44620da1f5ac9f578b51409a1504de3",
+   "seismometer-lab-960.jpg": "b1e966a73435cd0905d9af6df9e9979e9ea73d37f6b34d98f869da9eef4dd88a"
+  }
+ }
+}
