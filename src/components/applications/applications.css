@@ -1,0 +1,49 @@
+/* Applications figures. Uses the v3.2 theme variables; works in light and dark. */
+.ap-svg { width: 100%; height: auto; display: block; touch-action: pan-y; }
+.ap-scroll { overflow-x: auto; }
+.ap-scroll > .ap-svg { min-width: 620px; cursor: crosshair; }
+.ap-t { font-family: var(--font-mono); fill: var(--text-muted); }
+.ap-head { font-size: 11.5px; fill: var(--text); }
+.ap-tick { font-size: 10.5px; }
+.ap-axis { font-size: 12px; fill: var(--text); }
+.ap-frame { fill: none; stroke: var(--border-strong); stroke-width: 1; }
+.ap-grid { stroke: var(--border); stroke-width: 1; stroke-dasharray: 2 4; }
+.ap-zero { stroke: var(--border-strong); stroke-width: 1; }
+.ap-trace { stroke: var(--accent-text); stroke-width: 1; fill: none; }
+.ap-ev-on { stroke: var(--accent-teal); stroke-width: 1; fill: none; }
+.ap-ev-off { stroke: var(--signal-amber); stroke-width: 1; fill: none; }
+.ap-bar { stroke: var(--text-muted); fill: none; }
+.ap-area { fill: color-mix(in srgb, var(--accent-teal) 22%, transparent); stroke: var(--accent-teal); stroke-width: 1.2; }
+.ap-line2 { stroke: var(--accent-text); stroke-width: 1.6; }
+.ap-frame-tick { stroke: var(--text-subtle); stroke-width: 1.4; }
+.ap-marker { stroke: var(--signal-amber); stroke-width: 1.4; stroke-dasharray: 5 4; }
+.ap-cursor { stroke: var(--text); stroke-width: 1; opacity: 0.55; }
+.ap-readout { margin-top: 0.4rem; }
+.ap-controls { margin-bottom: 0.6rem; }
+.fig-label.is-synthetic { border-color: var(--accent-teal); color: var(--accent-teal); }
+
+.ap-grid2 { display: grid; grid-template-columns: minmax(200px, 270px) 1fr; gap: 1rem; align-items: start; }
+@media (max-width: 760px) { .ap-grid2 { grid-template-columns: 1fr; } .ap-ev2d { max-width: 340px; } }
+.ap-ev2d-box { position: relative; }
+.ap-ev2d-canvas { position: absolute; image-rendering: pixelated; }
+.ap-sensor { fill: var(--bg); }
+.ap-px-on { fill: var(--accent-teal); }
+.ap-px-off { fill: var(--signal-amber); }
+.ap-ev2d-legend { display: flex; flex-wrap: wrap; gap: 0.3rem 0.9rem; font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-muted); margin-top: 0.3rem; }
+.ap-ev2d-legend b { color: var(--text); }
+.ap-key-on, .ap-key-off { display: inline-block; width: 9px; height: 9px; margin-right: 0.3rem; vertical-align: 0; }
+.ap-key-on { background: var(--accent-teal); }
+.ap-key-off { background: var(--signal-amber); }
+
+/* Page blocks around each figure */
+.ap-block { padding: 2.2rem 0 0.5rem; border-top: 1px solid var(--border); }
+.ap-block:first-of-type { border-top: 0; }
+.ap-block-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.ap-block-head h3 { font-size: 1.45rem; margin: 0; }
+.ap-status { font-family: var(--font-mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; padding: 0.1rem 0.5rem; border: 1px dashed var(--signal-amber); color: var(--signal-amber); }
+.ap-cols { display: grid; grid-template-columns: 1.3fr 1fr; gap: 1.5rem; margin: 0.8rem 0 0; }
+.ap-cols p { margin: 0; }
+.ap-why { border-left: 2px solid var(--accent-teal); padding-left: 0.9rem; }
+.ap-why strong { display: block; font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); font-weight: 500; margin-bottom: 0.25rem; }
+@media (max-width: 760px) { .ap-cols { grid-template-columns: 1fr; } }
+.ap-photo:empty { display: none; }
