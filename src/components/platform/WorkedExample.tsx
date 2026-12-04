@@ -491,7 +491,7 @@ export default function WorkedExample({ staticOnly = false }: { staticOnly?: boo
   const go = (n: number) => { setPlaying(false); setStep(n); setT(T_MS - 1); };
 
   return (
-    <figure className="instrument-panel pf-figure pf-needs-js" id="fig-2" ref={wrapRef}>
+    <figure className="instrument-panel pf-figure pf-needs-js" ref={wrapRef}>
       <div className="panel-head">
         <span>FIG. 2 · WORKED EXAMPLE · {showAll ? 'ALL STEPS' : `STEP ${step + 1} OF ${STEPS.length}`}</span>
         <span className="evidence-tag">SYNTHETIC</span>

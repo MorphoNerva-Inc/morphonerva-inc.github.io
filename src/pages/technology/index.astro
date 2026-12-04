@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import NeuronSpikeScene from '../../components/scenes/NeuronSpikeScene.tsx';
-import EventCameraScene from '../../components/scenes/EventCameraScene.tsx';
+import PhotoFigure from '../../components/PhotoFigure.astro';
 import PhotoRow from '../../components/PhotoRow.astro';
 import SensorFlagship from '../../components/flagship/SensorFlagship.tsx';
 import HardwareZoom from '../../components/flagship/HardwareZoom.tsx';
@@ -18,7 +18,7 @@ import { TimelineFigure, MembraneFigure, OperatorConcepts } from '../../componen
       <div class="eyebrow">Technology</div>
       <h1>How it works</h1>
       <p class="lead">Processing only when something changes: biological principles in digital silicon, paired with a unified simulation and deployment flow.</p>
-      <p><a href="../platform/index.html">See the OmniSim / OmniSDK flythrough: model to NIR to compiler to core.</a></p>
+      <p><a href="../platform/index.html#fig-1">Explore the six platform blocks from model input to hardware target.</a></p>
     </div>
   </section>
 
@@ -56,10 +56,13 @@ import { TimelineFigure, MembraneFigure, OperatorConcepts } from '../../componen
         <p class="prose">
           A frame camera samples a full image at a configured rate. An event camera reports local brightness changes with a timestamp and polarity. These are different representations of the same changing scene; their data volumes depend on the scene, sensor settings and encoding.
         </p>
-        <p class="prose">
-          The comparison below is an original synthetic scene and an illustrative readout-energy model. It isolates a few assumptions for teaching and does not predict the energy of a particular sensor or processor.
-        </p>
       </div>
+      <PhotoFigure slug="event-camera-comparison" sizes="(min-width: 1200px) 1200px, 100vw" />
+      <p class="prose">
+        In the cheetah sequence, follow the outline of the animal through time. Then use Fig. 3 to compare
+        a moving object with a camera pan in a synthetic scene. Watch where brightness changes register
+        in each case. Energy use depends on the sensor, its readout electronics and the processing that follows.
+      </p>
       <SensorFlagship client:visible />
       <h3 style="margin-top:2rem">Under the hood: sensor, package, die, architecture</h3>
       <p class="prose">Follow a generic sensor module through a package and die to a conceptual set of processing roles. The drawing is theoretical, uses schematic coordinates, and contains no MorphoNerva floorplan or internal data paths.</p>
@@ -92,6 +95,5 @@ import { TimelineFigure, MembraneFigure, OperatorConcepts } from '../../componen
   </section>
 
   {/* Image slot (imagery track): credited photographs; see tools/photos/manifest.json. */}
-  <PhotoRow slugs={['event-camera-comparison']} wide label="Photograph: frames versus events" />
   <PhotoRow slugs={['prophesee-event-camera-kit', 'transistor-die-bond-wires', 'die-shot-hd61700']} label="Photographs: sensor, package and die" />
 </BaseLayout>

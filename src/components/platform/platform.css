@@ -113,7 +113,7 @@
 .pf-chain-arrow { stroke: var(--text-muted); fill: none; stroke-width: 1.4; }
 .pf-step-body { margin-top: 0.7rem; max-width: 80ch; font-size: 0.95rem; color: var(--text-muted); }
 
-.pf-steps-static { list-style: none; display: grid; gap: 1.6rem; }
+.pf-steps-static { list-style: none; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.6rem; }
 .pf-manifest { margin-top: 0.8rem; display: grid; gap: 0.4rem; }
 .pf-manifest pre {
   background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: 0.7rem 0.9rem;
