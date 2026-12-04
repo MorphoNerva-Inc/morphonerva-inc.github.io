@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useMotionFocus } from '../../lib/motionFocus';
+import layerData from '../../data/hardware-layers.json';
 
 type Shape =
   | { t: 'rect'; x: number; y: number; w: number; h: number; k: 'board' | 'block' | 'focus'; label?: string }
@@ -8,7 +9,7 @@ type Shape =
 interface Layer { id: string; title: string; scale: string; caption: string; shapes: Shape[] }
 interface Data { evidence: string; layers: Layer[] }
 
-const FALLBACK: Data = { evidence: 'CONCEPTUAL', layers: [] };
+const FALLBACK = layerData as Data;
 const CX = 400, CY = 225, FOCUS = 5; // each level's focus box is 1/5 of the frame
 
 function LayerSvg({ layer }: { layer: Layer }) {
@@ -55,7 +56,7 @@ export default function HardwareZoom() {
   const pRef = useRef(0);
 
   useEffect(() => {
-    fetch('/data/hardware-layers.json').then((r) => r.json()).then((d) => setData(d)).catch(() => {});
+    setData(FALLBACK);
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
     setReduced(mq.matches);
     const on = (e: MediaQueryListEvent) => setReduced(e.matches);
@@ -83,9 +84,10 @@ export default function HardwareZoom() {
   const cur = data.layers[step];
 
   return (
-    <figure className="hz" ref={root} aria-labelledby="hz-title">
+    <figure className="hz" ref={root} aria-labelledby="hz-fig-title">
+      <div className="hz-label">Fig. 4 · CONCEPTUAL · Generic system geometry</div>
       <div className="hz-stage">
-        {n === 0 ? <p className="hz-note">Loading conceptual layers…</p> : (
+        {n === 0 ? <p className="hz-note">Conceptual layers unavailable.</p> : (
           <svg viewBox="0 0 800 450" role="img" aria-label={`Conceptual zoom, level ${step + 1} of ${n}: ${cur?.title}`}>
             <rect width="800" height="450" className="hz-bg" />
             {data.layers.map((layer, i) => {
@@ -103,13 +105,14 @@ export default function HardwareZoom() {
           </svg>
         )}
         <div className="hz-badge">THEORETICAL · {data.evidence} · generic geometry</div>
+      <p className="hz-axis-note">Diagram coordinates: horizontal x and vertical y (schematic units, not physical scale). Legend: outlined region = level boundary; solid blocks = generic component; dashed teal box = area expanded at the next level. Geometry is illustrative only.</p>
       </div>
       <div className="hz-controls" role="group" aria-label="Zoom level">
         <button type="button" className="btn-ghost" disabled={step <= 0} onClick={() => setStep((s) => Math.max(0, s - 1))}>Zoom out</button>
         <input type="range" min={0} max={Math.max(0, n - 1)} step={1} value={step} aria-label="Zoom level" aria-valuetext={cur ? `${cur.title}, ${cur.scale}` : ''} onChange={(e) => setStep(Number(e.target.value))} />
         <button type="button" className="btn-ghost" disabled={step >= n - 1} onClick={() => setStep((s) => Math.min(n - 1, s + 1))}>Zoom in</button>
       </div>
-      {cur && <p className="hz-now"><strong>Level {step + 1} of {n}: {cur.title}</strong> <span className="mono">({cur.scale})</span>. {cur.caption}</p>}
+      {cur && <p className="hz-now" aria-live="polite"><strong>Level {step + 1} of {n}: {cur.title}</strong> <span className="mono">({cur.scale})</span>. {cur.caption}</p>}
       <ol className="hz-steps" aria-label="All zoom levels">
         {data.layers.map((l, i) => (
           <li key={l.id}>
@@ -121,11 +124,13 @@ export default function HardwareZoom() {
         ))}
       </ol>
       <figcaption>
-        <strong id="hz-title">Fig. 4. From sensor to architecture, a conceptual zoom.</strong>{' '}
-        Each level is drawn from a swappable data file and is generic, public-level geometry: typical proportions of a sensor module, package, die and an event-driven tile. It is <em>not</em> a MorphoNerva floorplan or a measured design; it will be replaced as designs are cleared for release. The zoom is reversible, and with reduced motion each level appears as a static step (the strip above shows all four). <em>Hardware takeaway: an event-driven tile does work only when an event arrives, which is why the same architecture idea scales from a sensor-side node to larger arrays.</em>
+        <strong id="hz-fig-title">Fig. 4. From sensor to architecture, a conceptual zoom.</strong>{' '}
+        Each level is drawn from a swappable data file and presents generic, public-level geometry for a sensor module, package, die and conceptual processing blocks. It is <em>not</em> a MorphoNerva floorplan or measured design. The zoom is reversible; with reduced motion, each level remains a static step and the strip above shows all four. <em>Hardware takeaway: package, die and processing diagrams communicate different physical and functional scales; a public schematic can explain those relationships without exposing a product layout.</em>
       </figcaption>
       <style>{`
         .hz{margin:0}
+        .hz-label{font:600 .72rem var(--font-mono,monospace);margin:0 0 .35rem;color:var(--text)}
+        .hz-axis-note{font-size:.78rem;color:var(--text-muted);margin:.5rem 0}
         .hz-stage{position:relative;border:1px solid var(--border);border-radius:10px;overflow:hidden;background:var(--surface-subtle)}
         .hz-stage svg{display:block;width:100%;height:auto}
         .hz-bg{fill:var(--bg,#fff)}

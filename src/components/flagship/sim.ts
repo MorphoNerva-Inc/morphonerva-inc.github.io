@@ -8,7 +8,7 @@ export const H = 40;
 export const DURATION = 6; // seconds, loops
 export const FPS = 10; // frame camera rate
 export const CONTRAST = 0.18; // event threshold C on ln(I)
-export const SIM_DT = 0.002; // s, event-sensor sampling step (2 ms)
+export const SIM_DT = 0.01; // s, synthetic event sampling step (10 ms)
 
 export type SceneId = 'object' | 'pan';
 

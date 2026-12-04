@@ -2,26 +2,26 @@ import { useMemo, useState } from 'react';
 
 /* Fig. 1: sparse event stream vs fixed-rate samples. Fig. 2: LIF membrane trace. All SYNTHETIC. */
 
-const PF_CSS = `.pf{margin:0}.pf-t{fill:var(--text-muted);font:11px var(--font-mono,monospace)}.pf-axis{stroke:var(--border-strong);stroke-width:1.5}.pf-tick{stroke:var(--text-muted);stroke-width:1.5}.pf-ev{stroke:var(--accent-teal);stroke-width:3}.pf-th{stroke:var(--signal-amber);stroke-dasharray:5 4;stroke-width:1.5}.pf-trace{stroke:var(--accent-text,var(--accent));stroke-width:2}.pf-spk{stroke:var(--accent-teal);stroke-width:2}.pf-refr{fill:var(--accent-teal);opacity:.12}.pf-ctl{display:flex;flex-wrap:wrap;gap:1rem;font-size:.85rem;margin-bottom:.5rem}.pf figcaption{margin-top:.6rem;font-size:.92rem;color:var(--text-muted)}.pf figcaption strong,.pf figcaption em{color:var(--text)}.pf .mono{font-family:var(--font-mono,monospace)}`;
+const PF_CSS = `.pf{margin:0}.pf-t{fill:var(--text-muted);font:11px var(--font-mono,monospace)}.pf-axis{stroke:var(--border-strong);stroke-width:1.5}.pf-tick{stroke:var(--text-muted);stroke-width:1.5}.pf-ev{stroke:var(--accent-teal);stroke-width:3}.pf-th{stroke:var(--signal-amber);stroke-dasharray:5 4;stroke-width:1.5}.pf-trace{stroke:var(--accent-text,var(--accent));stroke-width:2}.pf-spk{stroke:var(--accent-teal);stroke-width:2}.pf-refr{fill:var(--accent-teal);opacity:.12}.pf-ctl{display:flex;flex-wrap:wrap;gap:1rem;font-size:.85rem;margin-bottom:.5rem}.pf-legend{display:flex;flex-wrap:wrap;gap:1.2rem;font-size:.78rem;color:var(--text-muted);margin:.4rem 0}.pf-legend i{display:inline-block;width:1.2rem;margin-right:.35rem;vertical-align:middle;border-top:2px solid var(--accent)}.pf-legend .legend-threshold{border-color:var(--signal-amber);border-top-style:dashed}.pf-legend .legend-refractory{height:.7rem;background:var(--accent-teal);opacity:.2;border:0}.pf figcaption{margin-top:.6rem;font-size:.92rem;color:var(--text-muted)}.pf figcaption strong,.pf figcaption em{color:var(--text)}.pf .mono{font-family:var(--font-mono,monospace)}`;
 const EVENT_T = [0.04, 0.07, 0.08, 0.31, 0.33, 0.34, 0.36, 0.62, 0.9, 0.93];
 
 export function TimelineFigure() {
-  const x = (t: number) => 60 + t * 520;
+  const x = (t: number) => 185 + t * 425;
   return (
     <figure className="pf">
-      <svg viewBox="0 0 640 210" role="img" aria-labelledby="f1t f1d" width="100%">
+      <svg viewBox="0 0 640 230" role="img" aria-labelledby="f1t f1d" width="100%">
         <title id="f1t">Fixed-rate samples versus sparse events on one time axis</title>
         <desc id="f1d">Top row: 20 evenly spaced samples every 50 milliseconds. Bottom row: 10 events clustered where the signal changes.</desc>
-        <text x="8" y="40" className="pf-t">Fixed clock</text>
-        <line x1="60" y1="60" x2="580" y2="60" className="pf-axis" />
-        {Array.from({ length: 21 }, (_, i) => <line key={i} x1={x(i / 20)} y1="44" x2={x(i / 20)} y2="76" className="pf-tick" />)}
-        <text x="8" y="130" className="pf-t">Events</text>
-        <line x1="60" y1="150" x2="580" y2="150" className="pf-axis" />
+        <text x="8" y="40" className="pf-t">Fixed clock · 20 samples</text>
+        <line x1="185" y1="60" x2="610" y2="60" className="pf-axis" />
+        {Array.from({ length: 20 }, (_, i) => <line key={i} x1={x((i + 1) / 20)} y1="44" x2={x((i + 1) / 20)} y2="76" className="pf-tick" />)}
+        <text x="8" y="130" className="pf-t">Sparse events · 10</text>
+        <line x1="185" y1="150" x2="610" y2="150" className="pf-axis" />
         {EVENT_T.map((t, i) => <line key={i} x1={x(t)} y1="120" x2={x(t)} y2="150" className="pf-ev" />)}
-        <text x="60" y="190" className="pf-t">0</text><text x="560" y="190" className="pf-t">1.0</text>
-        <text x="270" y="190" className="pf-t">time (s, synthetic)</text>
+        <text x="185" y="190" className="pf-t">0</text><text x="395" y="190" className="pf-t">0.5</text><text x="600" y="190" className="pf-t">1.0</text>
+        <text x="397" y="220" textAnchor="middle" className="pf-t">time (s, synthetic)</text>
       </svg>
-      <figcaption><strong>Fig. 1. Sparse events versus a fixed-rate stream.</strong> Both rows describe one signal over one second. The fixed clock produces 21 samples whether or not anything happened; the event stream produces 10 timestamped events, clustered around the three moments the signal changed. <em>SYNTHETIC, seed-free hand-built example.</em> Hardware takeaway: work and memory traffic follow the cluster pattern, not the clock.</figcaption>
+      <figcaption><strong>Fig. 1. Sparse events versus a fixed-rate stream.</strong> Both rows describe one signal over one second: 20 samples spaced 50 ms apart, and 10 timestamped events clustered around changes. The horizontal axis is time in seconds; the row labels distinguish fixed samples from event marks. <em>SYNTHETIC, deterministic hand-built example.</em> Hardware takeaway: event traffic can concentrate around activity, while fixed-rate traffic follows the sampling schedule.</figcaption>
       <style>{PF_CSS}</style>
     </figure>
   );
@@ -62,7 +62,8 @@ export function MembraneFigure() {
         <text x="300" y="206" className="pf-t">time (arbitrary steps)</text>
         <text x="4" y="20" className="pf-t">membrane potential (arb. units)</text>
       </svg>
-      <figcaption><strong>Fig. 2. Leaky integrate-and-fire membrane trace.</strong> The potential rises with each input event, decays by the leak between events, and fires when it reaches V_th; it is then reset to rest and ignores input for a 6-step refractory period (shaded). {spikes.length} output spikes at the settings shown. Raise the leak and bursts must be denser to fire. <em>SYNTHETIC, deterministic, textbook dynamics; no MorphoNerva parameters.</em> Hardware takeaway: the state per neuron is one number plus a refractory counter, updated only when an event or a decay step touches it.</figcaption>
+      <div className="pf-legend"><span><i className="legend-trace"/> membrane potential</span><span><i className="legend-threshold"/> firing threshold</span><span><i className="legend-refractory"/> refractory interval</span></div>
+      <figcaption><strong>Fig. 2. Leaky integrate-and-fire membrane trace.</strong> The horizontal axis is time in arbitrary model steps and the vertical axis is membrane potential in arbitrary units. The potential rises with each input event, decays by the leak between events, and fires at threshold; it then resets and ignores input during the shaded refractory interval. {spikes.length} output spikes at the shown settings. <em>SYNTHETIC, deterministic textbook dynamics; no MorphoNerva parameters.</em> Hardware takeaway: a neuron model needs state, threshold comparison and reset behaviour, whose implementation cost depends on its chosen numerical representation.</figcaption>
       <style>{PF_CSS}</style>
     </figure>
   );

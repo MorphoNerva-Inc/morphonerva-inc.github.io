@@ -4,7 +4,7 @@
   "layers": [
     {
       "id": "module", "title": "Sensor module on a board", "scale": "centimetres",
-      "caption": "An event-sensor module sits on a carrier board next to the processing package. The lens sees the scene; the sensor die behind it emits events over a short digital link.",
+      "caption": "A generic sensor module sits on a carrier board beside a processing package. The lens faces the scene, while digital signals travel from the sensor toward the processor.",
       "shapes": [
         {"t": "rect", "x": 40, "y": 40, "w": 720, "h": 370, "k": "board", "label": "Carrier board (generic)"},
         {"t": "rect", "x": 80, "y": 80, "w": 190, "h": 120, "k": "block", "label": "Event sensor module"},
@@ -24,7 +24,7 @@
     },
     {
       "id": "die", "title": "Die", "scale": "a few millimetres",
-      "caption": "A silicon die is mostly regular arrays: input and output interfaces on the edge, memory and compute tiles repeated in the middle. Regularity is what lets one tile design scale.",
+      "caption": "A generic die drawing shows broad interface, processing and support regions. The blocks and proportions are illustrative and do not describe a specific implementation.",
       "shapes": [
         {"t": "rect", "x": 140, "y": 40, "w": 520, "h": 370, "k": "board", "label": "Die outline (generic)"},
         {"t": "rect", "x": 160, "y": 60, "w": 480, "h": 40, "k": "block", "label": "Input / output interface"},
@@ -34,15 +34,15 @@
       ]
     },
     {
-      "id": "architecture", "title": "Architecture under the hood", "scale": "tile level, conceptual",
-      "caption": "A generic event-driven tile: events arrive, wait in a queue, update state held in local memory, and any output spikes leave through a router. Nothing runs when no event arrives. Conceptual public-level blocks only.",
+      "id": "architecture", "title": "Illustrative processing blocks", "scale": "conceptual, not to scale",
+      "caption": "A high-level teaching diagram groups input, processing, storage and output roles. It is a generic conceptual view, not a description of MorphoNerva hardware or its internal data paths.",
       "shapes": [
-        {"t": "rect", "x": 60, "y": 60, "w": 680, "h": 330, "k": "board", "label": "Event-driven tile (conceptual)"},
-        {"t": "rect", "x": 90, "y": 190, "w": 120, "h": 70, "k": "block", "label": "Event in"},
-        {"t": "rect", "x": 250, "y": 190, "w": 120, "h": 70, "k": "block", "label": "Event queue"},
-        {"t": "rect", "x": 410, "y": 100, "w": 150, "h": 70, "k": "block", "label": "State memory"},
-        {"t": "rect", "x": 410, "y": 280, "w": 150, "h": 70, "k": "block", "label": "Update logic"},
-        {"t": "rect", "x": 600, "y": 190, "w": 110, "h": 70, "k": "block", "label": "Spike out / route"},
+        {"t": "rect", "x": 60, "y": 60, "w": 680, "h": 330, "k": "board", "label": "Generic processor (conceptual)"},
+        {"t": "rect", "x": 90, "y": 190, "w": 120, "h": 70, "k": "block", "label": "Input interface"},
+        {"t": "rect", "x": 250, "y": 190, "w": 120, "h": 70, "k": "block", "label": "Input handling"},
+        {"t": "rect", "x": 410, "y": 100, "w": 150, "h": 70, "k": "block", "label": "Storage"},
+        {"t": "rect", "x": 410, "y": 280, "w": 150, "h": 70, "k": "block", "label": "Processing"},
+        {"t": "rect", "x": 600, "y": 190, "w": 110, "h": 70, "k": "block", "label": "Output interface"},
         {"t": "link", "x1": 210, "y1": 225, "x2": 250, "y2": 225, "label": ""},
         {"t": "link", "x1": 370, "y1": 225, "x2": 410, "y2": 140, "label": ""},
         {"t": "link", "x1": 370, "y1": 225, "x2": 410, "y2": 310, "label": ""},
