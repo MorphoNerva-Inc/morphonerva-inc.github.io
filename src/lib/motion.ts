@@ -40,7 +40,7 @@ export function startMotionSystem(root: ParentNode = document): () => void {
   // Trigger positions are measured now, but webfonts and late images shift
   // layout afterwards — reveals then fire at stale positions ("odd movement",
   // elements jumping in late). Re-measure once the page settles.
-  // MORP-184 lab note: this refresh is cheap (one pass) and idempotent.
+  // This refresh is cheap (one pass) and idempotent.
   const refresh = () => ScrollTrigger.refresh();
   if (typeof document !== 'undefined' && document.readyState !== 'complete') {
     window.addEventListener('load', refresh, { once: true });

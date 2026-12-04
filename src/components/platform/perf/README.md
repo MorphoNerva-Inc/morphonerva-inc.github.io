@@ -2,14 +2,15 @@
 
 Evidence: MEASURED on a desktop workstation in headless Chromium 153 (Playwright), software WebGL
 (SwiftShader), 4× CPU throttling to stand in for a laptop, 1440 × 900 viewport, light theme. Three runs
-per condition; the JSON files hold every run and the median. Absolute numbers depend on the machine;
+per condition. The per-run JSON receipts are kept in the company's private evidence record, not in this
+public repository. Absolute numbers depend on the machine;
 compare before against after.
 
-| Condition | File | Main-thread busy, 5 s window (median, runs) | Script time / 5 s | JS loaded | JS heap | Canvases |
+| Condition | Receipt | Main-thread busy, 5 s window (median, runs) | Script time / 5 s | JS loaded | JS heap | Canvases |
 |---|---|---|---|---|---|---|
-| Before: v3.1 3D flythrough on screen | `before.json` | 24.7 % (25.3, 24.7, 18.8) | 708 ms | 1405 KB | 7.7 MB | 1 (WebGL) |
-| After: Fig. 1 on screen (static SVG) | `after-fig1.json` | 6.8 % (6.8, 6.5, 7.2) | 73 ms | 364 KB | 2.4 MB | 0 |
-| After: Fig. 2 on screen, playing | `after-fig2.json` | 12.7 % (12.7, 12.5, 14.2) | 152 ms | 379 KB | 3.6 MB | 0 |
+| Before: v3.1 3D flythrough on screen | `before` (private) | 24.7 % (25.3, 24.7, 18.8) | 708 ms | 1405 KB | 7.7 MB | 1 (WebGL) |
+| After: Fig. 1 on screen (static SVG) | `after-fig1` (private) | 6.8 % (6.8, 6.5, 7.2) | 73 ms | 364 KB | 2.4 MB | 0 |
+| After: Fig. 2 on screen, playing | `after-fig2` (private) | 12.7 % (12.7, 12.5, 14.2) | 152 ms | 379 KB | 3.6 MB | 0 |
 
 An earlier session of the same "before" command measured 14.4 % and 19.2 % medians, so the
 before figure varies by run; the after figures were stable to about ±1 point.
@@ -19,7 +20,7 @@ Decision: 2D wins, so the 3D scene is removed from this page. Fig. 1 does not an
 plays once and then stops. It draws each plot once and moves a transform-only curtain on an 8 Hz timer,
 which keeps playback at or under the old scene's idle cost. A 60 fps tween cost about 20–27 %.
 
-Commands (static build served on a local port; `before` = the v3.1 build of `release/website-v3.2` at 24c50fe):
+Commands (static build served on a local port; `before` = the v3.1 build at 24c50fe):
 
 ```
 npm ci && npm run build

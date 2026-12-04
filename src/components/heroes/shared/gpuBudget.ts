@@ -1,4 +1,4 @@
-// MORP-184 shared GPU budget: one place that decides DPR caps and whether the
+// Shared GPU budget: one place that decides DPR caps and whether the
 // heavy post-processing tier (DepthOfField, 4x MSAA) is allowed.
 //
 // Lab finding: the desktop hero tier (DPR up to 1.75 x multisampling 4 x
@@ -25,7 +25,7 @@ export interface GpuBudget {
   dpr: [number, number];
   /** False => skip DepthOfField / MSAA resolve, use the lite composer chain. */
   heavyPost: boolean;
-  /** Human-readable reason, for REPORT.md receipts. */
+  /** Human-readable reason, for perf-harness receipts. */
   why: string;
 }
 

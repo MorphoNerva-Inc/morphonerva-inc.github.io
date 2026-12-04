@@ -1,4 +1,4 @@
-# tools/perf — laptop-perf smoke harness (MORP-184)
+# tools/perf — laptop-perf smoke harness
 
 Stdlib-only Chrome CDP harness. No npm dependencies: uses the Node 21+
 built-in `WebSocket`/`fetch` and a system Chrome over
@@ -8,7 +8,7 @@ built-in `WebSocket`/`fetch` and a system Chrome over
 
 ```sh
 npm run build && node tools/perf/stamp-build.mjs   # binds receipts to the full SHA (clean tree required)
-node tools/perf/measure.mjs --dist dist --out docs/perf/receipts/<run-id> --quick
+node tools/perf/measure.mjs --dist dist --out .perf-receipts/<run-id> --quick
 ```
 
 Full matrix (DPR 1/1.5/2/3 sweep, all pages): drop `--quick` and pass
@@ -29,7 +29,7 @@ Full matrix (DPR 1/1.5/2/3 sweep, all pages): drop `--quick` and pass
   canvases + contexts created/lost, resize x12, theme x20 with GPU-process
   memory, interaction latency at 1x/4x/6x, 3 s DevTools trace (gz for `--trace-pages`)
 - `run.json`: per-run receipt (portable command, served `buildSha`, `harnessSha`,
-  Chrome version, GPU class only, viewport) — commit it with the REPORT
+  Chrome version, GPU class only, viewport). Receipts are written to the git-ignored `.perf-receipts/` and kept in the private evidence record, never committed here
 
 ## Reading the numbers
 

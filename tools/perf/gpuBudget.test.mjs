@@ -1,4 +1,4 @@
-// MORP-184 contract tests for the shared GPU budget (node:test, no deps).
+// Contract tests for the shared GPU budget (node:test, no deps).
 // Node strips the erasable types in gpuBudget.ts natively — no build step.
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
@@ -6,7 +6,7 @@ import {
   DPR_CAP_DESKTOP, DPR_CAP_LITE, canvasGlAttribs, gpuBudget,
 } from '../../src/components/heroes/shared/gpuBudget.ts';
 
-describe('gpuBudget (MORP-184 laptop caps)', () => {
+describe('gpuBudget (laptop caps)', () => {
   it('caps desktop DPR at 1.5 even when the device reports 2-3', () => {
     assert.equal(gpuBudget({ lite: false, dpr: 2 }).dpr[1], DPR_CAP_DESKTOP);
     assert.equal(gpuBudget({ lite: false, dpr: 3 }).dpr[1], DPR_CAP_DESKTOP);
