@@ -2,6 +2,8 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import HeroWavefront from '../components/heroes/HeroWavefront.tsx';
 import ActivityComparison from '../components/ActivityComparison.tsx';
+import PhotoRow from '../components/PhotoRow.astro';
+import HeroPhotoFallback from '../components/HeroPhotoFallback.astro';
 ---
 <BaseLayout
   title="MorphoNerva: neuromorphic computing for always-on sensing"
@@ -12,6 +14,7 @@ import ActivityComparison from '../components/ActivityComparison.tsx';
 >
   <HeroWavefront client:load base="" />
   <p class="container figure-caption">Illustration: synthetic event-driven activity. Not measured data. In development: checked in simulation, FPGA prototype next.</p>
+  <HeroPhotoFallback slug="wind-farm-power-county" />
 
   <section class="section">
     <div class="container">
@@ -154,4 +157,7 @@ import ActivityComparison from '../components/ActivityComparison.tsx';
   [data-theme="light"] .photo-card img.rd-dark{display:none}
   [data-theme="light"] .photo-card img.rd-light{display:block}
 </style>
+
+  {/* Image slot (imagery track): credited photographs; see tools/photos/manifest.json. */}
+  <PhotoRow slugs={['noaa-buoy-service', 'nasa-hubble-spectrograph']} label="Photographs: where always-on sensing happens" />
 </BaseLayout>

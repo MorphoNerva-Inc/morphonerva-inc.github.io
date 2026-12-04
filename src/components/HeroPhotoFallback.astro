@@ -1,0 +1,32 @@
+---
+/**
+ * A full-width credited photograph that appears under an animated hero only when
+ * JavaScript is off or the visitor prefers reduced motion, so those visitors still
+ * open on a real image instead of an empty canvas.
+ *
+ *   <HeroWavefront client:load base="" />
+ *   <HeroPhotoFallback slug="wind-farm-power-county" />
+ */
+import PhotoFigure from './PhotoFigure.astro';
+import photos from '../data/photos.json';
+
+interface Props {
+  slug: keyof typeof photos;
+  caption?: string;
+}
+
+const { slug, caption } = Astro.props;
+---
+<script is:inline>document.documentElement.classList.add('js');</script>
+<div class="container hero-photo-fallback">
+  {/* Lazy on purpose: a hidden lazy image is never fetched, so visitors who see the animated hero pay nothing. */}
+  <PhotoFigure slug={slug} caption={caption} sizes="(min-width: 1200px) 1200px, 100vw" />
+</div>
+
+<style>
+  .hero-photo-fallback { margin-top: 1.25rem; }
+  :global(html.js) .hero-photo-fallback { display: none; }
+  @media (prefers-reduced-motion: reduce) {
+    :global(html.js) .hero-photo-fallback { display: block; }
+  }
+</style>

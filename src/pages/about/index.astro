@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import AmbientFieldScene from '../../components/scenes/AmbientFieldScene.tsx';
+import PhotoRow from '../../components/PhotoRow.astro';
 ---
 <BaseLayout
   title="About · MorphoNerva"
@@ -48,4 +49,7 @@ import AmbientFieldScene from '../../components/scenes/AmbientFieldScene.tsx';
       </div>
     </div>
   </section>
+
+  {/* Image slot (imagery track): credited photographs; see tools/photos/manifest.json. */}
+  <PhotoRow slugs={['flight-detector-goddard', 'electronics-workbench']} label="Photographs: bench work" />
 </BaseLayout>

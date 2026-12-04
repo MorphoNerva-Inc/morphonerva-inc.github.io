@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import NeuronSpikeScene from '../../components/scenes/NeuronSpikeScene.tsx';
 import EventCameraScene from '../../components/scenes/EventCameraScene.tsx';
+import PhotoRow from '../../components/PhotoRow.astro';
 ---
 <BaseLayout
   title="How it works · MorphoNerva"
@@ -71,4 +72,8 @@ import EventCameraScene from '../../components/scenes/EventCameraScene.tsx';
       </div>
     </div>
   </section>
+
+  {/* Image slot (imagery track): credited photographs; see tools/photos/manifest.json. */}
+  <PhotoRow slugs={['event-camera-comparison']} wide label="Photograph: frames versus events" />
+  <PhotoRow slugs={['prophesee-event-camera-kit', 'transistor-die-bond-wires', 'die-shot-hd61700']} label="Photographs: sensor, package and die" />
 </BaseLayout>

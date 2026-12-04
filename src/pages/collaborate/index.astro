@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import AmbientFieldScene from '../../components/scenes/AmbientFieldScene.tsx';
+import PhotoRow from '../../components/PhotoRow.astro';
 ---
 <BaseLayout
   title="Work with us · MorphoNerva"
@@ -42,4 +43,8 @@ import AmbientFieldScene from '../../components/scenes/AmbientFieldScene.tsx';
       </div>
     </div>
   </section>
+
+  {/* Image slot (imagery track): credited photographs; see tools/photos/manifest.json. */}
+  <PhotoRow slugs={['nasa-engineers-lab']} wide label="Photograph: bench evaluation" />
+  <PhotoRow slugs={['pipeline-inspection-robot', 'robot-arm-factory', 'weather-station-alpine']} label="Photographs: candidate application settings" />
 </BaseLayout>
