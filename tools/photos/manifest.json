@@ -2,22 +2,21 @@
  "_comment": "Source of truth for every third-party photograph on the site. Run `python tools/photos/build_photos.py` to fetch, crop, grade and encode; it writes public/assets/photos/ and src/data/photos.json. Edit alt text and captions here, never in the generated JSON.",
  "photos": [
   {
-   "slug": "wind-farm-power-county",
-   "commons": "File:Power County Wind Farm 002.jpg",
-   "status": "restored",
+   "slug": "wind-farm-seymour",
+   "commons": "File:Wind farm in the Town of Seymour, Wisconsin.jpg",
+   "status": "new",
    "pages": [
-    "home"
+    "home",
+    "404"
    ],
    "aspect": "21:9",
    "focus": [
     0.5,
-    0.5
+    0.55
    ],
    "grade": true,
-   "alt": "Aerial view of rows of wind turbines across open farmland in Power County, Idaho.",
-   "caption": "Remote infrastructure such as a wind farm is monitored around the clock, yet most of the time nothing changes. Shown here when animation is off.",
-   "credit": "U.S. Department of Energy",
-   "licence_note": "U.S. government work"
+   "alt": "Drone view of wind turbines and a collector substation across open farmland in the Town of Seymour, Wisconsin.",
+   "caption": "Remote infrastructure such as a wind farm is monitored around the clock, yet most of the time nothing changes. Shown here when animation is off."
   },
   {
    "slug": "noaa-buoy-service",
@@ -38,9 +37,9 @@
    "licence_note": "U.S. government work"
   },
   {
-   "slug": "nasa-hubble-spectrograph",
-   "commons": "File:Building the Space Telescope Imaging Spectrograph of Hubble Space Telescope 1996 18 lg web.jpg",
-   "status": "restored",
+   "slug": "mass-spectrometer-lab",
+   "commons": "File:Thermal ionization mass spectrometer.jpg",
+   "status": "new",
    "pages": [
     "home"
    ],
@@ -50,9 +49,8 @@
     0.5
    ],
    "grade": true,
-   "alt": "Engineers in cleanroom garments assembling the Space Telescope Imaging Spectrograph, 1996.",
-   "caption": "Scientific instruments are built and tested step by step against a reference. We hold our own hardware to the same discipline.",
-   "licence_note": "used under [NASA's media guidelines](https://www.nasa.gov/nasa-brand-center/images-and-media/); no NASA affiliation or endorsement implied"
+   "alt": "A thermal ionization mass spectrometer in a laboratory: stainless-steel vacuum housings and ion-optics tubes around a large green magnet.",
+   "caption": "Scientific instruments are calibrated against reference standards before anyone trusts their readings. We hold our own hardware to the same discipline."
   },
   {
    "slug": "flight-detector-goddard",
@@ -290,8 +288,8 @@
    "caption": "Inside a package: a silicon die joined to its leads by hair-thin bond wires. Every chip ends up packaged like this before it reaches a board."
   },
   {
-   "slug": "fpga-board-nasa",
-   "commons": "File:NASA to Test Solution for Radiation-Tolerant Computing in Space (FPGA Board Rev4 10-18-2021).jpg",
+   "slug": "fpga-board-redpitaya",
+   "commons": "File:RedPitaya STEMLab FPGA v1.1 topview.jpg",
    "status": "new",
    "pages": [
     "platform",
@@ -303,10 +301,8 @@
     0.5
    ],
    "grade": true,
-   "alt": "A black FPGA circuit board with status LEDs lit, headers along one edge and a USB cable attached.",
-   "caption": "An FPGA test board from NASA's radiation-tolerant computer (RadPC) project. FPGAs let a digital design run on real hardware before any chip is made; our Prototype 0 targets one next.",
-   "credit": "NASA Marshall Space Flight Center",
-   "licence_note": "used under [NASA's media guidelines](https://www.nasa.gov/nasa-brand-center/images-and-media/); no NASA affiliation or endorsement implied"
+   "alt": "Top view of a red FPGA development board: a finned heatsink over the FPGA, memory and power chips, gold RF connectors on the left and pin headers top and bottom.",
+   "caption": "An FPGA development board (Red Pitaya STEMlab). FPGAs let a digital design run on real hardware before any chip is made; our Prototype 0 targets one next. Third-party product, no affiliation."
   },
   {
    "slug": "oscilloscope-probes-pcb",
@@ -366,7 +362,7 @@
    "aspect": "4:3",
    "focus": [
     0.5,
-    0.45
+    0.62
    ],
    "grade": true,
    "alt": "An industrial robot arm holding a guitar body against a polishing wheel in a factory cell.",
@@ -394,7 +390,8 @@
    "commons": "File:Electronics workbench.jpg",
    "status": "new",
    "pages": [
-    "about"
+    "about",
+    "docs"
    ],
    "aspect": "3:2",
    "focus": [
@@ -460,6 +457,18 @@
   {
    "slug": "semiconductor-cleanroom",
    "reason": "Candidate rejected: a named technician is central and only partly masked; we avoid identifiable people."
+  },
+  {
+   "slug": "wind-farm-power-county",
+   "reason": "Removed in v3.2 release gate: the Commons page tags it as a U.S. government work, but the file's embedded copyright and usage notice names a private photographer and limits use to a third-party company, so the public-domain tag is not reliable."
+  },
+  {
+   "slug": "nasa-hubble-spectrograph",
+   "reason": "Removed in v3.2 release gate: shows recognisable faces and visible agency and contractor marks; replaced by a CC0 instrument photograph with no people or marks."
+  },
+  {
+   "slug": "fpga-board-nasa",
+   "reason": "Removed in v3.2 release gate: the Commons page tags it as a NASA work, but NASA's own image record credits the photographer as \"NASA/Firefly Aerospace\", a private company, so \"solely created by NASA\" is not established. Replaced by a CC BY-SA 4.0 own-work photograph of an FPGA development board."
   }
  ]
 }

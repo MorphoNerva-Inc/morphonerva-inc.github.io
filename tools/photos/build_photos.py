@@ -32,7 +32,8 @@ FALLBACK_WIDTH = 960
 ASPECTS = {"21:9": 21 / 9, "3:2": 3 / 2, "4:3": 4 / 3, "1:1": 1.0, "16:9": 16 / 9}
 GRADE_NOTE = "colour-graded to the site palette (saturation -12%, warmer white balance, shadows lifted)"
 PAGE_NAMES = {"home": "Home", "technology": "Technology", "platform": "Platform", "research": "Research",
-              "roadmap": "Roadmap", "collaborate": "Collaborate", "about": "About", "contact": "Contact"}
+              "roadmap": "Roadmap", "collaborate": "Collaborate", "about": "About", "contact": "Contact",
+              "docs": "Docs", "404": "404 page"}
 
 
 def http_get(url):
@@ -156,7 +157,7 @@ def main():
         licence_url = p.get("licence_url", info["license_url"])
         changes = []
         if p.get("crop_frac"):
-            changes.append("cropped to remove an overlay or border")
+            changes.append(p.get("crop_note", "cropped to remove an overlay or border"))
         changes.append(f"cropped to {p['aspect']}" if p.get("aspect") else "not cropped")
         if p.get("grade"):
             changes.append(GRADE_NOTE)

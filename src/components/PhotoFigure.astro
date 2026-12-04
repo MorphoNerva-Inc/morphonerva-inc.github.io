@@ -2,8 +2,8 @@
 /**
  * A credited, responsive photograph ("Plate") for any page.
  *
- *   <PhotoFigure slug="fpga-board-nasa" />
- *   <PhotoFigure slug="wind-farm-power-county" sizes="100vw" eager />
+ *   <PhotoFigure slug="fpga-board-redpitaya" />
+ *   <PhotoFigure slug="wind-farm-seymour" sizes="100vw" eager />
  *
  * Photos, credits and licences live in tools/photos/manifest.json; run
  * `python tools/photos/build_photos.py` after changing it. Plates are numbered
@@ -23,16 +23,18 @@ interface Props {
   caption?: string;
   /** Hide the caption visually (it stays in the accessible name via alt). */
   bare?: boolean;
+  /** Use root-relative URLs (the 404 page is served from any path). */
+  rootRelative?: boolean;
   class?: string;
 }
 
-const { slug, sizes = '(min-width: 900px) 50vw, 100vw', eager = false, caption, bare = false, class: className } = Astro.props;
+const { slug, sizes = '(min-width: 900px) 50vw, 100vw', eager = false, caption, bare = false, rootRelative = false, class: className } = Astro.props;
 const photo: Photo | undefined = photos[slug];
 if (!photo) throw new Error(`PhotoFigure: unknown photo "${String(slug)}"; add it to tools/photos/manifest.json`);
 
 // Pages use relative URLs so the site also works from a sub-path preview.
 const segments = Astro.url.pathname.split('/').filter((s) => s && !s.endsWith('.html'));
-const base = '../'.repeat(segments.length);
+const base = rootRelative ? '/' : '../'.repeat(segments.length);
 const dir = `${base}assets/photos/`;
 const srcset = (ext: string) => photo.widths.map((w) => `${dir}${slug}-${w}.${ext} ${w}w`).join(', ');
 const [w, h] = photo.aspect;

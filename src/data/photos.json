@@ -1,26 +1,27 @@
 {
- "wind-farm-power-county": {
-  "alt": "Aerial view of rows of wind turbines across open farmland in Power County, Idaho.",
+ "wind-farm-seymour": {
+  "alt": "Drone view of wind turbines and a collector substation across open farmland in the Town of Seymour, Wisconsin.",
   "caption": "Remote infrastructure such as a wind farm is monitored around the clock, yet most of the time nothing changes. Shown here when animation is off.",
-  "credit": "U.S. Department of Energy",
-  "licence": "Public domain",
-  "licenceUrl": "",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Power_County_Wind_Farm_002.jpg",
+  "credit": "Wikideas1",
+  "licence": "CC0",
+  "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Wind_farm_in_the_Town_of_Seymour,_Wisconsin.jpg",
   "pages": [
-   "home"
+   "home",
+   "404"
   ],
   "widths": [
    480,
    960,
    1600
   ],
-  "fallback": "wind-farm-power-county-960.jpg",
+  "fallback": "wind-farm-seymour-960.jpg",
   "aspect": [
-   1920,
-   823
+   3840,
+   1646
   ],
   "graded": true,
-  "status": "restored"
+  "status": "new"
  },
  "noaa-buoy-service": {
   "alt": "A Coast Guard cutter crew hoisting a large NOAA ocean buoy on deck in the Pacific.",
@@ -45,13 +46,13 @@
   "graded": true,
   "status": "restored"
  },
- "nasa-hubble-spectrograph": {
-  "alt": "Engineers in cleanroom garments assembling the Space Telescope Imaging Spectrograph, 1996.",
-  "caption": "Scientific instruments are built and tested step by step against a reference. We hold our own hardware to the same discipline.",
-  "credit": "NASA",
-  "licence": "Public domain",
-  "licenceUrl": "",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Building_the_Space_Telescope_Imaging_Spectrograph_of_Hubble_Space_Telescope_1996_18_lg_web.jpg",
+ "mass-spectrometer-lab": {
+  "alt": "A thermal ionization mass spectrometer in a laboratory: stainless-steel vacuum housings and ion-optics tubes around a large green magnet.",
+  "caption": "Scientific instruments are calibrated against reference standards before anyone trusts their readings. We hold our own hardware to the same discipline.",
+  "credit": "Radiogenic",
+  "licence": "CC0",
+  "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Thermal_ionization_mass_spectrometer.jpg",
   "pages": [
    "home"
   ],
@@ -60,13 +61,13 @@
    960,
    1600
   ],
-  "fallback": "nasa-hubble-spectrograph-960.jpg",
+  "fallback": "mass-spectrometer-lab-960.jpg",
   "aspect": [
-   3000,
-   2000
+   2816,
+   1877
   ],
   "graded": true,
-  "status": "restored"
+  "status": "new"
  },
  "flight-detector-goddard": {
   "alt": "An infrared detector on a copper mount on a laboratory bench; only a gloved hand is visible.",
@@ -385,13 +386,13 @@
   "graded": false,
   "status": "new"
  },
- "fpga-board-nasa": {
-  "alt": "A black FPGA circuit board with status LEDs lit, headers along one edge and a USB cable attached.",
-  "caption": "An FPGA test board from NASA's radiation-tolerant computer (RadPC) project. FPGAs let a digital design run on real hardware before any chip is made; our Prototype 0 targets one next.",
-  "credit": "NASA Marshall Space Flight Center",
-  "licence": "Public domain",
-  "licenceUrl": "",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:NASA_to_Test_Solution_for_Radiation-Tolerant_Computing_in_Space_(FPGA_Board_Rev4_10-18-2021).jpg",
+ "fpga-board-redpitaya": {
+  "alt": "Top view of a red FPGA development board: a finned heatsink over the FPGA, memory and power chips, gold RF connectors on the left and pin headers top and bottom.",
+  "caption": "An FPGA development board (Red Pitaya STEMlab). FPGAs let a digital design run on real hardware before any chip is made; our Prototype 0 targets one next. Third-party product, no affiliation.",
+  "credit": "Geek3",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:RedPitaya_STEMLab_FPGA_v1.1_topview.jpg",
   "pages": [
    "platform",
    "roadmap"
@@ -401,10 +402,10 @@
    960,
    1600
   ],
-  "fallback": "fpga-board-nasa-960.jpg",
+  "fallback": "fpga-board-redpitaya-960.jpg",
   "aspect": [
-   1601,
-   1201
+   3351,
+   2513
   ],
   "graded": true,
   "status": "new"
@@ -533,7 +534,8 @@
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Electronics_workbench.jpg",
   "pages": [
-   "about"
+   "about",
+   "docs"
   ],
   "widths": [
    480,
