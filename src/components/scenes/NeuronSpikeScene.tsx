@@ -282,6 +282,7 @@ export default function NeuronSpikeScene() {
   const visible = useMotionFocus(root);
   const [reduced, setReduced] = useState(false);
   const [webgl, setWebgl] = useState(true);
+  const [mounted, setMounted] = useState(false);
   const [threshold, setThreshold] = useState(1);
 
   useEffect(() => {
@@ -294,6 +295,7 @@ export default function NeuronSpikeScene() {
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
     setReduced(mq.matches);
     setWebgl(hasWebGL());
+    setMounted(true);
     if (mq.matches) setRunning(false);
     const onPreference = (event: MediaQueryListEvent) => {
       setReduced(event.matches);
@@ -306,7 +308,7 @@ export default function NeuronSpikeScene() {
   }, []);
 
   const active = running && visible && !reduced && webgl;
-  const showCanvas = !reduced && webgl;
+  const showCanvas = mounted && !reduced && webgl;
 
   return (
     <figure className="neuron-island" ref={root} data-gsap-reveal aria-labelledby="neuron-fig-title">
@@ -333,6 +335,8 @@ export default function NeuronSpikeScene() {
         ) : (
           <NeuronPoster />
         )}
+        {mounted && (
+          <>
         <div className="island-meter" aria-hidden="true">
           <span>V</span>
           <div className="island-meter__track"><div className="island-meter__fill" ref={meter} /></div>
@@ -354,6 +358,8 @@ export default function NeuronSpikeScene() {
             />
           </label>
         </div>
+          </>
+        )}
       </div>
       <figcaption>
         <strong id="neuron-fig-title">A neuron that only speaks when it matters.</strong>{' '}
