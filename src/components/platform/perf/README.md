@@ -1,25 +1,27 @@
-# Platform page: 3D vs 2D measurement receipts (v3.2)
+# Platform page: 3D vs 2D measurement (v3.2)
 
-Evidence: MEASURED on a desktop workstation in headless Chromium 153 (Playwright), software WebGL
-(SwiftShader), 4× CPU throttling to stand in for a laptop, 1440 × 900 viewport, light theme. Three runs
-per condition; the JSON files hold every run and the median. Absolute numbers depend on the machine;
-compare before against after.
+Evidence: MEASURED (lab), qualitative. Headless Chromium (Playwright) on a desktop workstation, software
+WebGL, 4x CPU throttling to stand in for a laptop, light theme, three runs per condition. Individual runs,
+per-condition measurements and the per-run JSON receipts are kept in the company's private evidence
+record, not in this public repository. Absolute results depend on the machine; compare before against
+after on the same machine.
 
-| Condition | File | Main-thread busy, 5 s window (median, runs) | Script time / 5 s | JS loaded | JS heap | Canvases |
-|---|---|---|---|---|---|---|
-| Before: v3.1 3D flythrough on screen | `before.json` | 24.7 % (25.3, 24.7, 18.8) | 708 ms | 1405 KB | 7.7 MB | 1 (WebGL) |
-| After: Fig. 1 on screen (static SVG) | `after-fig1.json` | 6.8 % (6.8, 6.5, 7.2) | 73 ms | 364 KB | 2.4 MB | 0 |
-| After: Fig. 2 on screen, playing | `after-fig2.json` | 12.7 % (12.7, 12.5, 14.2) | 152 ms | 379 KB | 3.6 MB | 0 |
+| Condition | What it measures |
+|---|---|
+| Before: v3.1 3D flythrough on screen | Baseline main-thread busy share, script time, JS loaded, JS heap, canvas count |
+| After: Fig. 1 on screen (static SVG) | Same metrics |
+| After: Fig. 2 on screen, playing | Same metrics |
 
-An earlier session of the same "before" command measured 14.4 % and 19.2 % medians, so the
-before figure varies by run; the after figures were stable to about ±1 point.
-The busy share with reduced motion was 5.6–5.8 % for both pages, which is the page floor without Fig. 2.
+Headline claim (MEASURED, lab; limited to the three conditions above, one session): with either 2D
+figure on screen, the Platform page's main-thread busy share, script time, JS loaded and JS heap were all
+lower than with the v3.1 3D scene, and the page created no canvas. No other Platform comparison is
+claimed here.
 
 Decision: 2D wins, so the 3D scene is removed from this page. Fig. 1 does not animate at all. Fig. 2
-plays once and then stops. It draws each plot once and moves a transform-only curtain on an 8 Hz timer,
-which keeps playback at or under the old scene's idle cost. A 60 fps tween cost about 20–27 %.
+plays once and then stops. It draws each plot once and moves a transform-only curtain on a low-rate timer
+instead of a per-frame tween.
 
-Commands (static build served on a local port; `before` = the v3.1 build of `release/website-v3.2` at 24c50fe):
+Commands (static build served on a local port; `before` = the v3.1 build):
 
 ```
 npm ci && npm run build
@@ -27,3 +29,5 @@ python measure.py http://localhost:<port>/ <label> [css-selector-to-centre]
 python shoot.py   http://localhost:<port>/ <outdir>          # light, dark, reduced-motion, no-JS
 python closeup.py http://localhost:<port>/ <outdir> light|dark # Fig. 1 and each Fig. 2 step
 ```
+
+Write outputs outside the repository or under the git-ignored `.perf-receipts/`.

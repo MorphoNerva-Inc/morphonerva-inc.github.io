@@ -1,10 +1,10 @@
-// MORP-184 laptop-perf smoke harness (lab tool, stdlib only — no npm deps).
+// Laptop-perf smoke harness (lab tool, stdlib only — no npm deps).
 // Drives system Chrome over CDP: serves a dist/ build, samples frame times,
 // long tasks, heap, canvas counts, theme-toggle leaks, DPR/CPU-throttle tiers,
 // and captures light/dark/reduced-motion screenshots.
 //
 // Usage (from repo root):
-//   node tools/perf/measure.mjs --dist dist --out docs/perf/receipts/<run-id>
+//   node tools/perf/measure.mjs --dist dist --out .perf-receipts/<run-id>
 //     [--chrome <path-to-chrome>]   (or env CHROME_PATH; autodetected otherwise)
 //     [--pages /,/technology/,/platform/] [--quick]
 //
@@ -29,7 +29,7 @@ for (let i = 0; i < raw.length; i++) {
   else args[a.slice(2)] = true;
 }
 const DIST = args.dist ?? 'dist';
-const OUT = args.out ?? 'docs/perf/receipts/local';
+const OUT = args.out ?? '.perf-receipts/local';
 const CHROME_CANDIDATES = [
   process.env.CHROME_PATH,
   'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
@@ -189,7 +189,7 @@ async function fpsSample(cdp, sessionId, ms) {
 }
 
 // ---------------------------------------------------------------------------
-// Lifecycle probes (MORP-184 rerun). Run in a dedicated target, never the one
+// Lifecycle probes. Run in a dedicated target, never the one
 // used for fps timing, because they wrap rAF / WebGL draw calls.
 // ---------------------------------------------------------------------------
 const INSTR = `(() => {

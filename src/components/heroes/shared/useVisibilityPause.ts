@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 
 /*
- * MORP-184 single lifecycle hook for animated islands.
+ * Single lifecycle hook for animated islands.
  *
  * One animated loop on screen at a time; pause offscreen; hidden tabs pause
  * everything; prefers-reduced-motion never starts. Combines the three signals

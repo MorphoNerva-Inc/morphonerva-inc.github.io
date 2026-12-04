@@ -5,3 +5,8 @@ _site_preview/
 *.log
 __pycache__/
 tools/photos/.cache/
+
+# Lab perf receipts stay out of the public tree (kept in the private evidence record)
+.perf-receipts/
+docs/perf/receipts/
+src/components/platform/perf/*.json

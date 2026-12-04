@@ -19,7 +19,7 @@ function visibleShare(el: Element): number {
   return shown > 0 ? shown / vh : 0;
 }
 
-/** Lab/CI hook (MORP-184): how many islands are registered and which is focused. */
+/** Lab/CI hook: how many islands are registered and which is focused. */
 export function motionFocusStats(): { registered: number; hasFocus: boolean } {
   return { registered: entries.size, hasFocus: focus !== null };
 }

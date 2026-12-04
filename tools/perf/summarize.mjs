@@ -1,6 +1,6 @@
-// Prints a baseline-vs-fixed markdown table from docs/perf/receipts/{baseline-v31,after-fix}/<page>/run.json
+// Prints a baseline-vs-fixed markdown table from .perf-receipts/{baseline-v31,after-fix}/<page>/run.json
 import { readFileSync } from 'node:fs';
-const R = (b, s) => JSON.parse(readFileSync(`docs/perf/receipts/${b}/${s}/run.json`, 'utf8'));
+const R = (b, s) => JSON.parse(readFileSync(`.perf-receipts/${b}/${s}/run.json`, 'utf8'));
 const slugs = process.argv.slice(2).length ? process.argv.slice(2) : ['root', 'technology', 'platform'];
 const f = (v) => (v == null ? 'n/a' : v);
 const rows = [];
