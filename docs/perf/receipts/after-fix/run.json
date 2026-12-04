@@ -1,0 +1,550 @@
+{
+  "runId": "after-fix",
+  "startedAt": "2026-12-04T04:07:49.870Z",
+  "evidence": "MEASURED (lab)",
+  "commit": "24c50fe",
+  "chrome": "Chrome/158.0.8127.108",
+  "gpu": "ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "command": "C:\\Users\\troyw\\multica_workspaces_desktop-api.multica.ai\\morphonerva-de7bbd646922\\morp-184-188c07b64b50\\workdir\\morphonerva-inc.github.io\\tools\\perf\\measure.mjs --dist dist --out docs/perf/receipts/after-fix --pages /,/technology/,/platform/",
+  "viewport": {
+    "w": 1440,
+    "h": 900
+  },
+  "note": "Headless lab numbers on this machine only; same-machine before/after comparison.",
+  "pages": {
+    "/": {
+      "cold": {
+        "frames": 342,
+        "fpsMean": 57.1,
+        "p50ms": 17.4,
+        "p95ms": 18.1,
+        "droppedOver50ms": 0,
+        "longtasks": 0,
+        "longtaskMs": 0,
+        "heapKiB": 7685,
+        "canvases": 1
+      },
+      "coldConsoleErrors": [],
+      "nojs": {
+        "canvases": 0,
+        "svgs": 1,
+        "h1": "Compute that waits for change.",
+        "bodyChars": 3620,
+        "figcaptions": 4
+      },
+      "warm": {
+        "frames": 344,
+        "fpsMean": 57.2,
+        "p50ms": 17.4,
+        "p95ms": 18.1,
+        "droppedOver50ms": 0,
+        "longtasks": 0,
+        "longtaskMs": 0,
+        "heapKiB": 7460,
+        "canvases": 1,
+        "gpu": {
+          "samples": 48,
+          "meanMs": 0.7,
+          "p50Ms": 0.6,
+          "p95Ms": 0.8
+        }
+      },
+      "cpuCalibration": {
+        "unthrottledBusyMs": 21.3,
+        "throttledBusyMs": 94.3
+      },
+      "dprSweep": {
+        "dpr1": {
+          "fps": {
+            "frames": 169,
+            "fpsMean": 56.3,
+            "p50ms": 17.5,
+            "p95ms": 18.5,
+            "droppedOver50ms": 0,
+            "longtasks": 0,
+            "longtaskMs": 0,
+            "heapKiB": 7572,
+            "canvases": 1
+          },
+          "gpu": {
+            "samples": 48,
+            "meanMs": 0.79,
+            "p50Ms": 0.7,
+            "p95Ms": 0.9
+          }
+        },
+        "dpr1.5": {
+          "fps": {
+            "frames": 171,
+            "fpsMean": 57,
+            "p50ms": 17.4,
+            "p95ms": 18,
+            "droppedOver50ms": 0,
+            "longtasks": 0,
+            "longtaskMs": 0,
+            "heapKiB": 7617,
+            "canvases": 1
+          },
+          "gpu": {
+            "samples": 48,
+            "meanMs": 0.65,
+            "p50Ms": 0.6,
+            "p95Ms": 0.7
+          }
+        },
+        "dpr2": {
+          "fps": {
+            "frames": 172,
+            "fpsMean": 57.2,
+            "p50ms": 17.5,
+            "p95ms": 18,
+            "droppedOver50ms": 0,
+            "longtasks": 0,
+            "longtaskMs": 0,
+            "heapKiB": 7663,
+            "canvases": 1
+          },
+          "gpu": {
+            "samples": 48,
+            "meanMs": 0.74,
+            "p50Ms": 0.7,
+            "p95Ms": 0.9
+          }
+        },
+        "dpr3": {
+          "fps": {
+            "frames": 171,
+            "fpsMean": 57.1,
+            "p50ms": 17.4,
+            "p95ms": 18.2,
+            "droppedOver50ms": 0,
+            "longtasks": 0,
+            "longtaskMs": 0,
+            "heapKiB": 7709,
+            "canvases": 1
+          },
+          "gpu": {
+            "samples": 48,
+            "meanMs": 0.66,
+            "p50Ms": 0.6,
+            "p95Ms": 0.8
+          }
+        }
+      },
+      "stress_dpr2_cpu4x": {
+        "frames": 230,
+        "fpsMean": 57.3,
+        "p50ms": 17.4,
+        "p95ms": 18.2,
+        "droppedOver50ms": 0,
+        "longtasks": 0,
+        "longtaskMs": 0,
+        "heapKiB": 7022,
+        "canvases": 1,
+        "gpu": {
+          "samples": 48,
+          "meanMs": 0.78,
+          "p50Ms": 0.7,
+          "p95Ms": 1
+        }
+      },
+      "stress_scroll_dpr2_cpu4x": {
+        "frames": 229,
+        "fpsMean": 57.4,
+        "p50ms": 17.4,
+        "p95ms": 18.3,
+        "droppedOver50ms": 0,
+        "longtasks": 0,
+        "longtaskMs": 0,
+        "heapKiB": 8234,
+        "canvases": 1
+      },
+      "theme20x": {
+        "heapKiBBefore": 8443,
+        "heapKiBAfter": 7552,
+        "canvasesBefore": 1,
+        "canvasesAfter": 1,
+        "fpsAfter": {
+          "frames": 171,
+          "fpsMean": 57.2,
+          "p50ms": 17.4,
+          "p95ms": 18.2,
+          "droppedOver50ms": 0,
+          "longtasks": 0,
+          "longtaskMs": 0,
+          "heapKiB": 7586,
+          "canvases": 1
+        }
+      },
+      "consoleErrors": [],
+      "reducedMotion": {
+        "frames": 171,
+        "fpsMean": 56.9,
+        "p50ms": 17.4,
+        "p95ms": 18.1,
+        "droppedOver50ms": 0,
+        "longtasks": 0,
+        "longtaskMs": 0,
+        "heapKiB": 7617,
+        "canvases": 1,
+        "matchMediaReduce": true
+      }
+    },
+    "/technology/": {
+      "cold": {
+        "frames": 343,
+        "fpsMean": 57,
+        "p50ms": 17.4,
+        "p95ms": 18.3,
+        "droppedOver50ms": 0,
+        "longtasks": 0,
+        "longtaskMs": 0,
+        "heapKiB": 2388,
+        "canvases": 2
+      },
+      "coldConsoleErrors": [],
+      "nojs": {
+        "canvases": 2,
+        "svgs": 0,
+        "h1": "How it works",
+        "bodyChars": 3397,
+        "figcaptions": 2
+      },
+      "warm": {
+        "frames": 343,
+        "fpsMean": 57.1,
+        "p50ms": 17.5,
+        "p95ms": 18.2,
+        "droppedOver50ms": 0,
+        "longtasks": 0,
+        "longtaskMs": 0,
+        "heapKiB": 2241,
+        "canvases": 2,
+        "gpu": {
+          "samples": 48,
+          "meanMs": 0.88,
+          "p50Ms": 0.7,
+          "p95Ms": 1.2
+        }
+      },
+      "cpuCalibration": {
+        "unthrottledBusyMs": 33.8,
+        "throttledBusyMs": 75.8
+      },
+      "dprSweep": {
+        "dpr1": {
+          "fps": {
+            "frames": 172,
+            "fpsMean": 57.3,
+            "p50ms": 17.4,
+            "p95ms": 18,
+            "droppedOver50ms": 0,
+            "longtasks": 0,
+            "longtaskMs": 0,
+            "heapKiB": 5114,
+            "canvases": 1
+          },
+          "gpu": {
+            "samples": 48,
+            "meanMs": 0.78,
+            "p50Ms": 0.7,
+            "p95Ms": 1
+          }
+        },
+        "dpr1.5": {
+          "fps": {
+            "frames": 172,
+            "fpsMean": 57.2,
+            "p50ms": 17.4,
+            "p95ms": 18.3,
+            "droppedOver50ms": 0,
+            "longtasks": 0,
+            "longtaskMs": 0,
+            "heapKiB": 5160,
+            "canvases": 1
+          },
+          "gpu": {
+            "samples": 48,
+            "meanMs": 0.87,
+            "p50Ms": 0.8,
+            "p95Ms": 1.2
+          }
+        },
+        "dpr2": {
+          "fps": {
+            "frames": 171,
+            "fpsMean": 57,
+            "p50ms": 17.5,
+            "p95ms": 18.3,
+            "droppedOver50ms": 0,
+            "longtasks": 0,
+            "longtaskMs": 0,
+            "heapKiB": 5206,
+            "canvases": 1
+          },
+          "gpu": {
+            "samples": 48,
+            "meanMs": 0.81,
+            "p50Ms": 0.7,
+            "p95Ms": 1
+          }
+        },
+        "dpr3": {
+          "fps": {
+            "frames": 171,
+            "fpsMean": 57.2,
+            "p50ms": 17.5,
+            "p95ms": 18,
+            "droppedOver50ms": 0,
+            "longtasks": 0,
+            "longtaskMs": 0,
+            "heapKiB": 4839,
+            "canvases": 1
+          },
+          "gpu": {
+            "samples": 48,
+            "meanMs": 0.75,
+            "p50Ms": 0.7,
+            "p95Ms": 0.8
+          }
+        }
+      },
+      "stress_dpr2_cpu4x": {
+        "frames": 230,
+        "fpsMean": 57.3,
+        "p50ms": 17.4,
+        "p95ms": 18.2,
+        "droppedOver50ms": 0,
+        "longtasks": 0,
+        "longtaskMs": 0,
+        "heapKiB": 4476,
+        "canvases": 1,
+        "gpu": {
+          "samples": 48,
+          "meanMs": 0.99,
+          "p50Ms": 0.9,
+          "p95Ms": 1.3
+        }
+      },
+      "stress_scroll_dpr2_cpu4x": {
+        "frames": 230,
+        "fpsMean": 57.5,
+        "p50ms": 17.4,
+        "p95ms": 18.1,
+        "droppedOver50ms": 0,
+        "longtasks": 0,
+        "longtaskMs": 0,
+        "heapKiB": 4840,
+        "canvases": 0
+      },
+      "theme20x": {
+        "heapKiBBefore": 4840,
+        "heapKiBAfter": 4901,
+        "canvasesBefore": 0,
+        "canvasesAfter": 0,
+        "fpsAfter": {
+          "frames": 171,
+          "fpsMean": 57,
+          "p50ms": 17.5,
+          "p95ms": 18.4,
+          "droppedOver50ms": 0,
+          "longtasks": 0,
+          "longtaskMs": 0,
+          "heapKiB": 4934,
+          "canvases": 0
+        }
+      },
+      "consoleErrors": [],
+      "reducedMotion": {
+        "frames": 172,
+        "fpsMean": 57.3,
+        "p50ms": 17.4,
+        "p95ms": 18.1,
+        "droppedOver50ms": 0,
+        "longtasks": 0,
+        "longtaskMs": 0,
+        "heapKiB": 2389,
+        "canvases": 2,
+        "matchMediaReduce": true
+      }
+    },
+    "/platform/": {
+      "cold": {
+        "frames": 336,
+        "fpsMean": 55.9,
+        "p50ms": 17.6,
+        "p95ms": 20.8,
+        "droppedOver50ms": 0,
+        "longtasks": 0,
+        "longtaskMs": 0,
+        "heapKiB": 7401,
+        "canvases": 1
+      },
+      "coldConsoleErrors": [],
+      "nojs": {
+        "canvases": 0,
+        "svgs": 0,
+        "h1": "From model to core",
+        "bodyChars": 1489,
+        "figcaptions": 2
+      },
+      "warm": {
+        "frames": 335,
+        "fpsMean": 55.7,
+        "p50ms": 17.5,
+        "p95ms": 21.5,
+        "droppedOver50ms": 0,
+        "longtasks": 0,
+        "longtaskMs": 0,
+        "heapKiB": 7248,
+        "canvases": 1,
+        "gpu": {
+          "samples": 48,
+          "meanMs": 0.88,
+          "p50Ms": 0.8,
+          "p95Ms": 1
+        }
+      },
+      "cpuCalibration": {
+        "unthrottledBusyMs": 18.6,
+        "throttledBusyMs": 73.5
+      },
+      "dprSweep": {
+        "dpr1": {
+          "fps": {
+            "frames": 167,
+            "fpsMean": 55.9,
+            "p50ms": 17.6,
+            "p95ms": 20.6,
+            "droppedOver50ms": 0,
+            "longtasks": 0,
+            "longtaskMs": 0,
+            "heapKiB": 8173,
+            "canvases": 1
+          },
+          "gpu": {
+            "samples": 48,
+            "meanMs": 1.01,
+            "p50Ms": 0.8,
+            "p95Ms": 2.1
+          }
+        },
+        "dpr1.5": {
+          "fps": {
+            "frames": 168,
+            "fpsMean": 55.9,
+            "p50ms": 17.6,
+            "p95ms": 20.5,
+            "droppedOver50ms": 0,
+            "longtasks": 0,
+            "longtaskMs": 0,
+            "heapKiB": 8222,
+            "canvases": 1
+          },
+          "gpu": {
+            "samples": 48,
+            "meanMs": 0.81,
+            "p50Ms": 0.7,
+            "p95Ms": 1
+          }
+        },
+        "dpr2": {
+          "fps": {
+            "frames": 169,
+            "fpsMean": 56.3,
+            "p50ms": 17.5,
+            "p95ms": 20.5,
+            "droppedOver50ms": 0,
+            "longtasks": 0,
+            "longtaskMs": 0,
+            "heapKiB": 8267,
+            "canvases": 1
+          },
+          "gpu": {
+            "samples": 48,
+            "meanMs": 0.94,
+            "p50Ms": 0.9,
+            "p95Ms": 1.3
+          }
+        },
+        "dpr3": {
+          "fps": {
+            "frames": 172,
+            "fpsMean": 57.4,
+            "p50ms": 17.3,
+            "p95ms": 18,
+            "droppedOver50ms": 0,
+            "longtasks": 0,
+            "longtaskMs": 0,
+            "heapKiB": 8313,
+            "canvases": 1
+          },
+          "gpu": {
+            "samples": 48,
+            "meanMs": 0.6,
+            "p50Ms": 0.6,
+            "p95Ms": 0.7
+          }
+        }
+      },
+      "stress_dpr2_cpu4x": {
+        "frames": 229,
+        "fpsMean": 57,
+        "p50ms": 17.5,
+        "p95ms": 18.4,
+        "droppedOver50ms": 0,
+        "longtasks": 0,
+        "longtaskMs": 0,
+        "heapKiB": 6942,
+        "canvases": 1,
+        "gpu": {
+          "samples": 48,
+          "meanMs": 0.74,
+          "p50Ms": 0.7,
+          "p95Ms": 0.9
+        }
+      },
+      "stress_scroll_dpr2_cpu4x": {
+        "frames": 230,
+        "fpsMean": 57.4,
+        "p50ms": 17.4,
+        "p95ms": 18.3,
+        "droppedOver50ms": 0,
+        "longtasks": 0,
+        "longtaskMs": 0,
+        "heapKiB": 7468,
+        "canvases": 1
+      },
+      "theme20x": {
+        "heapKiBBefore": 7468,
+        "heapKiBAfter": 7911,
+        "canvasesBefore": 1,
+        "canvasesAfter": 1,
+        "fpsAfter": {
+          "frames": 170,
+          "fpsMean": 56.9,
+          "p50ms": 17.5,
+          "p95ms": 18.2,
+          "droppedOver50ms": 0,
+          "longtasks": 0,
+          "longtaskMs": 0,
+          "heapKiB": 7943,
+          "canvases": 1
+        }
+      },
+      "consoleErrors": [],
+      "reducedMotion": {
+        "frames": 172,
+        "fpsMean": 57.1,
+        "p50ms": 17.5,
+        "p95ms": 18.2,
+        "droppedOver50ms": 0,
+        "longtasks": 0,
+        "longtaskMs": 0,
+        "heapKiB": 7335,
+        "canvases": 1,
+        "matchMediaReduce": true
+      }
+    }
+  }
+}
