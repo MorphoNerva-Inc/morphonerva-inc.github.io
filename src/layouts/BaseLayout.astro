@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import MotionProvider from '../components/MotionProvider.tsx';
+import PagePhotos from '../components/PagePhotos.astro';
 
 interface Props {
   title: string;
@@ -126,6 +127,7 @@ const navItems = [
 
   <main id="main-content">
     <slot />
+    {!is404 && <PagePhotos page={activeNav} />}
   </main>
 
   <footer class="site-footer">

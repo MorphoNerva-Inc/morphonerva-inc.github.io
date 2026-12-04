@@ -1,41 +1,56 @@
-# MorphoNerva, Inc. — Public Website (`morphonerva-inc.github.io`)
+# MorphoNerva public website
 
-This repository powers the official public website of **MorphoNerva, Inc.**, served via GitHub Pages at:
-👉 **[https://morphonerva-inc.github.io](https://morphonerva-inc.github.io)**
+This repository contains the static Astro website for MorphoNerva, Inc., published through GitHub Pages. It explains the company’s research direction, public evidence standards, technology concepts and collaboration routes. Public pages avoid unpublished mechanisms and distinguish measured results from simulated, synthetic, estimated and conceptual material.
 
-## Architecture & Design
-- **Static, fast, zero runtime build dependencies:** Pure semantic HTML5, modern CSS3 with custom properties, and lightweight vanilla JavaScript.
-- **Light & Dark Theme:** Automatic system preference detection (`prefers-color-scheme`) with manual toggle persisted across visits (`localStorage`).
-- **Responsive:** Mobile-first layout, touch-friendly tap targets, and accessible navigation.
-- **Verified Imagery:** Real, representative photographs from Wikimedia Commons and U.S. Government public domain (DARPA, NASA, DOE, NIST) with full attribution recorded in [`SOURCES.md`](SOURCES.md).
-- **Public Disclosure Policy:** Strictly adheres to MorphoNerva's public disclosure guidelines — block-level architectures only, no trade secrets, no internal mechanisms, and no unmeasured performance claims.
+## Build and preview
 
-## Structure
-```
-morphonerva-inc.github.io/
-├── index.html                   # Homepage
-├── technology/
-│   └── index.html               # High-level architecture, event-driven theory, applications
-├── research/
-│   └── index.html               # Research questions, engineering standards, verification flow
-├── roadmap/
-│   └── index.html               # Milestone roadmap, Evidence Ladder policy
-├── collaborate/
-│   └── index.html               # Pilot partners, academic collaboration, engineering roles
-├── contact/
-│   └── index.html               # Public contact routes, corporate SAM.gov status
-├── 404.html                     # Custom 404 page
-├── assets/
-│   ├── css/style.css            # Stylesheet (light/dark variables, responsive grid)
-│   ├── js/main.js               # Theme switch, responsive nav toggle
-│   └── images/                  # Real imagery and architectural vector diagrams
-├── SOURCES.md                   # Complete image licensing and provenance register
-├── CNAME.example                # Template for future custom domain configuration
-└── README.md
+Requirements: Node.js 22 and npm.
+
+```sh
+npm ci
+npm run dev
+npm run build
+npm run preview
 ```
 
-## Custom Domain Preparation
-When a custom domain is purchased, configure:
-1. Rename or copy `CNAME.example` to `CNAME` with the apex domain (e.g., `morphonerva.com`).
-2. Add DNS records (GitHub Pages A records for apex and CNAME for `www`).
-3. Enable "Enforce HTTPS" in repository Settings &rarr; Pages.
+`npm run build` writes the static site to `dist/`. The GitHub Pages workflow builds pull requests targeting `main` and publishes pushes to `main`; the v3.2 integration branch is a review target and does not publish directly.
+
+## Routes
+
+- `/` — company overview and selected explainers
+- `/technology/` — event-driven computing concepts
+- `/platform/` — public software and hardware flow
+- `/research/` — research questions, evidence standards and educational figures
+- `/roadmap/` — development stages and evidence gates
+- `/collaborate/` — research and pilot collaboration routes
+- `/about/` — company and approach
+- `/contact/` — public contact and security routes
+- `/docs/` — documentation entry point
+
+## Design and interaction
+
+The site supports light and dark themes, follows the visitor’s system preference by default, and remembers an explicit theme choice. Layouts adapt to mobile widths. Motion is progressively enhanced: important content remains available in static HTML, and motion components are expected to respect reduced-motion preferences and pause work when they are offscreen. Photographs use intrinsic dimensions and lazy loading except where a page explicitly needs an eager hero image.
+
+## Evidence and public disclosure
+
+Every public technical figure should identify its evidence tier, include units and an explanatory caption, and provide a static interpretation. Conceptual hardware artwork must be labelled illustrative or conceptual and must not imply an existing MorphoNerva device. Do not publish internal mechanisms, unpublished measurements, confidential data, or claims of customer deployment without the appropriate disclosure review. `noindex` is an indexing instruction, not an access-control mechanism.
+
+## Assets and provenance
+
+Use original artwork or photographs with a verified licence suitable for public commercial use. Record each used third-party asset in [`SOURCES.md`](SOURCES.md), including its source page, creator, licence, modifications, retrieval date and SHA-256 digest. Follow attribution and ShareAlike terms for derivatives. Never treat a photograph of another organization’s facility or hardware as company equipment. The human-readable credits page is [`docs/IMAGE_CREDITS.md`](docs/IMAGE_CREDITS.md).
+
+## Repository map
+
+```text
+src/pages/            Astro routes
+src/components/       Shared Astro and React components
+src/layouts/          Site shell and navigation
+src/styles/           Global theme and layout styles
+public/assets/        Static images, icons and public files
+public/assets/photos/ Responsive licensed photographic assets
+SOURCES.md            Asset provenance and licence register
+```
+
+## Maintenance
+
+Keep `package-lock.json` in sync with dependency changes. Before opening a pull request, run `npm run build` and inspect affected routes in light and dark themes, at mobile and desktop widths, and with reduced motion enabled. Do not put credentials, private research inputs, internal plans or person-specific details in this public repository. The public company profile and this developer README serve different purposes; do not copy internal planning material into either.

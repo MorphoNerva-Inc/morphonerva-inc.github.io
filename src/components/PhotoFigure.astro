@@ -1,0 +1,45 @@
+---
+interface Props {
+  src: string;
+  avif640?: string;
+  avif1200?: string;
+  webp640?: string;
+  webp1200?: string;
+  alt: string;
+  caption: string;
+  credit: string;
+  creditHref: string;
+  width: number;
+  height: number;
+  loading?: 'lazy' | 'eager';
+}
+
+const {
+  src, avif640, avif1200, webp640, webp1200, alt, caption, credit, creditHref, width, height,
+  loading = 'lazy',
+} = Astro.props;
+const webpSet = [webp640 && `${webp640} 640w`, webp1200 && `${webp1200} 1200w`]
+  .filter(Boolean).join(', ');
+const avifSet = [avif640 && `${avif640} 640w`, avif1200 && `${avif1200} 1200w`]
+  .filter(Boolean).join(', ');
+---
+
+<figure class="photo-figure">
+  <picture>
+    {avifSet && <source type="image/avif" srcset={avifSet} sizes="(max-width: 48rem) 100vw, 50vw" />}
+    {webpSet && <source type="image/webp" srcset={webpSet} sizes="(max-width: 48rem) 100vw, 50vw" />}
+    <img src={src} alt={alt} width={width} height={height} loading={loading} decoding="async" />
+  </picture>
+  <figcaption>
+    <span>{caption}</span>
+    <a href={creditHref} rel="noopener noreferrer">{credit}</a>
+  </figcaption>
+</figure>
+
+<style>
+  .photo-figure { margin: 0; min-width: 0; }
+  picture { display: block; overflow: hidden; background: var(--surface-raised, #e9e6df); }
+  img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+  figcaption { display: grid; gap: .3rem; padding-top: .65rem; color: var(--text-muted, #58564f); font-size: .82rem; line-height: 1.5; }
+  figcaption a { width: fit-content; color: inherit; text-underline-offset: .18em; }
+</style>

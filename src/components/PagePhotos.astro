@@ -1,0 +1,89 @@
+---
+import PhotoFigure from './PhotoFigure.astro';
+
+interface Props {
+  page: string;
+}
+
+const { page } = Astro.props;
+const images = {
+  cleanroom: {
+    src: '/assets/photos/cleanroom-semiconductor.jpg', avif640: '/assets/photos/cleanroom-semiconductor-640.avif', avif1200: '/assets/photos/cleanroom-semiconductor-1200.avif',
+    webp640: '/assets/photos/cleanroom-semiconductor-640.webp', webp1200: '/assets/photos/cleanroom-semiconductor-1200.webp', width: 1920, height: 1488,
+    alt: 'Semiconductor manufacturing cleanroom with wafer processing equipment', caption: 'A semiconductor manufacturing cleanroom; an industry scene, not a MorphoNerva facility.', credit: 'Duk (uploader) · public domain', creditHref: 'https://commons.wikimedia.org/wiki/File:Clean_room.jpg',
+  },
+  rack: {
+    src: '/assets/photos/nersc-server-rack.jpg', avif640: '/assets/photos/nersc-server-rack-640.avif', avif1200: '/assets/photos/nersc-server-rack-1200.avif',
+    webp640: '/assets/photos/nersc-server-rack-640.webp', webp1200: '/assets/photos/nersc-server-rack-1200.webp', width: 1920, height: 2889,
+    alt: 'Rear view of a server rack with network and power cabling', caption: 'A third-party research computing facility, shown as general context and not company equipment.', credit: 'Derrick Coetzee · CC0', creditHref: 'https://commons.wikimedia.org/wiki/File:Rear_of_rack_at_NERSC_data_center_-_closeup.jpg',
+  },
+  wind: {
+    src: '/assets/images/wind-farm-power-county.jpg', width: 1200, height: 843,
+    alt: 'Aerial view of the Power County wind farm in Idaho', caption: 'Wind infrastructure provides an example of remote monitoring context.', credit: 'U.S. Department of Energy · public domain', creditHref: 'https://commons.wikimedia.org/wiki/File:Power_County_Wind_Farm_002.jpg',
+  },
+  buoy: {
+    src: '/assets/images/noaa-buoy-service.jpg', width: 1200, height: 797,
+    alt: 'A crew servicing a NOAA ocean buoy from a Coast Guard vessel', caption: 'Ocean buoys collect environmental measurements far from fixed infrastructure.', credit: 'U.S. Coast Guard · public domain', creditHref: 'https://commons.wikimedia.org/wiki/File:USCGC_Maple_servicing_NOAA_buoy.jpg',
+  },
+  instrument: {
+    src: '/assets/images/nasa-hubble-spectrograph.jpg', width: 1200, height: 952,
+    alt: 'Technicians assembling the Space Telescope Imaging Spectrograph', caption: 'Scientific instrumentation requires careful sensing and integration.', credit: 'NASA · public domain', creditHref: 'https://commons.wikimedia.org/wiki/File:Building_the_Space_Telescope_Imaging_Spectrograph_of_Hubble_Space_Telescope_1996_18_lg_web.jpg',
+  },
+  detector: {
+    src: '/assets/images/flight-detector-goddard.jpg', width: 1600, height: 1200,
+    alt: 'Infrared detector and spectrometer assembly on a laboratory bench', caption: 'A detector assembly photographed in a NASA laboratory; not MorphoNerva hardware.', credit: 'NASA/Sophia Roberts · public domain', creditHref: 'https://svs.gsfc.nasa.gov/14650/',
+  },
+  spinnaker: {
+    src: '/assets/images/spinnaker-machine.jpg', width: 2400, height: 1029,
+    alt: 'The SpiNNaker neuromorphic computing machine', caption: 'A published neuromorphic computing system shown as an external research example.', credit: 'Pabogdan · CC BY-SA 4.0', creditHref: 'https://commons.wikimedia.org/wiki/File:Spinn_1m_pano_(cropped).jpg',
+  },
+  nanowire: {
+    src: '/assets/images/neuromorphic-nanowire-network.jpg', width: 1600, height: 1200,
+    alt: 'Optical micrograph of a nanowire network between electrodes', caption: 'A published nanowire-network micrograph illustrates one line of neuromorphic materials research.', credit: 'DrHughManning · CC BY-SA 4.0', creditHref: 'https://commons.wikimedia.org/wiki/File:Neuromorphic_Nanowire_Network.jpg',
+  },
+  wafer: {
+    src: '/assets/images/silicon-wafer-12in.jpg', width: 2000, height: 857,
+    alt: 'A 300 millimeter silicon wafer', caption: 'A 300 mm wafer gives scale for semiconductor fabrication context; it is not a MorphoNerva wafer.', credit: 'Peellden · CC BY-SA 3.0', creditHref: 'https://commons.wikimedia.org/wiki/File:12-inch_silicon_wafer.jpg',
+  },
+  lab: {
+    src: '/assets/images/nasa-engineers-lab.jpg', width: 2400, height: 1029,
+    alt: 'A laser optical module on a test bench beside a vacuum chamber', caption: 'A NASA LISA development unit after testing, shown as an external engineering example.', credit: 'NASA/Sophia Roberts · public domain', creditHref: 'https://svs.gsfc.nasa.gov/14955/',
+  },
+  rover: {
+    src: '/assets/images/mars-curiosity-remote-sensing.jpg', width: 2400, height: 1029,
+    alt: 'The Curiosity rover arm and remote sensing mast during assembly', caption: 'Remote sensing hardware shown during rover assembly at JPL.', credit: 'NASA/JPL-Caltech · NASA/JPL image policy', creditHref: 'https://science.nasa.gov/photojournal/arm-and-mast-of-nasa-mars-rover-curiosity/',
+  },
+  neuron: {
+    src: '/assets/images/cerebellum-silver-stain.jpg', width: 1600, height: 1200,
+    alt: 'Silver-stained cerebellar tissue showing Purkinje cells', caption: 'A biological microscopy image provides context for the inspiration behind neuromorphic research.', credit: 'Lazar.zenit · CC BY-SA 4.0', creditHref: 'https://commons.wikimedia.org/wiki/File:Cerebellum_silver_stain.jpg',
+  },
+};
+
+const pageImages: Record<string, (keyof typeof images)[]> = {
+  home: ['wind', 'buoy'], technology: ['cleanroom', 'detector'], platform: ['rack', 'spinnaker'],
+  research: ['nanowire', 'neuron'], roadmap: ['wafer', 'lab'], collaborate: ['lab', 'instrument'],
+  about: ['detector', 'instrument'], contact: ['rover', 'buoy'], docs: ['rack', 'cleanroom'],
+};
+const photos = (pageImages[page] ?? pageImages.home).map((key) => images[key]);
+---
+
+<section class="page-photo-section" aria-label="Engineering and research in context">
+  <div class="photo-heading">
+    <p class="eyebrow">IN THE FIELD</p>
+    <h2>Scenes from the engineering landscape</h2>
+    <p>These licensed photographs show real research and industrial settings. Third-party equipment and facilities are identified in their captions and are not MorphoNerva assets.</p>
+  </div>
+  <div class="photo-grid">
+    {photos.map((photo) => <PhotoFigure {...photo} />)}
+  </div>
+</section>
+
+<style>
+  .page-photo-section { width: min(100% - 3rem, 76rem); margin: 2rem auto 4rem; padding-top: 1.5rem; border-top: 1px solid var(--line, #c9c4b8); }
+  .photo-heading { max-width: 42rem; margin-bottom: 1.25rem; }
+  .photo-heading .eyebrow { margin: 0 0 .4rem; font: 600 .7rem/1.4 var(--font-mono, monospace); letter-spacing: .12em; color: var(--text-muted, #58564f); }
+  .photo-heading h2 { margin: 0 0 .5rem; font: 500 clamp(1.4rem, 3vw, 2rem)/1.2 var(--font-display, Georgia, serif); }
+  .photo-heading > p:last-child { margin: 0; max-width: 38rem; color: var(--text-muted, #58564f); line-height: 1.6; font-size: .92rem; }
+  .photo-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1rem, 3vw, 2rem); }
+  @media (max-width: 42rem) { .page-photo-section { width: min(100% - 2rem, 76rem); } .photo-grid { grid-template-columns: 1fr; } }
+</style>
