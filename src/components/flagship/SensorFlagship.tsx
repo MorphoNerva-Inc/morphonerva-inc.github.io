@@ -103,7 +103,6 @@ export default function SensorFlagship() {
     }
   }, [ready, scene, t]);
 
-
   return (
     <figure className="flag" ref={root} aria-labelledby="flag-title">
       <div className="flag-label">Fig. 3 · SYNTHETIC · Same scene and six-second time window</div>
@@ -179,15 +178,7 @@ export default function SensorFlagship() {
         .flag-qualitative{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin:.7rem 0}
         .flag-qualitative>div{display:grid;gap:.25rem;padding:.8rem;background:var(--surface-subtle);border:1px solid var(--border);border-radius:4px}
         .flag-qualitative span{font-size:.8rem;color:var(--text-muted)}.flag-qualitative i{font-style:normal;letter-spacing:.45rem;color:var(--accent);font-size:1.1rem}
-        .flag-bar-row{display:grid;grid-template-columns:110px 1fr 70px;gap:.6rem;align-items:center;font-size:.8rem;margin:.3rem 0}
-        .flag-track{position:relative;height:14px;background:var(--surface-subtle);border-radius:3px}
-        .flag-track div{height:100%;border-radius:3px}
-        .flag-track i{position:absolute;top:5px;height:4px;background:var(--text);opacity:.35}
-        .flag-axis-title{font-size:.75rem;color:var(--text-muted);margin:.65rem 0 .2rem 116px}
-        .flag-axis{display:flex;justify-content:space-between;margin:0 78px 0 116px;border-top:1px solid var(--border-strong);font: .68rem var(--font-mono,monospace);color:var(--text-muted)}
-        .flag-legend{font-size:.73rem;color:var(--text-muted)}.legend-solid{color:#0f766e}.legend-range{color:var(--text)}
         .flag-note{font-size:.85rem;color:var(--text-muted)}
-        .flag details{font-size:.82rem;color:var(--text-muted)}
         .flag figcaption{margin-top:.9rem;font-size:.95rem;color:var(--text-muted)}
         .flag figcaption strong,.flag figcaption em{color:var(--text)}
       `}</style>
