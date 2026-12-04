@@ -2,55 +2,63 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import RoadmapJourneyScene from '../../components/scenes/RoadmapJourneyScene.tsx';
 import PhotoRow from '../../components/PhotoRow.astro';
+import RoadmapTracker from '../../components/roadmap/RoadmapTracker.tsx';
+import VerificationFlow from '../../components/roadmap/VerificationFlow.tsx';
+import { PHASES, STATUS_AS_OF, TIERS } from '../../components/roadmap/phases';
+import '../../components/roadmap/roadmap.css';
+
+const tierMeaning = [
+  'A model of the design runs in software and is compared with the reference. Cheap, fast, and the weakest claim.',
+  'The hardware description is checked against the reference in simulation and, where possible, by formal proof.',
+  'A synthesis tool maps the design onto a real device and reports area and timing. Still no physical chip running.',
+  'The design runs on a physical board and we measure power and latency with instruments, with receipts.',
+  'Our own chip, in a customer system. The strongest claim, and the furthest away.',
+];
 ---
 <BaseLayout
   title="Roadmap · MorphoNerva"
-  description="From research to our first prototype core, FPGA prototypes and custom silicon. We publish only measured results."
+  description="Where each phase stands on the evidence ladder, what is proven, what is next and the gate each phase must pass. We publish only what we can back with evidence."
   canonicalPath="/roadmap/"
   activeNav="roadmap"
 >
   <section class="container">
     <div class="page-header">
-      <div class="eyebrow">Execution Plan</div>
+      <div class="eyebrow">Execution plan · status as of {STATUS_AS_OF}</div>
       <h1>Roadmap</h1>
-      <p class="lead">From numerical contract and Prototype 0 RTL verification to FPGA hardware bring-up and custom silicon.</p>
+      <p class="lead">Four phases, five evidence tiers. Each phase must pass a gate before the next one starts, and we only claim the tier we have reached.</p>
     </div>
   </section>
 
-  <RoadmapJourneyScene client:visible />
+  <section class="section">
+    <div class="container">
+      <div class="eyebrow">Tracker</div>
+      <h2 style="font-size: clamp(1.6rem, 3vw, 2.1rem); margin-bottom: 0.8rem;">Where each phase stands</h2>
+      <p class="prose">
+        We sort every claim by the kind of evidence behind it. A result from simulation is useful, but it is not a board measurement, and a board
+        measurement is not deployed silicon. The tracker shows each phase against those tiers, so you can see exactly how far the evidence goes today.
+      </p>
+      <RoadmapTracker client:visible />
+    </div>
+  </section>
 
   <section class="section">
     <div class="container">
-      <div class="table-wrap" tabindex="0" role="region" aria-label="Execution roadmap">
+      <div class="eyebrow">The five evidence tiers</div>
+      <h2 style="font-size: clamp(1.6rem, 3vw, 2.1rem); margin-bottom: 0.8rem;">What each tier means</h2>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Evidence tiers">
         <table>
-          <thead>
-            <tr>
-              <th>Phase</th>
-              <th>Focus</th>
-              <th>Status</th>
-            </tr>
-          </thead>
+          <thead><tr><th>Tier</th><th>What it shows</th><th>Reached by</th></tr></thead>
           <tbody>
-            <tr>
-              <td><strong>Numerical Contract &amp; Golden Model</strong></td>
-              <td>Fixed-point neuron semantics, OmniSim reference model, and open NIR import path.</td>
-              <td><span class="evidence-tag">active</span></td>
-            </tr>
-            <tr>
-              <td><strong>Prototype 0 RTL &amp; Verification</strong></td>
-              <td>Event-driven core RTL, multi-simulator verification, and planned formal interface checks.</td>
-              <td><span class="evidence-tag">in progress</span></td>
-            </tr>
-            <tr>
-              <td><strong>FPGA Bring-Up</strong></td>
-              <td>Synthesis, place-and-route, and instrumented power/latency measurement on FPGA hardware.</td>
-              <td><span class="evidence-tag">next</span></td>
-            </tr>
-            <tr>
-              <td><strong>Custom Silicon &amp; Heterogeneous Extensibility</strong></td>
-              <td>ASIC tape-out path and heterogeneous host-accelerator integration for edge systems.</td>
-              <td><span class="evidence-tag">roadmap</span></td>
-            </tr>
+            {TIERS.map((t, i) => {
+              const by = PHASES.filter((p) => p.cells[t] === 'reached' || p.cells[t] === 'partial').map((p) => `Phase ${p.n}${p.cells[t] === 'partial' ? ' (partly)' : ''}`);
+              return (
+                <tr>
+                  <td><strong>{i + 1}. {t}</strong></td>
+                  <td>{tierMeaning[i]}</td>
+                  <td>{by.length ? by.join(', ') : 'Not yet'}</td>
+                </tr>
+              );
+            })}
           </tbody>
         </table>
       </div>
@@ -60,4 +68,48 @@ import PhotoRow from '../../components/PhotoRow.astro';
   {/* Image slot (imagery track): credited photographs; see tools/photos/manifest.json. */}
   <PhotoRow slugs={['silicon-wafer-12in']} wide label="Photograph: silicon wafer" />
   <PhotoRow slugs={['fpga-board-nasa', 'transistor-die-bond-wires']} label="Photographs: from FPGA board to packaged die" />
+  <section class="section">
+    <div class="container">
+      <div class="eyebrow">Stage by stage</div>
+      <h2 style="font-size: clamp(1.6rem, 3vw, 2.1rem); margin-bottom: 1rem;">What is proven, and what is next</h2>
+      <div class="rt-stages">
+        {PHASES.map((p) => (
+          <article class="rt-stage" id={`phase-${p.n}`}>
+            <div class="rt-stage-n">
+              PHASE {p.n}
+              <strong>{p.name}</strong>
+              <span class="rt-status">{p.status}</span>
+            </div>
+            <div>
+              <p>{p.statusNote}</p>
+              <h4>What is proven</h4>
+              <ul>{p.proven.map((it) => <li>{it.text}{it.label && <span class="rt-ev">{it.label}</span>}</li>)}</ul>
+              <h4>What is next</h4>
+              <ul>{p.next.map((it) => <li>{it.text}</li>)}</ul>
+              <h4>Gate</h4>
+              <p>{p.gate}</p>
+              <h4>When</h4>
+              <p>{p.when}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="eyebrow">From stage to stage</div>
+      <h2 style="font-size: clamp(1.6rem, 3vw, 2.1rem); margin-bottom: 0.8rem;">How evidence moves up a tier</h2>
+      <p class="prose">
+        We do not trust a stage because it looks right. Each stage is checked against the same reference model that defines the numerical
+        contract, and the next stage starts only when its gate is met.
+      </p>
+      <VerificationFlow />
+      <p class="prose" style="margin-top: 1rem;">
+        After Phase 2, the core grows toward heterogeneous host-accelerator extensibility: a neuromorphic core that works next to a conventional host
+        processor in an edge system. That is a design direction, not a built product.
+      </p>
+    </div>
+  </section>
 </BaseLayout>
