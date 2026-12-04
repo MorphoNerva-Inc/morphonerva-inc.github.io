@@ -375,7 +375,9 @@ async function probePage(cdp, origin, u, page, slug, writeTrace) {
   return out;
 }
 
-const portable = (k, v) => (typeof v === 'string' && (isAbsolute(v) || v.includes('..')) ? `<${k}>` : v);
+// Only filesystem-valued flags are redacted; --pages values like '/' are URL paths and kept.
+const FS_FLAGS = new Set(['dist', 'out', 'chrome']);
+const portable = (k, v) => (FS_FLAGS.has(k) && typeof v === 'string' && (isAbsolute(v) || v.includes('..')) ? `<${k}>` : v);
 
 async function run() {
   mkdirSync(OUT, { recursive: true });

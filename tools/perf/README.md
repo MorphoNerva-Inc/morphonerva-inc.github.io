@@ -7,7 +7,7 @@ built-in `WebSocket`/`fetch` and a system Chrome over
 ## Repeatable smoke check (under ~3 min)
 
 ```sh
-npm run build
+npm run build && node tools/perf/stamp-build.mjs   # binds receipts to the full SHA (clean tree required)
 node tools/perf/measure.mjs --dist dist --out docs/perf/receipts/<run-id> --quick
 ```
 
@@ -25,8 +25,11 @@ Full matrix (DPR 1/1.5/2/3 sweep, all pages): drop `--quick` and pass
 - reduced-motion (emulated pre-load): fps, canvas count, matchMedia state
 - no-JS (scripts disabled): canvas/svg counts, h1, body chars, captions
 - screenshots: light, dark, reduced-motion, no-JS
-- `run.json`: per-run receipt (command, commit SHA, Chrome version, GPU
-  renderer string, viewport) — commit it with the REPORT
+- lifecycle probes (`probes`): rAF/draw rates visible/hidden/offscreen, live WebGL
+  canvases + contexts created/lost, resize x12, theme x20 with GPU-process
+  memory, interaction latency at 1x/4x/6x, 3 s DevTools trace (gz for `--trace-pages`)
+- `run.json`: per-run receipt (portable command, served `buildSha`, `harnessSha`,
+  Chrome version, GPU class only, viewport) — commit it with the REPORT
 
 ## Reading the numbers
 
