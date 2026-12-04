@@ -35,7 +35,7 @@ build SHA and receipts for each run.
 |---|---|
 | On the lab machine, neither the v3.1 build nor the v3.2 lifecycle changes showed steady-state jank on Home, Technology or Platform, across the device-pixel-ratio and CPU-throttle sweep. The lifecycle changes are correctness fixes, not a measured speed-up. | MEASURED (lab) |
 | Repeated theme toggles and window resizes created no new WebGL contexts and lost none, on either build. | MEASURED (lab) |
-| Replacing the v3.1 Platform 3D scene with 2D figures reduced main-thread busy time on that page. | MEASURED (lab) |
+| Replacing the v3.1 Platform 3D scene with 2D figures reduced main-thread busy time on that page, in the three archived conditions only (v3.1 3D scene, static Fig. 1, playing Fig. 2; 4x CPU throttle, software WebGL, one session). | MEASURED (lab) |
 | The laptop lag visitors reported was not reproduced on the lab machine. That does not show it is absent on other GPUs. | MEASURED (lab) |
 | The six defects below plausibly explain laptop-class lag and odd movement on weaker GPUs. | HYPOTHESIS (not measured on a laptop) |
 
