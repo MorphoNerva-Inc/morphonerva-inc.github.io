@@ -1,0 +1,365 @@
+{
+  "runId": "root",
+  "startedAt": "2026-12-04T11:06:36.643Z",
+  "evidence": "MEASURED (lab)",
+  "buildSha": "24c50fef28a6348d19bdb5b46cd52f4d3bbed184",
+  "buildRef": "remotes/origin/main",
+  "harnessSha": "3ebf1c408f55e667a3587049cd002c9c1dbb8f2c",
+  "chrome": "Chrome/158.0.8127.108",
+  "gpu": {
+    "accelerated": true,
+    "backend": "Direct3D11"
+  },
+  "command": "node tools/perf/measure.mjs --dist <dist> --out docs/perf/receipts/baseline-v31/root --pages /",
+  "node": "v26.13.1",
+  "platform": "win32",
+  "viewport": {
+    "w": 1440,
+    "h": 900
+  },
+  "note": "Headless lab numbers on this machine only; same-machine before/after comparison.",
+  "pages": {
+    "/": {
+      "probes": {
+        "instrumentation": {
+          "t": 5008.299999952316,
+          "rafCbs": 333,
+          "draws": 30,
+          "created": 2,
+          "lost": 0,
+          "liveWebglCanvases": 1,
+          "backingStoreMiB": 13.94,
+          "visibility": "visible",
+          "heapKiB": 8058
+        },
+        "visibleRate": {
+          "windowS": 3.01,
+          "rafPerSec": 61.1,
+          "drawsPerSec": 0,
+          "visibility": "visible",
+          "liveWebglCanvases": 1
+        },
+        "hiddenRate": {
+          "windowS": 3,
+          "rafPerSec": 0,
+          "drawsPerSec": 0,
+          "visibility": "hidden",
+          "liveWebglCanvases": 1,
+          "note": "page reported hidden via second-target activation"
+        },
+        "hiddenEmulated": {
+          "windowS": 3,
+          "rafPerSec": 61.3,
+          "drawsPerSec": 0,
+          "visibility": "hidden",
+          "liveWebglCanvases": 1,
+          "note": "EMULATED: visibilityState/hidden overridden + visibilitychange dispatched; browser compositor still produces frames, so rafPerSec reflects page-side pausing only"
+        },
+        "offscreenRate": {
+          "windowS": 3.01,
+          "rafPerSec": 61.2,
+          "drawsPerSec": 0,
+          "visibility": "visible",
+          "liveWebglCanvases": 1
+        },
+        "resize12x": {
+          "before": {
+            "t": 20797.200000047684,
+            "rafCbs": 1093,
+            "draws": 120,
+            "created": 2,
+            "lost": 0,
+            "liveWebglCanvases": 1,
+            "backingStoreMiB": 13.94,
+            "visibility": "visible",
+            "heapKiB": 8347
+          },
+          "after": {
+            "t": 24685.200000047684,
+            "rafCbs": 1494,
+            "draws": 840,
+            "created": 2,
+            "lost": 0,
+            "liveWebglCanvases": 1,
+            "backingStoreMiB": 13.94,
+            "visibility": "visible",
+            "heapKiB": 8147
+          },
+          "gpuProcessMiBBefore": 106.8,
+          "gpuProcessMiBAfter": 107.5,
+          "rateAfter": {
+            "windowS": 2,
+            "rafPerSec": 61.9,
+            "drawsPerSec": 0,
+            "visibility": "visible",
+            "liveWebglCanvases": 1
+          }
+        },
+        "theme20x": {
+          "before": {
+            "t": 27686.299999952316,
+            "rafCbs": 1677,
+            "draws": 840,
+            "created": 2,
+            "lost": 0,
+            "liveWebglCanvases": 1,
+            "backingStoreMiB": 13.94,
+            "visibility": "visible",
+            "heapKiB": 8145
+          },
+          "after": {
+            "t": 32523.700000047684,
+            "rafCbs": 1991,
+            "draws": 840,
+            "created": 2,
+            "lost": 0,
+            "liveWebglCanvases": 1,
+            "backingStoreMiB": 13.94,
+            "visibility": "visible",
+            "heapKiB": 8155
+          },
+          "gpuProcessMiBBefore": 106.9,
+          "gpuProcessMiBAfter": 107.4,
+          "rateAfter": {
+            "windowS": 2,
+            "rafPerSec": 61.4,
+            "drawsPerSec": 0,
+            "visibility": "visible",
+            "liveWebglCanvases": 1
+          }
+        },
+        "interaction": {
+          "cpu1x": {
+            "interactions": 8,
+            "medianMs": 16,
+            "p98Ms": 16,
+            "maxMs": 16,
+            "note": "Event Timing interaction duration (input->next paint, 8 ms granularity)"
+          },
+          "cpu4x": {
+            "interactions": 20,
+            "medianMs": 24,
+            "p98Ms": 24,
+            "maxMs": 24,
+            "note": "Event Timing interaction duration (input->next paint, 8 ms granularity)"
+          },
+          "cpu6x": {
+            "interactions": 20,
+            "medianMs": 24,
+            "p98Ms": 32,
+            "maxMs": 32,
+            "note": "Event Timing interaction duration (input->next paint, 8 ms granularity)"
+          }
+        },
+        "trace": {
+          "window": "3 s, DPR 2, CPU 4x",
+          "totalEvents": 5837,
+          "runTasks": 1911,
+          "runTaskMs": 157.6,
+          "runTasksOver50ms": 0,
+          "maxRunTaskMs": 2.3,
+          "gpuTasks": 5,
+          "gpuTaskMs": 0.4,
+          "functionCalls": 197,
+          "file": "_-trace.json.gz"
+        },
+        "gpuMemoryLimitation": "Chromium exposes no per-page GPU memory counter over CDP; gpuProcessMiB is the whole GPU process working set read from the OS, backingStoreMiB is derived (width*height*4 per live WebGL canvas)."
+      },
+      "stress_dpr2_cpu6x": {
+        "frames": 230,
+        "fpsMean": 57.4,
+        "p50ms": 17.4,
+        "p95ms": 18.2,
+        "droppedOver50ms": 0,
+        "longtasks": 0,
+        "longtaskMs": 0,
+        "heapKiB": 8036,
+        "canvases": 1,
+        "gpu": {
+          "samples": 48,
+          "meanMs": 0.48,
+          "p50Ms": 0.4,
+          "p95Ms": 0.8
+        },
+        "busyMs": 54.9
+      },
+      "cold": {
+        "frames": 343,
+        "fpsMean": 57.2,
+        "p50ms": 17.4,
+        "p95ms": 18.2,
+        "droppedOver50ms": 0,
+        "longtasks": 0,
+        "longtaskMs": 0,
+        "heapKiB": 7641,
+        "canvases": 1
+      },
+      "coldConsoleErrors": [],
+      "nojs": {
+        "canvases": 0,
+        "svgs": 1,
+        "h1": "Compute that waits for\u00a0change.",
+        "bodyChars": 3620,
+        "figcaptions": 4
+      },
+      "warm": {
+        "frames": 345,
+        "fpsMean": 57.4,
+        "p50ms": 17.4,
+        "p95ms": 18,
+        "droppedOver50ms": 0,
+        "longtasks": 0,
+        "longtaskMs": 0,
+        "heapKiB": 7499,
+        "canvases": 1,
+        "gpu": {
+          "samples": 48,
+          "meanMs": 0.29,
+          "p50Ms": 0.3,
+          "p95Ms": 0.4
+        }
+      },
+      "cpuCalibration": {
+        "unthrottledBusyMs": 8,
+        "throttledBusyMs": 33.9
+      },
+      "dprSweep": {
+        "dpr1": {
+          "fps": {
+            "frames": 172,
+            "fpsMean": 57.4,
+            "p50ms": 17.3,
+            "p95ms": 18.1,
+            "droppedOver50ms": 0,
+            "longtasks": 0,
+            "longtaskMs": 0,
+            "heapKiB": 8829,
+            "canvases": 1
+          },
+          "gpu": {
+            "samples": 48,
+            "meanMs": 0.3,
+            "p50Ms": 0.3,
+            "p95Ms": 0.3
+          }
+        },
+        "dpr1.5": {
+          "fps": {
+            "frames": 173,
+            "fpsMean": 57.3,
+            "p50ms": 17.4,
+            "p95ms": 18,
+            "droppedOver50ms": 0,
+            "longtasks": 0,
+            "longtaskMs": 0,
+            "heapKiB": 8876,
+            "canvases": 1
+          },
+          "gpu": {
+            "samples": 48,
+            "meanMs": 0.3,
+            "p50Ms": 0.3,
+            "p95Ms": 0.3
+          }
+        },
+        "dpr2": {
+          "fps": {
+            "frames": 173,
+            "fpsMean": 57.5,
+            "p50ms": 17.3,
+            "p95ms": 18,
+            "droppedOver50ms": 0,
+            "longtasks": 0,
+            "longtaskMs": 0,
+            "heapKiB": 8921,
+            "canvases": 1
+          },
+          "gpu": {
+            "samples": 48,
+            "meanMs": 0.39,
+            "p50Ms": 0.3,
+            "p95Ms": 0.5
+          }
+        },
+        "dpr3": {
+          "fps": {
+            "frames": 172,
+            "fpsMean": 57.3,
+            "p50ms": 17.4,
+            "p95ms": 18,
+            "droppedOver50ms": 0,
+            "longtasks": 0,
+            "longtaskMs": 0,
+            "heapKiB": 8966,
+            "canvases": 1
+          },
+          "gpu": {
+            "samples": 48,
+            "meanMs": 0.38,
+            "p50Ms": 0.4,
+            "p95Ms": 0.5
+          }
+        }
+      },
+      "stress_dpr2_cpu4x": {
+        "frames": 230,
+        "fpsMean": 57.3,
+        "p50ms": 17.4,
+        "p95ms": 18.2,
+        "droppedOver50ms": 0,
+        "longtasks": 0,
+        "longtaskMs": 0,
+        "heapKiB": 6933,
+        "canvases": 1,
+        "gpu": {
+          "samples": 48,
+          "meanMs": 0.44,
+          "p50Ms": 0.4,
+          "p95Ms": 0.5
+        }
+      },
+      "stress_scroll_dpr2_cpu4x": {
+        "frames": 232,
+        "fpsMean": 57.8,
+        "p50ms": 17.3,
+        "p95ms": 18.2,
+        "droppedOver50ms": 0,
+        "longtasks": 0,
+        "longtaskMs": 0,
+        "heapKiB": 7971,
+        "canvases": 1
+      },
+      "theme20x": {
+        "heapKiBBefore": 8278,
+        "heapKiBAfter": 7481,
+        "canvasesBefore": 1,
+        "canvasesAfter": 1,
+        "fpsAfter": {
+          "frames": 172,
+          "fpsMean": 57.3,
+          "p50ms": 17.4,
+          "p95ms": 18.1,
+          "droppedOver50ms": 0,
+          "longtasks": 0,
+          "longtaskMs": 0,
+          "heapKiB": 7514,
+          "canvases": 1
+        }
+      },
+      "consoleErrors": [],
+      "reducedMotion": {
+        "frames": 172,
+        "fpsMean": 57.3,
+        "p50ms": 17.4,
+        "p95ms": 18,
+        "droppedOver50ms": 0,
+        "longtasks": 0,
+        "longtaskMs": 0,
+        "heapKiB": 7649,
+        "canvases": 1,
+        "matchMediaReduce": true
+      }
+    }
+  },
+  "commandNote": "command field corrected after the run: harness 3ebf1c4 mis-redacted the URL-path value of --pages; measurement fields untouched"
+}
