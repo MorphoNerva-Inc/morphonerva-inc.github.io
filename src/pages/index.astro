@@ -11,6 +11,12 @@ import ActivityComparison from '../components/ActivityComparison.tsx';
   includeOrgSchema={true}
 >
   <HeroWavefront client:load base="" />
+  <noscript>
+    <figure class="hero-photo-fallback">
+      <img src="/assets/images/wind-farm-power-county.jpg" alt="Aerial view of the Power County wind farm in Idaho" width="1200" height="843" />
+      <figcaption>Wind infrastructure as an example of remote monitoring context. Photo: U.S. Department of Energy, public domain; <a href="https://commons.wikimedia.org/wiki/File:Power_County_Wind_Farm_002.jpg">source and image credits</a>.</figcaption>
+    </figure>
+  </noscript>
   <p class="container figure-caption">Illustration: synthetic event-driven activity. Not measured data. In development: checked in simulation, FPGA prototype next.</p>
 
   <section class="section">
