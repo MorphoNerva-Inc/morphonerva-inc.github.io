@@ -1,9 +1,10 @@
 # Laptop performance: reproduce, measure, fix (summary)
 
-**Evidence tier: MEASURED (lab).** Lab numbers from one desktop machine in headless Chromium,
-compared before and after on the same machine. They are not laptop display numbers and are not
-universal claims. The raw per-run receipts (run JSON, screenshots, DevTools traces) are kept in
-the company's private evidence record, not in this public repository.
+**Evidence tier: MEASURED (lab), qualitative.** Lab observations from one desktop machine in
+headless Chromium, compared before and after on the same machine. They are not laptop display
+results and are not universal claims. This public summary carries no individual runs or
+per-configuration measurements; those, and the raw receipts (run JSON, screenshots, DevTools
+traces), are kept in the company's private evidence record.
 
 ## Abstract
 
@@ -24,28 +25,19 @@ defects that plausibly explain laptop-class lag on weaker GPUs; those are listed
   WebGL. Only the GPU class is recorded, never a hardware model string.
 - Contract tests: `node --test tools/perf/gpuBudget.test.mjs`.
 
-## Results (MEASURED, lab)
+## Results (headline claims)
 
-| Page | Metric | v3.1 | v3.2 lifecycle fixes |
-|---|---|---|---|
-| `/` | Warm fps / p95 frame time | 57.4 / 18 ms | 57.4 / 18 ms |
-| `/` | DPR 2, 6x CPU throttle: fps / p95 | 57.4 / 18.2 ms | 57.4 / 18.1 ms |
-| `/technology/` | Warm fps / p95 frame time | 57.3 / 18.1 ms | 57.3 / 18.1 ms |
-| `/platform/` | Warm fps / p95 frame time | 57.3 / 18.1 ms | 57.4 / 18 ms |
-| All three | Long tasks at 4x throttle | 0 | 0 |
-| All three | WebGL contexts lost after 20 theme toggles and 12 resizes | 0 | 0 |
+Each claim below is qualitative. Individual runs, per-configuration measurements and the numbers
+behind these claims are kept in the company's private evidence record, together with the command,
+build SHA and receipts for each run.
 
-How to read it:
-
-- **Frame time** stays near 57 fps / 18 ms p95 at every DPR and throttle tier for both builds. The
-  lab machine is vsync-bound at this scene cost, so the laptop lag is not reproduced here. Not
-  reproducible on one machine does not mean absent on a different GPU.
-- **Leaks:** theme toggles and resizes create no new WebGL contexts and lose none; JS heap after
-  garbage collection moves by noise only.
-- **Platform page:** replacing the v3.1 3D scene with 2D figures cut main-thread busy time in a
-  5 s window from about 25 % to about 7 % (static figure) and 13 % (animated figure), median of
-  three runs at 4x CPU throttle with software WebGL (Playwright harness in `src/components/platform/perf/`). MEASURED (lab); the "before" value varied between 14 % and 25 %
-  across sessions.
+| Claim | Evidence label |
+|---|---|
+| On the lab machine, neither the v3.1 build nor the v3.2 lifecycle changes showed steady-state jank on Home, Technology or Platform, across the device-pixel-ratio and CPU-throttle sweep. The lifecycle changes are correctness fixes, not a measured speed-up. | MEASURED (lab) |
+| Repeated theme toggles and window resizes created no new WebGL contexts and lost none, on either build. | MEASURED (lab) |
+| Replacing the v3.1 Platform 3D scene with 2D figures reduced main-thread busy time on that page. | MEASURED (lab) |
+| The laptop lag visitors reported was not reproduced on the lab machine. That does not show it is absent on other GPUs. | MEASURED (lab) |
+| The six defects below plausibly explain laptop-class lag and odd movement on weaker GPUs. | HYPOTHESIS (not measured on a laptop) |
 
 ## Defects the lab did reproduce
 
