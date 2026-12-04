@@ -223,8 +223,8 @@ const INSTR = `(() => {
 })()`;
 
 const IXN_FN = (clicks) => `(() => new Promise((resolve) => {
-  window.__ixn = []; window.__ixnPO?.disconnect();
-  try { window.__ixnPO = new PerformanceObserver((l) => { for (const e of l.getEntries()) if (e.interactionId) window.__ixn.push(e.duration); })
+  window.__ixnMap = new Map(); window.__ixnPO?.disconnect();
+  try { window.__ixnPO = new PerformanceObserver((l) => { for (const e of l.getEntries()) if (e.interactionId) window.__ixnMap.set(e.interactionId, Math.max(e.duration, window.__ixnMap.get(e.interactionId) ?? 0)); })
     .observe({ type: 'event', durationThreshold: 16, buffered: false }); } catch (e) { resolve({ unsupported: String(e).slice(0, 80) }); return; }
   const r = document.getElementById('theme-toggle')?.getBoundingClientRect();
   resolve(r ? { x: r.x + r.width / 2, y: r.y + r.height / 2 } : { missing: true });
@@ -254,7 +254,6 @@ function summarizeTrace(events) {
   const tasks = events.filter((e) => e.ph === 'X' && e.name === 'RunTask' && e.dur);
   const ms = (e) => e.dur / 1000;
   const gpuTasks = events.filter((e) => e.ph === 'X' && /^GPUTask$/.test(e.name) && e.dur);
-  const frames = events.filter((e) => e.name === 'DrawFrame' || e.name === 'BeginFrame').length;
   return {
     totalEvents: events.length,
     runTasks: tasks.length, runTaskMs: +tasks.reduce((a, e) => a + ms(e), 0).toFixed(1),
@@ -262,7 +261,6 @@ function summarizeTrace(events) {
     maxRunTaskMs: +Math.max(0, ...tasks.map(ms)).toFixed(1),
     gpuTasks: gpuTasks.length, gpuTaskMs: +gpuTasks.reduce((a, e) => a + ms(e), 0).toFixed(1),
     functionCalls: events.filter((e) => e.name === 'FunctionCall').length,
-    frameEvents: frames,
   };
 }
 
@@ -350,7 +348,7 @@ async function probePage(cdp, origin, u, page, slug, writeTrace) {
       await sleep(350);
     }
     await sleep(500);
-    const d = await evaluate(cdp, S, 'window.__ixn');
+    const d = await evaluate(cdp, S, '[...window.__ixnMap.values()]');
     out.interaction[`cpu${rateX}x`] = { interactions: d.length, medianMs: pctl(d, 0.5), p98Ms: pctl(d, 0.98), maxMs: d.length ? +Math.max(...d).toFixed(1) : null,
       note: 'Event Timing interaction duration (input->next paint, 8 ms granularity)' };
   }
