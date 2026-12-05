@@ -4,18 +4,18 @@ This note is for people maintaining the site. The public credits register is [`S
 
 ## Photographs per page
 
-Target: at least two real photographs on every page. Home shows its first photograph under the hero only when JavaScript is off or reduced motion is on (`HeroPhotoFallback`), so it counts the two in its image slot.
+Target: at least two real photographs on every page, and no photograph on more than one page (v3.3; `docs` and `404` reuse one each). Photographs sit between the interactive figures (photo, figure, photo), never as a block above the footer; `PhotoRow` has `inset` (single photo between figures) and `priority` (first photo near the top loads eagerly). Home shows its first photograph under the hero only when JavaScript is off or reduced motion is on (`HeroPhotoFallback`), so it counts the two in its image slot.
 
 | Page | Photographs (slug) | Count |
 |---|---|---|
 | Home | `wind-farm-seymour`, `noaa-buoy-service`, `mass-spectrometer-lab` | 3 |
 | Technology | `event-camera-comparison`, `prophesee-event-camera-kit`, `die-shot-hd61700`, `transistor-die-bond-wires` | 4 |
-| Platform | `fpga-board-redpitaya`, `oscilloscope-probes-pcb`, `die-shot-hd61700-cells` | 3 |
+| Platform | `nist-bicep-readout-chip`, `oscilloscope-probes-pcb`, `die-shot-hd61700-cells` | 3 |
 | Research | `spinnaker-machine`, `neuromorphic-nanowire-network`, `cerebellum-silver-stain`, `darpa-synapse-board`, `cortical-neuron-microscopy`, `cajal-purkinje-cell` | 6 |
-| Roadmap | `silicon-wafer-12in`, `transistor-die-bond-wires`, `fpga-board-redpitaya` | 3 |
+| Roadmap | `fpga-board-redpitaya`, `nist-mems-packaged-chips`, `silicon-wafer-12in` | 3 |
 | Collaborate (applications) | `nasa-engineers-lab`, `pipeline-inspection-robot`, `robot-arm-factory`, `weather-station-alpine` | 4 |
 | About | `flight-detector-goddard`, `electronics-workbench` | 2 |
-| Contact | `mars-curiosity-remote-sensing`, `weather-station-alpine`, `seismometer-lab` | 3 |
+| Contact | `mars-curiosity-remote-sensing`, `seismometer-lab`, `streamgage-tohickon-creek` | 3 |
 | Docs (`/docs/`) | `electronics-workbench` | 1 |
 | 404 page (`/404.html`) | `wind-farm-seymour` (480 px slot) | 1 |
 
@@ -28,8 +28,8 @@ Target: at least two real photographs on every page. Home shows its first photog
 | CC BY-SA 2.0 | 1 |
 | CC BY-SA 3.0 | 1 |
 | CC BY-SA 4.0 | 9 |
-| CC0 | 5 |
-| Public domain | 6 |
+| CC0 | 6 |
+| Public domain | 8 |
 
 ## Rules
 
@@ -98,6 +98,20 @@ Rules applied:
 | `silicon-wafer-12in` | CC BY-SA 3.0 | None | Wafer only | Cleared; ShareAlike applies |
 | `electronics-workbench` | CC BY-SA 2.0 (Flickr, bot-reviewed) | None | Bench only | Cleared; ShareAlike applies |
 
+### Additions (2026-12-05, v3.3)
+
+Three photographs were added so that no page repeats another page's photograph. Same three checks as above; the embedded fields were read from the downloaded source file.
+
+| Slug | Licence (Commons) | Embedded notice | Shipped crop | Result |
+|---|---|---|---|---|
+| `nist-bicep-readout-chip` | Public domain (NIST, 17 U.S.C. 105) | None (software tag only) | Chip only; no people, no marks | Cleared (new); credited as a U.S. government work, no NIST endorsement implied |
+| `nist-mems-packaged-chips` | Public domain (NIST, 17 U.S.C. 105) | None | Two packaged chips and a door key for scale; no people | Cleared (new); credited as a U.S. government work, no NIST endorsement implied |
+| `streamgage-tohickon-creek` | CC0, own work | None | Gage house and creek; no people, no agency mark in the crop | Cleared (new) |
+
+Rejected on 2026-12-05 (recorded in `considered_not_used` in the manifest): a USGS streamgage photograph whose source file embeds "Photo Use By Permission Only" and an individual photographer's name, contradicting its public-domain tag; an opened IC package with no recorded author or source; a vendor FPGA product photograph whose uploader's right to dedicate it is not established; and a remote seismic station where a named technician is the subject.
+
+`tools/photos/check_licences.py` now also recognises the "This image is in the public domain" wording that NIST and other U.S. agency pages use.
+
 ## Source-quoted licence checklist (2026-12-04)
 
 Each row quotes the licence sentence shown on the photograph's Wikimedia Commons file page, at the page revision linked. `tools/photos/check_licences.py` renders each page, extracts those sentences, and checks that the licence shipped in `src/data/photos.json` matches the page's machine-readable licence. Its output is committed as `tools/photos/licence_check.json`. Re-run it before any release that changes photographs:
@@ -106,7 +120,7 @@ Each row quotes the licence sentence shown on the photograph's Wikimedia Commons
 python tools/photos/check_licences.py
 ```
 
-The script exits non-zero if a page has no licence sentence or the shipped licence differs. On 2026-12-04 it passed for all 25 photographs.
+The script exits non-zero if a page has no licence sentence or the shipped licence differs. On 2026-12-04 it passed for all 25 photographs; on 2026-12-05 it passed for all 28.
 
 | # | Slug | Source page (revision) | Licence line quoted from the source page | Shipped licence | Match |
 |---|---|---|---|---|---|
@@ -135,6 +149,9 @@ The script exits non-zero if a page has no licence sentence or the shipped licen
 | 23 | `weather-station-alpine` | [971372842](https://commons.wikimedia.org/w/index.php?oldid=971372842) | “This file is licensed under the Creative Commons Attribution-Share Alike 4.0 International license.” | CC BY-SA 4.0 | Yes |
 | 24 | `electronics-workbench` | [1298482340](https://commons.wikimedia.org/w/index.php?oldid=1298482340) | “This file is licensed under the Creative Commons Attribution-Share Alike 2.0 Generic license.” “This image, originally posted to Flickr, was reviewed on August 5, 2011 by the administrator or reviewer File Upload Bot (Magnus Manske), who confirmed that it was available on Flickr under the stated license on that date.” | CC BY-SA 2.0 | Yes |
 | 25 | `seismometer-lab` | [1252489707](https://commons.wikimedia.org/w/index.php?oldid=1252489707) | “This file is licensed under the Creative Commons Attribution-Share Alike 4.0 International license.” | CC BY-SA 4.0 | Yes |
+| 26 | `nist-mems-packaged-chips` | [1139132091](https://commons.wikimedia.org/w/index.php?oldid=1139132091) | “This image is in the public domain in the United States because it is a work of the United States Federal Government, specifically an employee of the National Institute of Standards and Technology, under the terms of Title 17, Chapter 1, Section 105 of the US Code.” | Public domain | Yes |
+| 27 | `nist-bicep-readout-chip` | [808194365](https://commons.wikimedia.org/w/index.php?oldid=808194365) | “This image is in the public domain in the United States because it is a work of the United States Federal Government, specifically an employee of the National Institute of Standards and Technology, under the terms of Title 17, Chapter 1, Section 105 of the US Code.” | Public domain | Yes |
+| 28 | `streamgage-tohickon-creek` | [1270398284](https://commons.wikimedia.org/w/index.php?oldid=1270398284) | “This file is made available under the Creative Commons CC0 1.0 Universal Public Domain Dedication.” “The person who associated a work with this deed has dedicated the work to the public domain by waiving all of their rights to the work worldwide under copyright law, including all related and neighboring rights, to the extent allowed by law.” | CC0 | Yes |
 
 Notes on the rows:
 - U.S. government works: rows 4 and 9 (NASA) cite NASA's media guidelines and state that no NASA affiliation or endorsement is implied; row 10 (NASA/JPL) cites the JPL image use policy; rows 2 and 11 are credited as U.S. government works.

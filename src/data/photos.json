@@ -616,13 +616,13 @@
   "graded": false,
   "status": "new"
  },
- "usgs-streamgage-forest": {
-  "alt": "A small instrument hut on a concrete weir across a forest stream, surrounded by green trees.",
-  "caption": "A U.S. Geological Survey streamgage in a national forest. Gauges like this report river levels around the clock from places with no staff and little power.",
-  "credit": "U.S. Geological Survey",
-  "licence": "Public domain",
-  "licenceUrl": "",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:USGS_Streamgage_(15358867302).jpg",
+ "streamgage-tohickon-creek": {
+  "alt": "A square concrete gage house at the edge of a creek, among autumn trees, with the water reflecting the sky.",
+  "caption": "A river streamgage on a Pennsylvania creek. Gauges like this report water levels around the clock from places with no staff and little power.",
+  "credit": "QuincyMorgan",
+  "licence": "CC0",
+  "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:USGS_gage_at_Tohickon_Creek_near_Pipersville_09.jpg",
   "pages": [
    "contact"
   ],
@@ -631,7 +631,7 @@
    960,
    1600
   ],
-  "fallback": "usgs-streamgage-forest-960.jpg",
+  "fallback": "streamgage-tohickon-creek-960.jpg",
   "aspect": [
    3840,
    2560

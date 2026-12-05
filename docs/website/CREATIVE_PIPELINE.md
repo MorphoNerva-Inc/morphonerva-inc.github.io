@@ -28,3 +28,5 @@ Run `astro build`, then a Playwright script that opens the route, scrolls the is
 
 ## Labelling rules
 Renders and generated meshes are "illustrations", never "MorphoNerva product photos". Synthetic signals are labelled synthetic. No HPC imagery while the disclosure hold applies.
+
+See `docs/website/QA_MATRIX.md` for the performance budgets, browser matrix and the scripts in `tools/perf/` that re-run them.

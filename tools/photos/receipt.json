@@ -392,19 +392,19 @@
    "nist-bicep-readout-chip-960.jpg": "80180b937c6785cd487b79b9ccd12c59f7f1be2922d085b45ace7400282aabf3"
   }
  },
- "usgs-streamgage-forest": {
-  "commons_title": "File:USGS Streamgage (15358867302).jpg",
-  "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/USGS_Streamgage_%2815358867302%29.jpg/3840px-USGS_Streamgage_%2815358867302%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-  "source_sha256": "0ab81a1c1d5faceed8134dc7d9cf5c1341b585444c644a00f10827078f6d7685",
+ "streamgage-tohickon-creek": {
+  "commons_title": "File:USGS gage at Tohickon Creek near Pipersville 09.jpg",
+  "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/USGS_gage_at_Tohickon_Creek_near_Pipersville_09.jpg/3840px-USGS_gage_at_Tohickon_Creek_near_Pipersville_09.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "source_sha256": "a5f173648a2690edf2314feb17666f89d8e1aa79509532539bd846dc1f36f599",
   "retrieved": "2026-12-05",
   "outputs": {
-   "usgs-streamgage-forest-480.webp": "f4c1bae3c72324201987fa37230b339e003d73a8cfc57a8b831f355cc3202837",
-   "usgs-streamgage-forest-480.avif": "dc7091f0ba530d11acb2903f5c38d2d90b2d9100a6f7914990842d1b0a3ca6da",
-   "usgs-streamgage-forest-960.webp": "f0cda8233c083f15e644ec7b71cf262dae36340d8b72265d615f64f356ad0778",
-   "usgs-streamgage-forest-960.avif": "dc5fd2e8716fedf029b0c19fcf9b2ae63dfb89e98b16710443395f4a63aedb9f",
-   "usgs-streamgage-forest-1600.webp": "71ccb86c20ff7532724363eb3e2dd524bb61bac5ad6abaf17d5c511c72732acc",
-   "usgs-streamgage-forest-1600.avif": "3ed8d8959441866efa8de14cb6d8f774b38e248567387872f8fa996997679f5f",
-   "usgs-streamgage-forest-960.jpg": "c9016d2179146a3c32c74961f59635f1f0264e60f4e39685e3a2e54ca9d9f92f"
+   "streamgage-tohickon-creek-480.webp": "a8bd554733b29918aaa75b9631ebf59251be02081ad417fc876dfb9e0b8cd05b",
+   "streamgage-tohickon-creek-480.avif": "e349e7334acaf3bab046e938091187865c83083adf8f6b636f087acb0ad86a0d",
+   "streamgage-tohickon-creek-960.webp": "77df646adc006c841acd3c9480b7b1823d3ad88f7d816e11128d416f60a8572a",
+   "streamgage-tohickon-creek-960.avif": "4a4ad3583cee666f5b308e0a7c0f7750fb1d3d3b03ad4ec7d10742e9eaa0eb5c",
+   "streamgage-tohickon-creek-1600.webp": "7169b1c291c8f93475a5aa3208b5878f8a4fa2e954b4425022355df42507c0b4",
+   "streamgage-tohickon-creek-1600.avif": "d49180ec037ad5d974c5af8f7e54faa598775b291e6556ce0a17be0f293eef2b",
+   "streamgage-tohickon-creek-960.jpg": "ed0639d8554999d55a3f8bd68a8d79a71546720e09d42a7a2d97a98e8781a1a0"
   }
  }
 }

@@ -434,6 +434,7 @@
     0.62
    ],
    "grade": false,
+   "licence_note": "U.S. government work; no NIST affiliation or endorsement implied",
    "alt": "Two small chips mounted in open ceramic packages with fine bond wires, on a breadboard beside a door key for scale.",
    "caption": "Two NIST reference chips in open ceramic packages, with a key for scale. Packaging is the step between a finished die and a board, the late end of any silicon roadmap."
   },
@@ -450,25 +451,25 @@
     0.5
    ],
    "grade": false,
+   "licence_note": "U.S. government work; no NIST affiliation or endorsement implied",
    "alt": "A long, narrow chip with rows of circuit structures, lying on a grey woven background.",
    "caption": "A NIST readout chip of the kind built into the BICEP2 telescope camera: custom silicon that gathers signals from many detectors into one time stream. A toolchain has to bridge from a model to circuits like this."
   },
   {
-   "slug": "usgs-streamgage-forest",
-   "commons": "File:USGS Streamgage (15358867302).jpg",
+   "slug": "streamgage-tohickon-creek",
+   "commons": "File:USGS gage at Tohickon Creek near Pipersville 09.jpg",
    "status": "new",
    "pages": [
     "contact"
    ],
    "aspect": "3:2",
    "focus": [
-    0.35,
-    0.55
+    0.45,
+    0.5
    ],
    "grade": true,
-   "credit": "U.S. Geological Survey",
-   "alt": "A small instrument hut on a concrete weir across a forest stream, surrounded by green trees.",
-   "caption": "A U.S. Geological Survey streamgage in a national forest. Gauges like this report river levels around the clock from places with no staff and little power."
+   "alt": "A square concrete gage house at the edge of a creek, among autumn trees, with the water reflecting the sky.",
+   "caption": "A river streamgage on a Pennsylvania creek. Gauges like this report water levels around the clock from places with no staff and little power."
   }
  ],
  "considered_not_used": [
@@ -515,6 +516,22 @@
   {
    "slug": "fpga-board-nasa",
    "reason": "Removed in v3.2 release gate: the Commons page tags it as a NASA work, but NASA's own image record credits the photographer as \"NASA/Firefly Aerospace\", a private company, so \"solely created by NASA\" is not established. Replaced by a CC BY-SA 4.0 own-work photograph of an FPGA development board."
+  },
+  {
+   "slug": "usgs-streamgage-forest",
+   "reason": "Candidate rejected (2026-12-05): the Commons page tags it as a USGS work, but the source file's embedded copyright notice reads \"Photo Use By Permission Only\" and names an individual photographer, so the public-domain tag is not reliable."
+  },
+  {
+   "slug": "ic-package-opened",
+   "reason": "Candidate rejected (2026-12-05): public-domain tag with no recorded author or source."
+  },
+  {
+   "slug": "fpga-module-cyc5000",
+   "reason": "Candidate rejected (2026-12-05): CC0 tag on a vendor product photograph whose credit points to the vendor's shop; the uploader's right to dedicate it is not established."
+  },
+  {
+   "slug": "usgs-remote-seismic-station",
+   "reason": "Candidate rejected (2026-12-05): a named technician is the subject."
   }
  ]
 }

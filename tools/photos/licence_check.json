@@ -359,18 +359,18 @@
    "shipped_credit": "National Institute of Standards and Technology",
    "licence_matches": true
   },
-  "usgs-streamgage-forest": {
-   "commons": "File:USGS Streamgage (15358867302).jpg",
-   "revision": 1125787409,
-   "permalink": "https://commons.wikimedia.org/w/index.php?oldid=1125787409",
+  "streamgage-tohickon-creek": {
+   "commons": "File:USGS gage at Tohickon Creek near Pipersville 09.jpg",
+   "revision": 1270398284,
+   "permalink": "https://commons.wikimedia.org/w/index.php?oldid=1270398284",
    "licence_lines": [
-    "This file is licensed under the Creative Commons Attribution 2.0 Generic license.",
-    "This image is in the public domain in the United States because it only contains materials that originally came from the United States Geological Survey, an agency of the United States Department of the Interior."
+    "This file is made available under the Creative Commons CC0 1.0 Universal Public Domain Dedication.",
+    "The person who associated a work with this deed has dedicated the work to the public domain by waiving all of their rights to the work worldwide under copyright law, including all related and neighboring rights, to the extent allowed by law."
    ],
-   "source_licence": "Public domain",
-   "source_artist": "U.S. Geological Survey from Reston, VA, USA",
-   "shipped_licence": "Public domain",
-   "shipped_credit": "U.S. Geological Survey",
+   "source_licence": "CC0",
+   "source_artist": "QuincyMorgan",
+   "shipped_licence": "CC0",
+   "shipped_credit": "QuincyMorgan",
    "licence_matches": true
   }
  }
