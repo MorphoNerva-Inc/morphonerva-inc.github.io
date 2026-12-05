@@ -1,6 +1,11 @@
 ---
 import '../styles/global.css';
 import MotionProvider from '../components/MotionProvider.tsx';
+// Fonts used above the fold, preloaded so a late font swap does not reflow captions and shift the page (CLS).
+import fontBody from '@fontsource/inter/files/inter-latin-400-normal.woff2?url';
+import fontDisplay from '@fontsource/newsreader/files/newsreader-latin-500-normal.woff2?url';
+import fontMono400 from '@fontsource/jetbrains-mono/files/jetbrains-mono-latin-400-normal.woff2?url';
+import fontMono500 from '@fontsource/jetbrains-mono/files/jetbrains-mono-latin-500-normal.woff2?url';
 
 interface Props {
   title: string;
@@ -59,6 +64,7 @@ const navItems = [
   <title>{title}</title>
   <meta name="description" content={description} />
   <link rel="canonical" href={canonical} />
+  {[fontBody, fontDisplay, fontMono400, fontMono500].map((href) => <link rel="preload" as="font" type="font/woff2" href={href} crossorigin />)}
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="MorphoNerva" />
   <meta property="og:title" content={title} />
