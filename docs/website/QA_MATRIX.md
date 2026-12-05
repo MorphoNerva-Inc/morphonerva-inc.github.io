@@ -93,6 +93,47 @@ Across all 96 runs:
 | webkit /collaborate/ | 3 of 3: AmbientFieldScene 30.6, GestureFigure 17.8, RobotFigure 17.1 |
 | webkit /about/ | 1 of 1: AmbientFieldScene 22.3 |
 
+### Accessibility (axe-core 4.10.3, WCAG 2.0/2.1 A and AA)
+
+Every route at desktop and phone size, light and dark (32 runs), after a full scroll so every island has hydrated. Receipts: `receipts/axe-head-6c8bf08.json`.
+
+- **Before this pass (`bab9348`), four rules failed:**
+  - Platform: reference links were distinguished from body text by colour alone, at 1.14:1 (`link-in-text-block`).
+  - Platform and Collaborate (phone): plots that scroll sideways were not reachable by keyboard (`scrollable-region-focusable`).
+  - Technology (dark): one legend element had 2.96:1 contrast (`color-contrast`).
+- **Fixed in `aab4e3c`:** Platform prose and reference links are underlined, and the scrollable plots are focusable, named regions.
+- **Now:** 0 violations on every route except one `color-contrast` item on Technology in dark theme (`div:nth-child(2) > i`, accent `#3a6ea5` on `#1f232b`). It is in a Technology scene file, so it is left to the scene track.
+
+### Lighthouse 12.8.2 (mobile, default simulated throttling)
+
+Evidence: MEASURED (lab), one run per route on `6c8bf08`, using Playwright's Chromium build. Receipts: `receipts/lighthouse-head-6c8bf08.json`.
+
+| Route | Performance | Accessibility | Best practices | SEO | LCP ms | TBT ms | CLS | FCP ms |
+|---|---|---|---|---|---|---|---|---|
+| `/` | 58 | 97 | 100 | 69 | 3339 | 2456 | 0.039 | 2814 |
+| `/technology/` | 54 | 96 | 100 | 69 | 4590 | 1130 | 0.0 | 3322 |
+| `/platform/` | 88 | 100 | 100 | 69 | 3310 | 4 | 0.008 | 2741 |
+| `/research/` | 87 | 100 | 100 | 69 | 3430 | 0 | 0.044 | 2670 |
+| `/roadmap/` | 88 | 99 | 100 | 69 | 3345 | 0 | 0.042 | 2602 |
+| `/collaborate/` | 65 | 100 | 100 | 69 | 3699 | 960 | 0.0 | 2431 |
+| `/about/` | 64 | 100 | 100 | 69 | 3095 | 1784 | 0.0 | 2252 |
+| `/contact/` | 63 | 100 | 100 | 69 | 3366 | 1474 | 0.0 | 2340 |
+
+How to read this table:
+- **SEO is 69 on every route by design.** The `noindex` / `Disallow` hold fails Lighthouse's `is-crawlable` audit, and the hold stays until the founder decides on indexing.
+- **Lighthouse LCP (3.1–4.6 s) is worse than the LCP in the budget table above (under 1.8 s).** Lighthouse simulates a slower device and network from one unthrottled load (Lantern), while the budget table throttles a real load. Both are lab numbers. On the Lighthouse model, every route misses the 2.5 s LCP target.
+- **First paint waits on render-blocking CSS:** first contentful paint is 2.3–3.3 s. That points to a site-wide CSS-splitting task, outside any one route.
+- **Total Blocking Time is open on four routes:** About, Contact and Collaborate at 1.0–1.8 s, and Home at 2.5 s.
+  - On About, blocking the ambient-field island's script removed it completely: TBT went from 1,616 to 0 ms and the performance score from 65 to 91.
+  - The cause is not yet isolated. I made two changes: the shader compile no longer blocks, and the field is skipped on software WebGL (`6c8bf08`, frames still pixel-identical on a hardware GPU). Neither changed Lighthouse TBT.
+  - In Playwright with the same 4x throttle, the longest tasks on About are about 0.2 s, and creating the WebGL context costs about 20 ms. So the cost is somewhere in that island's hydration under Lighthouse's Chrome configuration, and it still needs a trace.
+
+### Research figures (directive 5.5)
+
+Decision (2026-12-05): Research stays unchanged in v3.3.
+- **Why:** the MORP-46 deliverable and J-series result figures live only in the private engineering repository. None has been published in a public document, and the public org profile carries only conceptual and synthetic diagrams. So no result figure is already public-safe.
+- **What it would take:** releasing any of them is a new disclosure, so it needs Shield's decision first. It is not a restyle task.
+
 ### Fixes made by this track
 
 | Finding | Evidence | Fix | Commit |
@@ -112,7 +153,7 @@ Across all 96 runs:
 - **No real laptop or phone was used.** The phone profile is emulation with CPU and network throttling, and WebGL ran on a workstation GPU. The founder's "stuck scenes" laptop report is therefore not yet reproduced on matching hardware.
 - **The forced-dark fix is unverified in emulation.** It uses the opt-out Chrome documents: `color-scheme: only light` on the light theme, with dark declared for the dark theme. Headless Chromium's force-dark switch ignores page declarations, so it can't show the fix. It needs a check on a real Android phone with automatic dark mode on.
 - **Most numbers come from one run per route.** The exception is the Technology LCP repeats.
-- **Not yet done:** accessibility (axe) and Lighthouse runs.
+- **Not yet done:** a Lighthouse run with a real device or devtools throttling, and a trace of the ambient-island TBT.
 - **Firefox and WebKit results are functional only** (errors, hydration, painting), with no timing.
 
 ## How to re-run
@@ -125,11 +166,13 @@ python -m playwright install firefox webkit   # once
 python tools/perf/browser_matrix.py http://localhost:4391/ <out>.json
 python tools/perf/canvas_painted.py http://localhost:4391/ <out>.json
 python tools/perf/lcp_element.py http://localhost:4391/ technology/
+npm i --no-save axe-core@4.10.3 && python tools/perf/axe_routes.py http://localhost:4391/ <out>.json
+python tools/perf/lighthouse_routes.py http://localhost:4391/ <chromium-path> <out>.json
 python tools/perf/qa_tables.py docs/website/qa/receipts <base-sha> <head-sha>
 python tools/perf/qa_figure.py docs/website/qa/receipts <base-sha> <head-sha> docs/website/qa/figures/perf-budgets-v3.3
 ```
 
-**Tools added for this track:** Playwright's Firefox 155 and WebKit 26.6 browser builds (Apache-2.0). They are test-only, installed into the local Playwright cache and not shipped. Nothing was added to the site's dependencies.
+**Tools added for this track:** Playwright's Firefox 155 and WebKit 26.6 browser builds (Apache-2.0), axe-core 4.10.3 (MPL-2.0, installed with `--no-save`) and Lighthouse 12.8.2 (Apache-2.0, run with `npx`). All are test-only and not shipped. Nothing was added to the site's dependencies.
 
 ## References
 
