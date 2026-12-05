@@ -130,6 +130,9 @@ import HeroPhotoFallback from '../components/HeroPhotoFallback.astro';
     </div>
   </section>
 
+  {/* Image slot: photographs alternate with the interactive figures; see tools/photos/manifest.json. */}
+  <PhotoRow slugs={['noaa-buoy-service', 'mass-spectrometer-lab']} label="Photographs: where always-on sensing happens" />
+
   <section class="section">
     <div class="container">
       <div class="eyebrow">Applications</div>
@@ -155,6 +158,4 @@ import HeroPhotoFallback from '../components/HeroPhotoFallback.astro';
   [data-theme="light"] .photo-card img.rd-light{display:block}
 </style>
 
-  {/* Image slot (imagery track): credited photographs; see tools/photos/manifest.json. */}
-  <PhotoRow slugs={['noaa-buoy-service', 'mass-spectrometer-lab']} label="Photographs: where always-on sensing happens" />
 </BaseLayout>

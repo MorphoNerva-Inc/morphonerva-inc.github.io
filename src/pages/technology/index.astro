@@ -50,6 +50,9 @@ import { TimelineFigure, MembraneFigure, OperatorConcepts } from '../../componen
     </div>
   </section>
 
+  {/* Image slot: photographs alternate with the interactive figures; see tools/photos/manifest.json. */}
+  <PhotoRow slugs={['prophesee-event-camera-kit']} inset label="Photograph: an event camera" />
+
   <section class="section">
     <div class="container">
       <div>
@@ -71,6 +74,8 @@ import { TimelineFigure, MembraneFigure, OperatorConcepts } from '../../componen
       <HardwareZoom client:visible />
     </div>
   </section>
+
+  <PhotoRow slugs={['transistor-die-bond-wires', 'die-shot-hd61700']} label="Photographs: package and die" />
 
   <section class="section">
     <div class="container">
@@ -96,6 +101,4 @@ import { TimelineFigure, MembraneFigure, OperatorConcepts } from '../../componen
     </div>
   </section>
 
-  {/* Image slot (imagery track): credited photographs; see tools/photos/manifest.json. */}
-  <PhotoRow slugs={['prophesee-event-camera-kit', 'transistor-die-bond-wires', 'die-shot-hd61700']} label="Photographs: sensor, package and die" />
 </BaseLayout>
