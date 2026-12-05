@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import HeroWavefront from '../components/heroes/HeroWavefront.tsx';
 import SpikeTraceFigure from '../components/figures/SpikeTraceFigure.tsx';
 import ActivityComparison from '../components/ActivityComparison.tsx';
+import ChipJourney from '../components/scenes/ChipJourney.tsx';
 import ApplicationScenes from '../components/scenes/ApplicationScenes.tsx';
 import PhotoRow from '../components/PhotoRow.astro';
 import HeroPhotoFallback from '../components/HeroPhotoFallback.astro';
@@ -117,6 +118,15 @@ import HeroPhotoFallback from '../components/HeroPhotoFallback.astro';
       <p class="figure-caption">
         Each step is a different kind of evidence. We'll publish performance numbers only after we've measured them on our own hardware. <a href="roadmap/index.html" style="text-decoration:underline;">See the roadmap</a>.
       </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="eyebrow">Context</div>
+      <h2 style="font-size: clamp(1.7rem, 3vw, 2.3rem); margin-bottom: 0.6rem;">From wafer to board</h2>
+      <p class="prose">Where a processing core physically lives: on a die, inside a package, on a board. Step through, or start the guided tour.</p>
+      <ChipJourney client:visible />
     </div>
   </section>
 
