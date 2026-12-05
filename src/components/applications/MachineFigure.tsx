@@ -87,7 +87,7 @@ export default function MachineFigure() {
         </>
       }
     >
-      <div className="ap-scroll">
+      <div className="ap-scroll" tabIndex={0} role="region" aria-label="Plot (scrolls sideways on narrow screens)">
         <svg
           viewBox={`0 0 ${VB_W} ${VB_H}`}
           className="ap-svg"

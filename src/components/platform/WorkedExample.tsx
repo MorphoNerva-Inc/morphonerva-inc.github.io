@@ -376,7 +376,8 @@ function StepBlock({ run, i, t, headingLevel = 'h3' }: { run: ExampleRun; i: num
         <span className="pf-detail-step" style={{ background: LANE_COLOR[b.lane] }}>{String(i + 1).padStart(2, '0')}</span>
         {b.name}: {s.title}
       </H>
-      <div className="pf-step-plot">
+      {/* Focusable so keyboard users can scroll the plot sideways on narrow screens. */}
+      <div className="pf-step-plot" tabIndex={0} role="region" aria-label={`${b.name}: ${s.title}, plot`}>
         {plot}
         {showCurtain && (
           // Compositor-only playback: transforms, no SVG repaint per frame.
