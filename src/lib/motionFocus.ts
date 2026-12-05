@@ -2,26 +2,30 @@ import { useEffect, useState } from 'react';
 
 /*
  * Motion rule: one thing moves per screen.
- * Every animated island registers here; only the island with the largest
- * visible share of the viewport is allowed to animate. Others hold their
- * current frame until they become the focus. Hidden tabs pause everything.
+ * Every animated island registers here; only the (at most two) islands that
+ * are mostly on screen animate. Others hold their current frame. Hidden tabs pause everything.
  */
 
 type Entry = { ratio: number; set: (focused: boolean) => void };
 
 const entries = new Map<Element, Entry>();
-let focus: Element | null = null;
+const focused = new Set<Element>();
+/** Max islands animating at once (desktop viewports can show two figures). */
+const MAX_FOCUS = 2;
+/** An island counts as "on screen" once this share of its own height is visible. */
+const MIN_OWN_SHARE = 0.4;
 
-function visibleShare(el: Element): number {
+function shares(el: Element): { vp: number; own: number } {
   const r = el.getBoundingClientRect();
   const vh = window.innerHeight || 1;
   const shown = Math.min(r.bottom, vh) - Math.max(r.top, 0);
-  return shown > 0 ? shown / vh : 0;
+  if (shown <= 0) return { vp: 0, own: 0 };
+  return { vp: shown / vh, own: r.height > 0 ? shown / r.height : 0 };
 }
 
-/** Lab/CI hook: how many islands are registered and which is focused. */
-export function motionFocusStats(): { registered: number; hasFocus: boolean } {
-  return { registered: entries.size, hasFocus: focus !== null };
+/** Lab/CI hook: how many islands are registered and how many are focused. */
+export function motionFocusStats(): { registered: number; hasFocus: boolean; focusedCount: number } {
+  return { registered: entries.size, hasFocus: focused.size > 0, focusedCount: focused.size };
 }
 
 let pickQueued = false;
@@ -32,22 +36,27 @@ function pickSoon() {
 }
 
 function pick() {
-  let best: Element | null = null;
-  let bestShare = 0;
+  const next = new Set<Element>();
   if (typeof document === 'undefined' || !document.hidden) {
-    // Measure directly instead of trusting the last IntersectionObserver ratio:
-    // ratios go stale across hidden-tab returns and fast scroll flings, which
-    // left every island paused (or the wrong one animating) until the next
-    // observer delivery. getBoundingClientRect over a handful of islands is cheap.
-    entries.forEach((_entry, el) => {
-      const share = visibleShare(el);
-      if (share > bestShare) { best = el; bestShare = share; }
+    // Measure directly instead of trusting the last IntersectionObserver ratio
+    // (stale across hidden-tab returns and fast flings).
+    // v3.3: the old rule let only the single largest island animate, so on a
+    // desktop viewport that shows two figures the smaller one sat frozen. Now
+    // up to MAX_FOCUS islands that are mostly on screen animate; if none is
+    // mostly visible, the largest visible one still wins.
+    const ranked: { el: Element; vp: number; own: number }[] = [];
+    entries.forEach((_e, el) => {
+      const s = shares(el);
+      if (s.vp > 0) ranked.push({ el, ...s });
     });
+    ranked.sort((x, y) => y.vp - x.vp);
+    ranked.filter((r) => r.own >= MIN_OWN_SHARE).slice(0, MAX_FOCUS).forEach((r) => next.add(r.el));
+    if (next.size === 0 && ranked.length) next.add(ranked[0].el);
   }
-  if (best === focus) return;
-  if (focus) entries.get(focus)?.set(false);
-  focus = best;
-  if (focus) entries.get(focus)?.set(true);
+  focused.forEach((el) => { if (!next.has(el)) entries.get(el)?.set(false); });
+  next.forEach((el) => { if (!focused.has(el)) entries.get(el)?.set(true); });
+  focused.clear();
+  next.forEach((el) => focused.add(el));
 }
 
 let observer: IntersectionObserver | null = null;
@@ -90,7 +99,7 @@ export function useMotionFocus(ref: React.RefObject<Element | null>): boolean {
     return () => {
       io.unobserve(el);
       entries.delete(el);
-      if (focus === el) { focus = null; pick(); }
+      if (focused.delete(el)) pick();
     };
   }, [ref]);
   return focused;

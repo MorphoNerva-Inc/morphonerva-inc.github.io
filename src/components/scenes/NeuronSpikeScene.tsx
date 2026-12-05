@@ -307,8 +307,10 @@ export default function NeuronSpikeScene() {
     };
   }, []);
 
-  const active = running && visible && !reduced && webgl;
-  const showCanvas = mounted && !reduced && webgl;
+  // Reduced-motion starts paused (calm default) but the visitor can opt in with Play;
+  // a hard lock made the scenes look frozen on desktops with OS animation effects off.
+  const active = running && visible && webgl;
+  const showCanvas = mounted && webgl;
 
   return (
     <figure className="neuron-island" ref={root} data-gsap-reveal aria-labelledby="neuron-fig-title">
@@ -343,16 +345,16 @@ export default function NeuronSpikeScene() {
           <span>V_th</span>
         </div>
         <div className="island-controls" role="group" aria-label="Neuron illustration controls">
-          <button className="btn-ghost" type="button" aria-pressed={running} disabled={reduced || !webgl} onClick={() => setRunning((v) => !v)}>
-            {running ? 'Pause' : reduced ? 'Paused for reduced motion' : 'Play'}
+          <button className="btn-ghost" type="button" aria-pressed={running} disabled={!webgl} onClick={() => setRunning((v) => !v)}>
+            {running ? 'Pause' : reduced ? 'Play (paused for reduced motion)' : 'Play'}
           </button>
-          <button className="btn-ghost" type="button" disabled={reduced || !webgl} onClick={() => { sim.inject += 0.45; }}>
+          <button className="btn-ghost" type="button" disabled={!webgl} onClick={() => { sim.inject += 0.45; }}>
             Inject input
           </button>
           <label className="island-slider">
             Threshold
             <input
-              type="range" min={0.6} max={1.4} step={0.05} value={threshold} disabled={reduced || !webgl}
+              type="range" min={0.6} max={1.4} step={0.05} value={threshold} disabled={!webgl}
               onChange={(e) => setThreshold(Number(e.target.value))}
               aria-label="Firing threshold"
             />
