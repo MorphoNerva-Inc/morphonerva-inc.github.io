@@ -2,6 +2,10 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import AmbientFieldScene from '../../components/scenes/AmbientFieldScene.tsx';
 import PhotoRow from '../../components/PhotoRow.astro';
+// Private Google Form URL (responses go to a private Sheet). Set PUBLIC_CONTACT_FORM_URL at build time
+// once the form exists; until then the GitHub issue form stays the only path.
+const formUrl = import.meta.env.PUBLIC_CONTACT_FORM_URL as string | undefined;
+const ghForm = 'https://github.com/MorphoNerva-Inc/.github/issues/new?template=collaboration.yml';
 ---
 <BaseLayout
   title="Contact · MorphoNerva"
@@ -31,7 +35,8 @@ import PhotoRow from '../../components/PhotoRow.astro';
           MorphoNerva, Inc. · Registered US small business (SAM.gov) · GitHub: MorphoNerva-Inc.
         </p>
         <div class="cta-row">
-          <a href="https://github.com/MorphoNerva-Inc/.github/issues/new?template=collaboration.yml" class="btn-primary">Tell us your sensing problem</a>
+          <a href={formUrl ?? ghForm} class="btn-primary" rel="noopener">Tell us your sensing problem</a>
+          {formUrl && <a href={ghForm} class="btn-secondary" rel="noopener">Form not loading? Use GitHub instead</a>}
           <a href="https://github.com/MorphoNerva-Inc/.github/blob/main/SECURITY.md" class="btn-secondary">Security policy</a>
         </div>
       </div>
@@ -42,7 +47,7 @@ import PhotoRow from '../../components/PhotoRow.astro';
           <span class="evidence-tag">static hosting</span>
         </div>
         <p style="font-size: 0.92rem; color: var(--text-muted);">
-          There is no inquiry form on these pages, no analytics, and no tracking cookies. This site is hosted on GitHub Pages, which logs visitor IP addresses for security under GitHub's privacy statement.
+          These pages host no form of their own, no analytics, and no tracking cookies. This site is hosted on GitHub Pages, which logs visitor IP addresses for security under GitHub's privacy statement.
         </p>
       </div>
     </div>
