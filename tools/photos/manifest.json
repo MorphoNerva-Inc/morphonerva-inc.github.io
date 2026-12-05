@@ -275,8 +275,7 @@
    "commons": "File:2N1307 transistor die with bond wires attached.jpg",
    "status": "new",
    "pages": [
-    "technology",
-    "roadmap"
+    "technology"
    ],
    "aspect": "3:2",
    "focus": [
@@ -292,7 +291,6 @@
    "commons": "File:RedPitaya STEMLab FPGA v1.1 topview.jpg",
    "status": "new",
    "pages": [
-    "platform",
     "roadmap"
    ],
    "aspect": "4:3",
@@ -373,8 +371,7 @@
    "commons": "File:22 August 2020, automatic weather station, Monte Generoso.jpg",
    "status": "new",
    "pages": [
-    "collaborate",
-    "contact"
+    "collaborate"
    ],
    "aspect": "3:2",
    "focus": [
@@ -423,6 +420,55 @@
    "grade": true,
    "alt": "A yellow spherical seismometer housing in a metal stand in a university laboratory.",
    "caption": "A seismometer in a university lab. Seismic sensing is the classic sparse signal: long silence, then brief events that matter."
+  },
+  {
+   "slug": "nist-mems-packaged-chips",
+   "commons": "File:New NIST Reference Materials for MEMS devices (8700921663).jpg",
+   "status": "new",
+   "pages": [
+    "roadmap"
+   ],
+   "aspect": "3:2",
+   "focus": [
+    0.5,
+    0.62
+   ],
+   "grade": false,
+   "alt": "Two small chips mounted in open ceramic packages with fine bond wires, on a breadboard beside a door key for scale.",
+   "caption": "Two NIST reference chips in open ceramic packages, with a key for scale. Packaging is the step between a finished die and a board, the late end of any silicon roadmap."
+  },
+  {
+   "slug": "nist-bicep-readout-chip",
+   "commons": "File:BICEP Telescope Camera Superconducting Circuit Chip (13586387733).jpg",
+   "status": "new",
+   "pages": [
+    "platform"
+   ],
+   "aspect": "3:2",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "grade": false,
+   "alt": "A long, narrow chip with rows of circuit structures, lying on a grey woven background.",
+   "caption": "A NIST readout chip of the kind built into the BICEP2 telescope camera: custom silicon that gathers signals from many detectors into one time stream. A toolchain has to bridge from a model to circuits like this."
+  },
+  {
+   "slug": "usgs-streamgage-forest",
+   "commons": "File:USGS Streamgage (15358867302).jpg",
+   "status": "new",
+   "pages": [
+    "contact"
+   ],
+   "aspect": "3:2",
+   "focus": [
+    0.35,
+    0.55
+   ],
+   "grade": true,
+   "credit": "U.S. Geological Survey",
+   "alt": "A small instrument hut on a concrete weir across a forest stream, surrounded by green trees.",
+   "caption": "A U.S. Geological Survey streamgage in a national forest. Gauges like this report river levels around the clock from places with no staff and little power."
   }
  ],
  "considered_not_used": [

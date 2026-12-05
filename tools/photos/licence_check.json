@@ -1,5 +1,5 @@
 {
- "retrieved": "2026-12-04",
+ "retrieved": "2026-12-05",
  "user_agent": "MorphoNervaSiteAssetBot/1.0 (https://morphonerva-inc.github.io; contact via the MorphoNerva-Inc GitHub organization)",
  "photos": {
   "wind-farm-seymour": {
@@ -331,6 +331,46 @@
    "source_artist": "Lesless",
    "shipped_licence": "CC BY-SA 4.0",
    "shipped_credit": "Lesless",
+   "licence_matches": true
+  },
+  "nist-mems-packaged-chips": {
+   "commons": "File:New NIST Reference Materials for MEMS devices (8700921663).jpg",
+   "revision": 1139132091,
+   "permalink": "https://commons.wikimedia.org/w/index.php?oldid=1139132091",
+   "licence_lines": [
+    "This image is in the public domain in the United States because it is a work of the United States Federal Government, specifically an employee of the National Institute of Standards and Technology, under the terms of Title 17, Chapter 1, Section 105 of the US Code."
+   ],
+   "source_licence": "Public domain",
+   "source_artist": "National Institute of Standards and Technology",
+   "shipped_licence": "Public domain",
+   "shipped_credit": "National Institute of Standards and Technology",
+   "licence_matches": true
+  },
+  "nist-bicep-readout-chip": {
+   "commons": "File:BICEP Telescope Camera Superconducting Circuit Chip (13586387733).jpg",
+   "revision": 808194365,
+   "permalink": "https://commons.wikimedia.org/w/index.php?oldid=808194365",
+   "licence_lines": [
+    "This image is in the public domain in the United States because it is a work of the United States Federal Government, specifically an employee of the National Institute of Standards and Technology, under the terms of Title 17, Chapter 1, Section 105 of the US Code."
+   ],
+   "source_licence": "Public domain",
+   "source_artist": "National Institute of Standards and Technology",
+   "shipped_licence": "Public domain",
+   "shipped_credit": "National Institute of Standards and Technology",
+   "licence_matches": true
+  },
+  "usgs-streamgage-forest": {
+   "commons": "File:USGS Streamgage (15358867302).jpg",
+   "revision": 1125787409,
+   "permalink": "https://commons.wikimedia.org/w/index.php?oldid=1125787409",
+   "licence_lines": [
+    "This file is licensed under the Creative Commons Attribution 2.0 Generic license.",
+    "This image is in the public domain in the United States because it only contains materials that originally came from the United States Geological Survey, an agency of the United States Department of the Interior."
+   ],
+   "source_licence": "Public domain",
+   "source_artist": "U.S. Geological Survey from Reston, VA, USA",
+   "shipped_licence": "Public domain",
+   "shipped_credit": "U.S. Geological Survey from Reston, VA, USA",
    "licence_matches": true
   }
  }

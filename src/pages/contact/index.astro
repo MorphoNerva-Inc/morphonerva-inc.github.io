@@ -24,6 +24,8 @@ const ghForm = 'https://github.com/MorphoNerva-Inc/.github/issues/new?template=c
     </section>
   </div>
 
+  <PhotoRow slugs={['mars-curiosity-remote-sensing']} wide label="Photograph: sensing far from power" />
+
   <section class="section">
     <div class="container split-grid">
       <div class="instrument-panel">
@@ -53,7 +55,6 @@ const ghForm = 'https://github.com/MorphoNerva-Inc/.github/issues/new?template=c
     </div>
   </section>
 
-  {/* Image slot (imagery track): credited photographs; see tools/photos/manifest.json. */}
-  <PhotoRow slugs={['mars-curiosity-remote-sensing']} wide label="Photograph: sensing far from power" />
-  <PhotoRow slugs={['seismometer-lab', 'weather-station-alpine']} label="Photographs: unattended instruments" />
+  {/* Image slot: photographs sit between the page sections; see tools/photos/manifest.json. */}
+  <PhotoRow slugs={['seismometer-lab', 'usgs-streamgage-forest']} label="Photographs: unattended instruments" />
 </BaseLayout>

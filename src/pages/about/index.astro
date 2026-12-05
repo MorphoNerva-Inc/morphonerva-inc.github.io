@@ -20,6 +20,9 @@ import PhotoRow from '../../components/PhotoRow.astro';
     </section>
   </div>
 
+  {/* Image slot: photographs alternate with the interactive figures; see tools/photos/manifest.json. */}
+  <PhotoRow slugs={['flight-detector-goddard', 'electronics-workbench']} label="Photographs: bench work" />
+
   <section class="section">
     <div class="container split-grid">
       <div>
@@ -50,6 +53,4 @@ import PhotoRow from '../../components/PhotoRow.astro';
     </div>
   </section>
 
-  {/* Image slot (imagery track): credited photographs; see tools/photos/manifest.json. */}
-  <PhotoRow slugs={['flight-detector-goddard', 'electronics-workbench']} label="Photographs: bench work" />
 </BaseLayout>

@@ -29,6 +29,7 @@ OPENINGS = [
     "This file is licensed under the Creative Commons",
     "The person who associated a work with this deed has dedicated",
     "This file is in the public domain",
+    "This image is in the public domain",
     "This image or file is a work of a",
     "This work is in the public domain",
     "This image, originally posted to Flickr",

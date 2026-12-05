@@ -56,6 +56,9 @@ const apps = [
     </section>
   </div>
 
+  {/* Image slot: photographs alternate with the interactive figures; see tools/photos/manifest.json. */}
+  <PhotoRow slugs={['pipeline-inspection-robot', 'robot-arm-factory', 'weather-station-alpine']} label="Photographs: candidate application settings" />
+
   <section class="section" id="applications">
     <div class="container">
       <div class="eyebrow">Applications</div>
@@ -85,6 +88,8 @@ const apps = [
     </div>
   </section>
 
+  <PhotoRow slugs={['nasa-engineers-lab']} wide label="Photograph: bench evaluation" />
+
   <section class="section">
     <div class="container">
       <h2 style="font-size: 1.55rem; margin-bottom: 1rem;">Who we want to hear from</h2>
@@ -105,7 +110,4 @@ const apps = [
     </div>
   </section>
 
-  {/* Image slot (imagery track): credited photographs; see tools/photos/manifest.json. */}
-  <PhotoRow slugs={['nasa-engineers-lab']} wide label="Photograph: bench evaluation" />
-  <PhotoRow slugs={['pipeline-inspection-robot', 'robot-arm-factory', 'weather-station-alpine']} label="Photographs: candidate application settings" />
 </BaseLayout>
