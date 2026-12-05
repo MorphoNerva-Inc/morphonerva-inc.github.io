@@ -8,7 +8,7 @@ import { useEffect, useRef } from 'react';
  *   converge (Collaborate) two hubs; signals converge on each and are exchanged across a bridge
  *   beacon   (Contact)     a low-amplitude beacon; rings expand and a dot field answers faintly
  * Decorative and aria-hidden. Paused offscreen and in hidden tabs; under
- * prefers-reduced-motion one static frame is drawn; without WebGL nothing renders.
+ * prefers-reduced-motion one static frame is drawn; without WebGL, or with software WebGL, nothing renders.
  */
 
 export type AmbientVariant = 'lattice' | 'converge' | 'beacon';
@@ -190,6 +190,14 @@ export default function AmbientFieldScene({ variant, intensity = 0.8 }: AmbientF
     const canvas = document.createElement('canvas');
     const gl = canvas.getContext('webgl', { alpha: true, antialias: false, depth: false, powerPreference: 'low-power', premultipliedAlpha: true });
     if (!gl) return; // No WebGL: the page simply has no ambient field.
+    // Software WebGL (no usable GPU): this full-screen shader costs over a second of main thread on a
+    // throttled phone profile, so decorative fields are skipped, as without WebGL.
+    const dbg = gl.getExtension('WEBGL_debug_renderer_info');
+    const rendererName = dbg ? String(gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL)) : '';
+    if (/SwiftShader|llvmpipe|softpipe|Software/i.test(rendererName)) {
+      gl.getExtension('WEBGL_lose_context')?.loseContext();
+      return;
+    }
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const lite = window.matchMedia('(max-width: 820px), (pointer: coarse)').matches;
     const pixelRatio = Math.min(window.devicePixelRatio || 1, lite ? 1 : 1.5);
@@ -206,90 +214,114 @@ export default function AmbientFieldScene({ variant, intensity = 0.8 }: AmbientF
     gl.attachShader(program, vs);
     gl.attachShader(program, fs);
     gl.linkProgram(program);
-    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return;
-    gl.useProgram(program);
 
-    // One triangle that covers the viewport.
-    const buffer = gl.createBuffer();
-    gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
-    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-    const loc = gl.getAttribLocation(program, 'position');
-    gl.enableVertexAttribArray(loc);
-    gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-    // Straight-alpha shader output onto a cleared, premultiplied canvas.
-    gl.enable(gl.BLEND);
-    gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
-    gl.clearColor(0, 0, 0, 0);
+    // Everything after the link. Kept out of the first frame: asking for LINK_STATUS before the GPU has
+    // finished compiling blocks the main thread for the whole compile (about 1.4 s in a Lighthouse mobile run).
+    const setup = (): (() => void) | undefined => {
+      if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return undefined;
+      gl.useProgram(program);
 
-    const u = (name: string) => gl.getUniformLocation(program, name);
-    const uRes = u('uRes'), uTime = u('uTime'), uLine = u('uLine'), uSignal = u('uSignal'), uSignal2 = u('uSignal2');
-    gl.uniform1i(u('uVariant'), VARIANT_ID[variant]);
-    gl.uniform1f(u('uIntensity'), intensity);
-    let time = STATIC_TIME[variant];
+      // One triangle that covers the viewport.
+      const buffer = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+      const loc = gl.getAttribLocation(program, 'position');
+      gl.enableVertexAttribArray(loc);
+      gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+      // Straight-alpha shader output onto a cleared, premultiplied canvas.
+      gl.enable(gl.BLEND);
+      gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+      gl.clearColor(0, 0, 0, 0);
 
-    canvas.setAttribute('aria-hidden', 'true');
-    host.appendChild(canvas);
+      const u = (name: string) => gl.getUniformLocation(program, name);
+      const uRes = u('uRes'), uTime = u('uTime'), uLine = u('uLine'), uSignal = u('uSignal'), uSignal2 = u('uSignal2');
+      gl.uniform1i(u('uVariant'), VARIANT_ID[variant]);
+      gl.uniform1f(u('uIntensity'), intensity);
+      let time = STATIC_TIME[variant];
 
-    const syncTheme = () => {
-      gl.uniform3fv(uLine, readColor('--text-subtle', '#475569'));
-      gl.uniform3fv(uSignal, readColor('--accent-teal', '#0f766e'));
-      gl.uniform3fv(uSignal2, readColor('--signal-amber', '#b45309'));
+      canvas.setAttribute('aria-hidden', 'true');
+      host.appendChild(canvas);
+
+      const syncTheme = () => {
+        gl.uniform3fv(uLine, readColor('--text-subtle', '#475569'));
+        gl.uniform3fv(uSignal, readColor('--accent-teal', '#0f766e'));
+        gl.uniform3fv(uSignal2, readColor('--signal-amber', '#b45309'));
+      };
+      syncTheme();
+
+      const draw = () => {
+        gl.uniform1f(uTime, time);
+        gl.clear(gl.COLOR_BUFFER_BIT);
+        gl.drawArrays(gl.TRIANGLES, 0, 3);
+      };
+
+      const resize = () => {
+        const w = host.clientWidth;
+        const h = host.clientHeight;
+        if (!w || !h) return;
+        canvas.width = Math.floor(w * pixelRatio);
+        canvas.height = Math.floor(h * pixelRatio);
+        gl.viewport(0, 0, canvas.width, canvas.height);
+        gl.uniform2f(uRes, canvas.width, canvas.height);
+        draw();
+      };
+      const ro = new ResizeObserver(resize);
+      ro.observe(host);
+      resize();
+
+      let visible = true;
+      let raf = 0;
+      let last = performance.now();
+      const loop = (now: number) => {
+        time += Math.min((now - last) / 1000, 0.05);
+        last = now;
+        draw();
+        raf = requestAnimationFrame(loop);
+      };
+      const start = () => {
+        if (reduced || raf || !visible || document.hidden) return;
+        last = performance.now();
+        raf = requestAnimationFrame(loop);
+      };
+      const stop = () => { cancelAnimationFrame(raf); raf = 0; };
+
+      const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) start(); else stop(); });
+      io.observe(host);
+      const onVis = () => (document.hidden ? stop() : start());
+      document.addEventListener('visibilitychange', onVis);
+      const mo = new MutationObserver(() => { syncTheme(); draw(); });
+      mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+
+      start();
+      host.classList.add('is-live');
+
+      return () => {
+        stop();
+        io.disconnect();
+        ro.disconnect();
+        mo.disconnect();
+        document.removeEventListener('visibilitychange', onVis);
+        gl.deleteBuffer(buffer);
+      };
     };
-    syncTheme();
 
-    const draw = () => {
-      gl.uniform1f(uTime, time);
-      gl.clear(gl.COLOR_BUFFER_BIT);
-      gl.drawArrays(gl.TRIANGLES, 0, 3);
+    // With KHR_parallel_shader_compile, wait for the compile without blocking; otherwise set up at once.
+    const parallel = gl.getExtension('KHR_parallel_shader_compile');
+    let teardown: (() => void) | undefined;
+    let poll = 0;
+    let done = false;
+    const tryInit = () => {
+      if (done) return;
+      if (parallel && !gl.getProgramParameter(program, parallel.COMPLETION_STATUS_KHR)) { poll = requestAnimationFrame(tryInit); return; }
+      done = true;
+      teardown = setup();
     };
-
-    const resize = () => {
-      const w = host.clientWidth;
-      const h = host.clientHeight;
-      if (!w || !h) return;
-      canvas.width = Math.floor(w * pixelRatio);
-      canvas.height = Math.floor(h * pixelRatio);
-      gl.viewport(0, 0, canvas.width, canvas.height);
-      gl.uniform2f(uRes, canvas.width, canvas.height);
-      draw();
-    };
-    const ro = new ResizeObserver(resize);
-    ro.observe(host);
-    resize();
-
-    let visible = true;
-    let raf = 0;
-    let last = performance.now();
-    const loop = (now: number) => {
-      time += Math.min((now - last) / 1000, 0.05);
-      last = now;
-      draw();
-      raf = requestAnimationFrame(loop);
-    };
-    const start = () => {
-      if (reduced || raf || !visible || document.hidden) return;
-      last = performance.now();
-      raf = requestAnimationFrame(loop);
-    };
-    const stop = () => { cancelAnimationFrame(raf); raf = 0; };
-
-    const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) start(); else stop(); });
-    io.observe(host);
-    const onVis = () => (document.hidden ? stop() : start());
-    document.addEventListener('visibilitychange', onVis);
-    const mo = new MutationObserver(() => { syncTheme(); draw(); });
-    mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
-
-    start();
-    host.classList.add('is-live');
+    tryInit();
 
     return () => {
-      stop();
-      io.disconnect();
-      ro.disconnect();
-      mo.disconnect();
-      document.removeEventListener('visibilitychange', onVis);
-      gl.deleteBuffer(buffer);
+      done = true;
+      cancelAnimationFrame(poll);
+      teardown?.();
       gl.deleteProgram(program);
       gl.deleteShader(vs);
       gl.deleteShader(fs);
