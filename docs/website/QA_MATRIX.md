@@ -155,6 +155,17 @@ Decision (2026-12-05): Research stays unchanged in v3.3.
 | A late font swap reflowed a photo caption near the top of Contact | Contact phone CLS 0.094; the shift sources were the section under the photo and its text | The caption fonts are preloaded, but only on pages with a photo near the top. Preloading on every page cost Home about 0.5 s of LCP | `4ac53a4` |
 | Phone browsers' automatic dark mode re-coloured the light theme (the Platform mismatch) | Chromium forced-dark screenshots: the light page turned dark brown while the Fig. 1 lanes stayed light | `color-scheme` is declared per theme, and `theme-color` follows the theme toggle | `a30e634` |
 
+## Route JavaScript: critical path vs deferred 3D (measured 2026-12-06, head after commit "Defer 3D stack until idle")
+
+The directive budget is 250 KB route JS, excluding explicitly deferred 3D modules. The 3D stack (Three.js, React Three Fiber, scene modules) now loads only after the `load` event and an idle callback; the static poster is the first paint. Measured with `tools/perf/critical_js.py` (gzip level 6, desktop 1440x900, unthrottled, local `astro preview`) and `tools/perf/route_js_gzip.py`.
+
+| Route | Critical JS before load, KB gzip (budget 250) | Total after full scroll, KB gzip (3D deferred, before this change: Home 445, Technology 404) |
+|---|---|---|
+| Home | 122 | 445 |
+| Technology | 70 | 406 |
+
+Limits: this is a load-order change, not a size reduction. Total JS on Home and Technology is unchanged because three.js and React Three Fiber still ship in one 237 KB gzip chunk, so a visitor who scrolls the whole page still downloads about 445 KB and 406 KB. Reducing that needs a lighter renderer (raw WebGL or tree-shaken Three.js without React Three Fiber) and is not done. The 3D scenes still animate after the change (Chromium, software GL: Home hero and Technology neuron canvases present, pixels change, no console errors).
+
 ## Limitations
 
 - **Home and Technology exceed the 250 KB route-JS budget, at 440 and 372 KB gzip.** Most of that is Three.js plus React Three Fiber for the 3D scenes. Options for the scene track:
