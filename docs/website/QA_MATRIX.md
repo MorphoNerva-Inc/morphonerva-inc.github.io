@@ -1,10 +1,10 @@
 # QA matrix and performance budgets (v3.3)
 
-Audience: anyone changing the site who needs to know whether a change keeps it fast and working across browsers. Status: first version, 2026-12-05. Track: performance budgets and browser/device matrix (directive sections 7.2 and 7.3).
+Audience: anyone changing the site who needs to know whether a change keeps it fast and working across browsers. Status: first version, 2026-12-05. Scope: performance budgets and the browser/device matrix.
 
 ## Abstract
 
-We measured every public route of the v3.3 branch against the directive's budgets: route JavaScript, first-load bytes, scene assets, Largest Contentful Paint (LCP), Cumulative Layout Shift (CLS), idle CPU and frame rate. We also ran a functional matrix in Chromium, Firefox and WebKit at desktop and phone sizes in both themes. The measurements found five problems, and all five are fixed:
+We measured every public route of the v3.3 branch against the site's performance budgets: route JavaScript, first-load bytes, scene assets, Largest Contentful Paint (LCP), Cumulative Layout Shift (CLS), idle CPU and frame rate. We also ran a functional matrix in Chromium, Firefox and WebKit at desktop and phone sizes in both themes. The measurements found five problems, and all five are fixed:
 - an idle Roadmap animation held a throttled phone CPU at about 97% busy;
 - About, Contact and Collaborate shipped Three.js only to draw a background;
 - phones downloaded 1600 px photographs;
@@ -15,7 +15,7 @@ Home and Technology still exceed the 250 KB route-JavaScript budget because they
 
 ## Motivation
 
-The founder's review reported two problems: scenes that looked stuck on a laptop, and a light/dark mismatch on a phone. Both are performance and compatibility problems that a single desktop-browser run does not catch. Budgets give each later change a fixed bar to meet, and the receipts let a reviewer re-run any number.
+Review of v3.2 found two problems: scenes that looked stuck on a laptop, and a light/dark mismatch on a phone. Both are performance and compatibility problems that a single desktop-browser run does not catch. Budgets give each later change a fixed bar to meet, and the receipts let a reviewer re-run any number.
 
 ## Method
 
@@ -120,7 +120,7 @@ Evidence: MEASURED (lab), one run per route on `6c8bf08`, using Playwright's Chr
 | `/contact/` | 63 | 100 | 100 | 69 | 3366 | 1474 | 0.0 | 2340 |
 
 How to read this table:
-- **SEO is 69 on every route by design.** The `noindex` / `Disallow` hold fails Lighthouse's `is-crawlable` audit, and the hold stays until the founder decides on indexing.
+- **SEO is 69 on every route by design.** The `noindex` / `Disallow` hold fails Lighthouse's `is-crawlable` audit, and the hold stays until indexing is enabled at launch.
 - **Lighthouse LCP (3.1–4.6 s) is worse than the LCP in the budget table above (under 1.8 s).** Lighthouse simulates a slower device and network from one unthrottled load (Lantern), while the budget table throttles a real load. Both are lab numbers. On the Lighthouse model, every route misses the 2.5 s LCP target.
 - **First paint waits on render-blocking CSS:** first contentful paint is 2.3–3.3 s. That points to a site-wide CSS-splitting task, outside any one route.
 - **Total Blocking Time is open on four routes:** About, Contact and Collaborate at 1.0–1.8 s, and Home at 2.5 s.
@@ -128,11 +128,11 @@ How to read this table:
   - The cause is not yet isolated. I made two changes: the shader compile no longer blocks, and the field is skipped on software WebGL (`6c8bf08`, frames still pixel-identical on a hardware GPU). Neither changed Lighthouse TBT.
   - In Playwright with the same 4x throttle, the longest tasks on About are about 0.2 s, and creating the WebGL context costs about 20 ms. So the cost is somewhere in that island's hydration under Lighthouse's Chrome configuration, and it still needs a trace.
 
-### Research figures (directive 5.5)
+### Research figures
 
 Decision (2026-12-05): Research stays unchanged in v3.3.
-- **Why:** the MORP-46 deliverable and J-series result figures live only in the private engineering repository. None has been published in a public document, and the public org profile carries only conceptual and synthetic diagrams. So no result figure is already public-safe.
-- **What it would take:** releasing any of them is a new disclosure, so it needs Shield's decision first. It is not a restyle task.
+- **Why:** our internal result figures have not been published in any public document, and the public org profile carries only conceptual and synthetic diagrams. So no result figure is already cleared for publication.
+- **What it would take:** releasing any of them is a new disclosure that needs disclosure review first. It is not a restyle task.
 
 ### Fixes made by this track
 
@@ -150,7 +150,7 @@ Decision (2026-12-05): Research stays unchanged in v3.3.
   - load the 3D stack only when a scene first enters view (a dynamic import inside the island);
   - share one renderer;
   - drop React Three Fiber or postprocessing where a scene does not need them.
-- **No real laptop or phone was used.** The phone profile is emulation with CPU and network throttling, and WebGL ran on a workstation GPU. The founder's "stuck scenes" laptop report is therefore not yet reproduced on matching hardware.
+- **No real laptop or phone was used.** The phone profile is emulation with CPU and network throttling, and WebGL ran on a workstation GPU. The "stuck scenes" laptop report is therefore not yet reproduced on matching hardware.
 - **The forced-dark fix is unverified in emulation.** It uses the opt-out Chrome documents: `color-scheme: only light` on the light theme, with dark declared for the dark theme. Headless Chromium's force-dark switch ignores page declarations, so it can't show the fix. It needs a check on a real Android phone with automatic dark mode on.
 - **Most numbers come from one run per route.** The exception is the Technology LCP repeats.
 - **Not yet done:** a Lighthouse run with a real device or devtools throttling, and a trace of the ambient-island TBT.
