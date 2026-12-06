@@ -36,7 +36,7 @@ Review of v3.2 found two problems: scenes that looked stuck on a laptop, and a l
   - light and dark, all 8 routes;
   - checks: page and console errors, applied theme, horizontal overflow, island hydration.
 - **Canvas paint check (`tools/perf/canvas_painted.py`):** takes an element screenshot of every canvas. A standard deviation above 0 means the canvas drew something.
-- Each number is from one run unless stated otherwise. Receipts (the JSON written by the scripts, plus logs) are in `docs/website/qa/receipts/`, named by commit.
+- Each number is from one run unless stated otherwise. Receipts (the JSON written by the scripts, plus logs) are kept in the private evidence record, not in this repository.
 
 ## Results
 
@@ -108,7 +108,7 @@ Across all 96 runs:
 
 ### Accessibility (axe-core 4.10.3, WCAG 2.0/2.1 A and AA)
 
-Every route at desktop and phone size, light and dark (32 runs), after a full scroll so every island has hydrated. Receipts: `receipts/axe-head-01cea0a.json` (first pass `axe-head-6c8bf08.json`).
+Every route at desktop and phone size, light and dark (32 runs), after a full scroll so every island has hydrated. Receipts: kept in the private evidence record (first pass `axe-head-6c8bf08.json`).
 
 - **Before this pass (`bab9348`), four rules failed:**
   - Platform: reference links were distinguished from body text by colour alone, at 1.14:1 (`link-in-text-block`).
@@ -120,7 +120,7 @@ Every route at desktop and phone size, light and dark (32 runs), after a full sc
 
 ### Lighthouse 12.8.2 (mobile, default simulated throttling)
 
-Evidence: MEASURED (lab), one run per route on `01cea0a`, using Playwright's Chromium build. Receipts: `receipts/lighthouse-head-01cea0a.json` (first pass `lighthouse-head-6c8bf08.json`).
+Evidence: MEASURED (lab), one run per route on `01cea0a`, using Playwright's Chromium build. Receipts: kept in the private evidence record (first pass `lighthouse-head-6c8bf08.json`).
 
 | Route | Performance | Accessibility | Best practices | SEO | LCP ms | TBT ms | CLS | FCP ms |
 |---|---|---|---|---|---|---|---|---|
@@ -141,9 +141,7 @@ How to read this table:
 
 ### Research figures
 
-Decision (2026-12-05): Research stays unchanged in v3.3.
-- **Why:** our internal result figures have not been published in any public document, and the public org profile carries only conceptual and synthetic diagrams. So no result figure is already cleared for publication.
-- **What it would take:** releasing any of them is a new disclosure that needs disclosure review first. It is not a restyle task.
+Research stays unchanged in v3.3: the page keeps its conceptual and synthetic figures.
 
 ### Fixes made by this track
 
@@ -191,8 +189,8 @@ python tools/perf/lcp_element.py http://localhost:4391/ technology/
 npm i --no-save axe-core@4.10.3 && python tools/perf/axe_routes.py http://localhost:4391/ <out>.json
 python tools/perf/lighthouse_routes.py http://localhost:4391/ <chromium-path> <out>.json
 python tools/perf/trace_long_tasks.py http://localhost:4391/about/ <chromium-path> <out>.json
-python tools/perf/qa_tables.py docs/website/qa/receipts <base-sha> <head-sha>
-python tools/perf/qa_figure.py docs/website/qa/receipts <base-sha> <head-sha> docs/website/qa/figures/perf-budgets-v3.3
+python tools/perf/qa_tables.py <private-receipts-dir> <base-sha> <head-sha>
+python tools/perf/qa_figure.py <private-receipts-dir> <base-sha> <head-sha> docs/website/qa/figures/perf-budgets-v3.3
 ```
 
 **Tools added for this track:** Playwright's Firefox 155 and WebKit 26.6 browser builds (Apache-2.0), axe-core 4.10.3 (MPL-2.0, installed with `--no-save`) and Lighthouse 12.8.2 (Apache-2.0, run with `npx`). All are test-only and not shipped. Nothing was added to the site's dependencies.

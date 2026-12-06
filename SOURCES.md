@@ -104,3 +104,13 @@ The diagrams, interactive figures and logos on this site are MorphoNerva's own w
 - The MorphoNerva logo suite (`logo-mark*.svg`, `logo-lockup-*.svg`, `logo-mark*.png`, `org-logo*.png`, `logo-symbol.png`) and the favicons and app icons derived from it. The logo belongs to MorphoNerva, Inc. and is not covered by the licences above.
 
 Third-party font and runtime licences are recorded in [`LICENSES.txt`](LICENSES.txt).
+
+## Illustrative 3D models (v3.3)
+
+| File | What it shows | Source | Licence |
+|---|---|---|---|
+| `assets/models/01_wafer_die_array.glb` (sha256 bf2cf954...) | Stylised wafer with repeating die cells | Original procedural geometry by MorphoNerva (generator script in the internal asset pack) | MorphoNerva, Inc.; illustrative, arbitrary scale, no process node or mask data |
+| `assets/models/02_exploded_chip_package.glb` (sha256 ca45db88...) | Generic exploded BGA package | as above | as above |
+| `assets/models/04_fpga_accelerator_card.glb` (sha256 65a8f97e...) | Generic PCIe-style card | as above | as above; not a vendor replica |
+
+None of these is MorphoNerva silicon, CAD, a package or a board. glTF-Transform was not needed (each file is under 135 KB, no textures).

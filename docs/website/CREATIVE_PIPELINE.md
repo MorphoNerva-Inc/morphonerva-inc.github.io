@@ -18,7 +18,7 @@ Astro 7, React 19, three 0.187, @react-three/fiber 9, @react-three/drei 10, @rea
 | SC-CHIP | `src/components/scenes/ChipJourney.tsx` | GLBs `01`, `02`, `04` in `public/assets/models/` | previous/next/dots, opt-in tour | labelled stage poster |
 
 ## Asset sources and licences
-Models: original procedural geometry from the internal asset pack (generator script and PROVENANCE.json held internally). sha256 and licence rows are in `public/SOURCES.md`. No third-party meshes or textures. Photographs: see `docs/IMAGE_CREDITS.md`.
+Models: original procedurally generated geometry. sha256 and licence rows are in `public/SOURCES.md`. No third-party meshes or textures. Photographs: see `docs/IMAGE_CREDITS.md`.
 
 ## Tools
 Used: existing stack only, plus headless Chromium (Playwright, software GL) for local checks. Approved for use but not yet installed: BlenderGDS/gdsiiblend, Blender MCP, glTF-Transform, TRELLIS.2. glTF-Transform was not needed because each GLB is under 135 KB with no textures. Any tool added later must be listed here with version, licence and install sandbox.

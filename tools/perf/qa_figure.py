@@ -1,4 +1,4 @@
-"""Plot v3.3 perf budgets, baseline vs head, from the committed receipts.
+"""Plot v3.3 perf budgets, baseline vs head, from a receipts directory kept outside this repository.
 Usage: python tools/perf/qa_figure.py <receipts-dir> <base-sha> <head-sha> <out-stem>"""
 import json, sys
 import matplotlib
