@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import NeuronSpikeScene from '../../components/scenes/NeuronSpikeScene.tsx';
+import ChipJourney from '../../components/scenes/ChipJourney.tsx';
 import CameraRig3D from '../../components/scenes/CameraRig3D.tsx';
 import PhotoFigure from '../../components/PhotoFigure.astro';
 import PhotoRow from '../../components/PhotoRow.astro';
@@ -72,6 +73,9 @@ import { TimelineFigure, MembraneFigure, OperatorConcepts } from '../../componen
       <h3 style="margin-top:2rem">Under the hood: sensor, package, die, architecture</h3>
       <p class="prose">Follow a generic sensor module through a package and die to a conceptual set of processing roles. The drawing is theoretical, uses schematic coordinates, and contains no MorphoNerva floorplan or internal data paths.</p>
       <HardwareZoom client:visible />
+      <h3 style="margin-top:2rem">The same zoom, in 3D</h3>
+      <p class="prose">Wafer, die, package and board as an illustrative model: step through, or start the guided tour.</p>
+      <ChipJourney client:visible />
     </div>
   </section>
 
