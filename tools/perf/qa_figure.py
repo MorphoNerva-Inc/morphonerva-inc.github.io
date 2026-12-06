@@ -10,12 +10,16 @@ jb = json.load(open(f'{d}/route-js-base-{bs}.json')); jh = json.load(open(f'{d}/
 B = json.load(open(f'{d}/budgets-base-{bs}.json')); H = json.load(open(f'{d}/budgets-head-{hs}.json'))
 routes = list(jh.keys()); names = [r.strip('/') or 'home' for r in routes]
 mob = lambda D, r, k: next(x[k] for x in D['rows'] if x['profile'] == 'mobile' and x['route'] == r)
+import os
+medf = f'{d}/lcp-median-head-{hs}.json'
+med = json.load(open(medf)) if os.path.exists(medf) else None
+lcp_h = [med[r]['median_ms'] for r in routes] if med else [mob(H, r, 'lcp_ms') for r in routes]
 
 fig, ax = plt.subplots(1, 3, figsize=(15, 4.6), constrained_layout=True)
 x = range(len(routes)); w = 0.38
 panels = [
     ('Route JavaScript, gzip (KB)', [jb[r][1] for r in routes], [jh[r][1] for r in routes], 250, 'budget 250 KB'),
-    ('Largest Contentful Paint, phone (ms)', [mob(B, r, 'lcp_ms') for r in routes], [mob(H, r, 'lcp_ms') for r in routes], 2500, 'budget 2.5 s'),
+    ('Largest Contentful Paint, phone (ms)' + (' (after = median of 3)' if med else ''), [mob(B, r, 'lcp_ms') for r in routes], lcp_h, 2500, 'budget 2.5 s'),
     ('Main-thread busy, idle at footer, phone (%)', [mob(B, r, 'idle_busy_footer_pct') for r in routes], [mob(H, r, 'idle_busy_footer_pct') for r in routes], None, None),
 ]
 for a, (title, b, h, lim, lab) in zip(ax, panels):
@@ -27,6 +31,6 @@ for a, (title, b, h, lim, lab) in zip(ax, panels):
 ax[0].set_ylabel('KB (gzip level 6)'); ax[1].set_ylabel('ms'); ax[2].set_ylabel('% of wall time over 4 s')
 ax[0].legend(frameon=False, fontsize=9)
 fig.suptitle('Website v3.3 performance budgets, before vs after. Evidence: MEASURED (lab): headless Chromium, hardware WebGL, '
-             'phone = Pixel 7 emulation, 4x CPU throttle, 1.6 Mbps / 150 ms network; one run per route', fontsize=9.5)
+             '\nphone = Pixel 7 emulation, 4x CPU throttle, 1.6 Mbps / 150 ms network; one run per route (LCP after: median of 3 where available)', fontsize=9.5)
 fig.savefig(out + '.png', dpi=150); fig.savefig(out + '.svg')
 print('wrote', out)

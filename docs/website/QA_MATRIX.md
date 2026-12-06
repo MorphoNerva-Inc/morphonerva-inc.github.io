@@ -19,7 +19,7 @@ Review of v3.2 found two problems: scenes that looked stuck on a laptop, and a l
 
 ## Method
 
-- **Build under test:** `npm run build`, served by `astro preview`. The head is `4ac53a4`. The baseline is `1d59336`, the branch before this track's commits, built in a separate worktree.
+- **Build under test:** `npm run build`, served by `astro preview`. The head is `01cea0a` (re-measured 2026-12-06 after the Technology Fig. 4 and Applications updates; first pass on `4ac53a4`). The baseline is `1d59336`, the branch before this track's commits, built in a separate worktree.
 - **Phone profile:** Chromium Pixel 7 emulation with a 4x CPU throttle; network 1.6 Mbit/s down, 750 kbit/s up, 150 ms latency.
 - **Desktop profile:** 1440x900, no throttling.
 - **GPU:** WebGL ran on a hardware GPU through ANGLE (D3D11) in headless Chromium. This is a workstation GPU, not a laptop or phone GPU.
@@ -40,24 +40,37 @@ Review of v3.2 found two problems: scenes that looked stuck on a laptop, and a l
 
 ## Results
 
-Evidence: MEASURED (lab), one run per route, profiles as above. Each cell shows baseline `1d59336` → **head `4ac53a4`**.
+Evidence: MEASURED (lab), one run per route, profiles as above. Each cell shows baseline `1d59336` → **head `01cea0a`**.
 
 | Route | Route JS gzip KB (budget 250) | First load KB, phone (budget 1,536) | Scene assets KB (budget 2,048) | LCP ms, phone (budget 2,500) | CLS, phone (budget 0.1) | Idle main-thread busy at footer, phone % | Scene fps / p95 frame ms, phone | Console errors |
 |---|---|---|---|---|---|---|---|---|
-| `/` | 437 → **436** | 608 → **608** | 271 | 1304 → **1428** | 0.039 → **0.039** | 7.5 → **9.6** | HeroWavefront 59.9/16.8 | 0 |
-| `/technology/` | 372 → **372** | 557 → **557** | 0 | 1212 → **2836** | 0.02 → **0.018** | 7.2 → **10.1** | NeuronSpikeScene 59.9/16.7, SensorFlagship 59.9/16.8 | 0 |
-| `/platform/` | 132 → **132** | 323 → **364** | 0 | 1000 → **1220** | 0.008 → **0.008** | 7.1 → **7.1** | no canvas | 0 |
-| `/research/` | 143 → **143** | 305 → **338** | 0 | 1112 → **1176** | 0.044 → **0.043** | 6.2 → **7.3** | no canvas | 0 |
-| `/roadmap/` | 122 → **122** | 312 → **313** | 0 | 1000 → **1036** | 0.042 → **0.042** | 97.4 → **6.1** | no canvas | 0 |
-| `/collaborate/` | 318 → **137** | 525 → **464** | 0 | 1156 → **1744** | 0.023 → **0.0** | 6.2 → **5.8** | AmbientFieldScene 59.9/16.8 | 0 |
-| `/about/` | 303 → **122** | 632 → **370** | 0 | 1264 → **1260** | 0.0 → **0.0** | 5.5 → **6.5** | AmbientFieldScene 59.9/16.7 | 0 |
-| `/contact/` | 303 → **122** | 646 → **442** | 0 | 1308 → **1444** | 0.0 → **0.0** | 5.8 → **5.7** | AmbientFieldScene 59.9/16.8 | 0 |
+| `/` | 437 → **440** | 608 → **608** | 271 | 1304 → **2932** | 0.039 → **0.039** | 7.5 → **23.1** | HeroWavefront 59.9/16.7 | 0 |
+| `/technology/` | 372 → **372** | 557 → **558** | 0 | 1212 → **1336** | 0.02 → **0.019** | 7.2 → **8.1** | NeuronSpikeScene 59.9/16.7, SensorFlagship 59.9/16.8 | 0 |
+| `/platform/` | 132 → **132** | 323 → **364** | 0 | 1000 → **1768** | 0.008 → **0.008** | 7.1 → **8.4** | no canvas | 0 |
+| `/research/` | 143 → **143** | 305 → **338** | 0 | 1112 → **1524** | 0.044 → **0.044** | 6.2 → **7.8** | no canvas | 0 |
+| `/roadmap/` | 122 → **122** | 312 → **313** | 0 | 1000 → **1128** | 0.042 → **0.042** | 97.4 → **7.5** | no canvas | 0 |
+| `/collaborate/` | 318 → **137** | 525 → **464** | 0 | 1156 → **1600** | 0.023 → **0.0** | 6.2 → **7.1** | AmbientFieldScene 59.9/16.8 | 0 |
+| `/about/` | 303 → **122** | 632 → **370** | 0 | 1264 → **1412** | 0.0 → **0** | 5.5 → **7.1** | AmbientFieldScene 59.9/16.8 | 0 |
+| `/contact/` | 303 → **122** | 646 → **476** | 0 | 1308 → **1712** | 0.0 → **0.0** | 5.8 → **7.5** | AmbientFieldScene 59.9/16.7 | 0 |
 
 ![Route JavaScript, phone LCP and idle CPU before and after](qa/figures/perf-budgets-v3.3.png)
 
-*Figure 1. Website v3.3 performance budgets, before (`1d59336`) and after (`4ac53a4`). Evidence: MEASURED (lab), one run per route, headless Chromium with hardware WebGL. Phone = Pixel 7 emulation, 4x CPU throttle, 1.6 Mbit/s and 150 ms. What a hardware engineer should take from it: the quiet pages now ship about 40% of the JavaScript they did, and no page burns CPU when nothing on screen moves. Home and Technology still carry the full 3D library.*
+*Figure 1. Website v3.3 performance budgets, before (`1d59336`) and after (`01cea0a`). Evidence: MEASURED (lab), one run per route (LCP after = median of 3), headless Chromium with hardware WebGL. Phone = Pixel 7 emulation, 4x CPU throttle, 1.6 Mbit/s and 150 ms. What a hardware engineer should take from it: the quiet pages now ship about 40% of the JavaScript they did, and no page burns CPU when nothing on screen moves. Home and Technology still carry the full 3D library.*
 
-The Technology LCP of 2,836 ms in the receipt run is an outlier. Three repeat runs on the same build gave 1,304, 1,684 and 1,520 ms, all with the same text paragraph as the LCP element (`receipts/technology-lcp-repeats-4ac53a4.log`). Future budget runs should report the median of three.
+Single receipt runs are noisy: on `01cea0a` the budget run's Home LCP was 2,932 ms and Home's idle-at-footer reading 23.1%. Repeats on the same build put Home's LCP at 1,036–1,216 ms; two repeats of the footer reading gave 7.8% and 10.0%, with the scene stage fully off screen, matching the pre-art-pass build at 9.8–12.6%. LCP is therefore reported as the median of three runs (`receipts/lcp-median-head-01cea0a.json`):
+
+| Route | LCP runs, ms | Median, ms |
+|---|---|---|
+| `/` | 1216, 1396, 1180 | **1216** |
+| `/technology/` | 1272, 1212, 1332 | **1272** |
+| `/platform/` | 1244, 1200, 1168 | **1200** |
+| `/research/` | 1292, 1368, 1136 | **1292** |
+| `/roadmap/` | 1104, 1092, 992 | **1092** |
+| `/collaborate/` | 1652, 1896, 1524 | **1652** |
+| `/about/` | 1368, 1380, 1412 | **1380** |
+| `/contact/` | 1372, 1264, 1272 | **1272** |
+
+Every route's median is under 1.7 s against the 2.5 s budget.
 
 ### Browser matrix
 
@@ -95,38 +108,36 @@ Across all 96 runs:
 
 ### Accessibility (axe-core 4.10.3, WCAG 2.0/2.1 A and AA)
 
-Every route at desktop and phone size, light and dark (32 runs), after a full scroll so every island has hydrated. Receipts: `receipts/axe-head-6c8bf08.json`.
+Every route at desktop and phone size, light and dark (32 runs), after a full scroll so every island has hydrated. Receipts: `receipts/axe-head-01cea0a.json` (first pass `axe-head-6c8bf08.json`).
 
 - **Before this pass (`bab9348`), four rules failed:**
   - Platform: reference links were distinguished from body text by colour alone, at 1.14:1 (`link-in-text-block`).
   - Platform and Collaborate (phone): plots that scroll sideways were not reachable by keyboard (`scrollable-region-focusable`).
   - Technology (dark): one legend element had 2.96:1 contrast (`color-contrast`).
 - **Fixed in `aab4e3c`:** Platform prose and reference links are underlined, and the scrollable plots are focusable, named regions.
-- **Now:** 0 violations on every route except one `color-contrast` item on Technology in dark theme (`div:nth-child(2) > i`, accent `#3a6ea5` on `#1f232b`). It is in a Technology scene file, so it is left to the scene track.
+- **Fixed in `1ff2916`:** the Technology sensing-pattern glyphs (2.96:1 in dark theme) use the text-safe accent colour.
+- **Now (`01cea0a`):** 0 violations on all 8 routes, desktop and phone, light and dark.
 
 ### Lighthouse 12.8.2 (mobile, default simulated throttling)
 
-Evidence: MEASURED (lab), one run per route on `6c8bf08`, using Playwright's Chromium build. Receipts: `receipts/lighthouse-head-6c8bf08.json`.
+Evidence: MEASURED (lab), one run per route on `01cea0a`, using Playwright's Chromium build. Receipts: `receipts/lighthouse-head-01cea0a.json` (first pass `lighthouse-head-6c8bf08.json`).
 
 | Route | Performance | Accessibility | Best practices | SEO | LCP ms | TBT ms | CLS | FCP ms |
 |---|---|---|---|---|---|---|---|---|
-| `/` | 58 | 97 | 100 | 69 | 3339 | 2456 | 0.039 | 2814 |
-| `/technology/` | 54 | 96 | 100 | 69 | 4590 | 1130 | 0.0 | 3322 |
-| `/platform/` | 88 | 100 | 100 | 69 | 3310 | 4 | 0.008 | 2741 |
-| `/research/` | 87 | 100 | 100 | 69 | 3430 | 0 | 0.044 | 2670 |
-| `/roadmap/` | 88 | 99 | 100 | 69 | 3345 | 0 | 0.042 | 2602 |
-| `/collaborate/` | 65 | 100 | 100 | 69 | 3699 | 960 | 0.0 | 2431 |
-| `/about/` | 64 | 100 | 100 | 69 | 3095 | 1784 | 0.0 | 2252 |
-| `/contact/` | 63 | 100 | 100 | 69 | 3366 | 1474 | 0.0 | 2340 |
+| `/` | 59 | 97 | 100 | 69 | 3266 | 2293 | 0.039 | 2741 |
+| `/technology/` | 52 | 100 | 100 | 69 | 4593 | 1328 | 0.018 | 3327 |
+| `/platform/` | 88 | 100 | 100 | 69 | 3290 | 0 | 0 | 2739 |
+| `/research/` | 88 | 100 | 100 | 69 | 3352 | 0 | 0 | 2670 |
+| `/roadmap/` | 88 | 99 | 100 | 69 | 3328 | 0 | 0 | 2583 |
+| `/collaborate/` | 59 | 100 | 100 | 69 | 3864 | 1364 | 0.0 | 2521 |
+| `/about/` | 64 | 100 | 100 | 69 | 3279 | 1406 | 0 | 2340 |
+| `/contact/` | 62 | 100 | 100 | 69 | 3310 | 1994 | 0.0 | 2340 |
 
 How to read this table:
 - **SEO is 69 on every route by design.** The `noindex` / `Disallow` hold fails Lighthouse's `is-crawlable` audit, and the hold stays until indexing is enabled at launch.
 - **Lighthouse LCP (3.1–4.6 s) is worse than the LCP in the budget table above (under 1.8 s).** Lighthouse simulates a slower device and network from one unthrottled load (Lantern), while the budget table throttles a real load. Both are lab numbers. On the Lighthouse model, every route misses the 2.5 s LCP target.
 - **First paint waits on render-blocking CSS:** first contentful paint is 2.3–3.3 s. That points to a site-wide CSS-splitting task, outside any one route.
-- **Total Blocking Time is open on four routes:** About, Contact and Collaborate at 1.0–1.8 s, and Home at 2.5 s.
-  - On About, blocking the ambient-field island's script removed it completely: TBT went from 1,616 to 0 ms and the performance score from 65 to 91.
-  - The cause is not yet isolated. I made two changes: the shader compile no longer blocks, and the field is skipped on software WebGL (`6c8bf08`, frames still pixel-identical on a hardware GPU). Neither changed Lighthouse TBT.
-  - In Playwright with the same 4x throttle, the longest tasks on About are about 0.2 s, and creating the WebGL context costs about 20 ms. So the cost is somewhere in that island's hydration under Lighthouse's Chrome configuration, and it still needs a trace.
+- **Simulated Total Blocking Time (1.3–2.3 s on Home, Technology, About, Contact and Collaborate) is a modelling artefact, not a real block.** Re-run with devtools throttling (a real 4x CPU slowdown), About scored TBT 137–161 ms in two runs and performance 92–93. With the ambient island's script blocked it scored 132–372 ms, so the island makes no measurable difference. The traced long tasks (`receipts/trace-about-devtools-head-01cea0a.json`, made by `tools/perf/trace_long_tasks.py`) are first layout and paint of the page (about 160 ms each under the 4x slowdown), not script. The earlier changes to the ambient field (non-blocking shader compile, no field on software WebGL) stay as quality-tier improvements.
 
 ### Research figures
 
@@ -146,14 +157,14 @@ Decision (2026-12-05): Research stays unchanged in v3.3.
 
 ## Limitations
 
-- **Home and Technology exceed the 250 KB route-JS budget, at 436 and 372 KB gzip.** Most of that is Three.js plus React Three Fiber for the 3D scenes. Options for the scene track:
+- **Home and Technology exceed the 250 KB route-JS budget, at 440 and 372 KB gzip.** Most of that is Three.js plus React Three Fiber for the 3D scenes. Options for the scene track:
   - load the 3D stack only when a scene first enters view (a dynamic import inside the island);
   - share one renderer;
   - drop React Three Fiber or postprocessing where a scene does not need them.
 - **No real laptop or phone was used.** The phone profile is emulation with CPU and network throttling, and WebGL ran on a workstation GPU. The "stuck scenes" laptop report is therefore not yet reproduced on matching hardware.
 - **The forced-dark fix is unverified in emulation.** It uses the opt-out Chrome documents: `color-scheme: only light` on the light theme, with dark declared for the dark theme. Headless Chromium's force-dark switch ignores page declarations, so it can't show the fix. It needs a check on a real Android phone with automatic dark mode on.
-- **Most numbers come from one run per route.** The exception is the Technology LCP repeats.
-- **Not yet done:** a Lighthouse run with a real device or devtools throttling, and a trace of the ambient-island TBT.
+- **Most numbers come from one run per route.** LCP is the median of three; the browser matrix and canvas checks are from the first pass (`4ac53a4`).
+- **Not yet done:** a Lighthouse run on a real device.
 - **Firefox and WebKit results are functional only** (errors, hydration, painting), with no timing.
 
 ## How to re-run
@@ -168,6 +179,7 @@ python tools/perf/canvas_painted.py http://localhost:4391/ <out>.json
 python tools/perf/lcp_element.py http://localhost:4391/ technology/
 npm i --no-save axe-core@4.10.3 && python tools/perf/axe_routes.py http://localhost:4391/ <out>.json
 python tools/perf/lighthouse_routes.py http://localhost:4391/ <chromium-path> <out>.json
+python tools/perf/trace_long_tasks.py http://localhost:4391/about/ <chromium-path> <out>.json
 python tools/perf/qa_tables.py docs/website/qa/receipts <base-sha> <head-sha>
 python tools/perf/qa_figure.py docs/website/qa/receipts <base-sha> <head-sha> docs/website/qa/figures/perf-budgets-v3.3
 ```

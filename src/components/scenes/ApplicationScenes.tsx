@@ -358,9 +358,9 @@ function Robot({ active }: { active: boolean }) {
   const a2 = useRef<THREE.Group>(null);
   const part = useRef<THREE.Group>(null);
   const cone = useRef<THREE.MeshBasicMaterial>(null);
-  const rollers = useRef<THREE.Group>(null);
   const t = useRef(0);
   const lastX = useRef(0);
+  const viewTick = useRef(0);
   const view = useEventView();
   useFrame((_, raw) => {
     if (!active) return;
@@ -372,10 +372,11 @@ function Robot({ active }: { active: boolean }) {
     if (a2.current) a2.current.rotation.z = -0.05 + Math.sin(tt * 0.5 + 1) * 0.04;
     const x = partX(tt);
     if (part.current) part.current.position.x = x;
-    if (rollers.current) rollers.current.children.forEach((r) => { r.rotation.z -= dt * 4; });
     const inView = partInView(tt);
     if (cone.current) cone.current.opacity += ((inView ? 0.2 : 0.05) - cone.current.opacity) * Math.min(1, dt * 8);
-    // Event view: fade old events, then draw new ones only where the part's edges moved.
+    // Event view at 15 Hz (every other 30 Hz render): fade old events, draw new ones only where the part's edges moved.
+    viewTick.current += 1;
+    if (viewTick.current & 1) return;
     const { ctx, tex, c } = view;
     ctx.fillStyle = 'rgba(6,10,18,0.35)';
     ctx.fillRect(0, 0, c.width, c.height);
@@ -407,7 +408,7 @@ function Robot({ active }: { active: boolean }) {
       ))}
       {/* conveyor: frame, rollers, belt */}
       <RoundedBox args={[4.6, 0.08, 0.8]} radius={0.02} position={[0.9, 0.48, 0.9]}><meshStandardMaterial color="#111827" roughness={0.85} /></RoundedBox>
-      <group ref={rollers}>
+      <group>
         {Array.from({ length: 12 }, (_, i) => (
           <mesh key={i} position={[-1.2 + i * 0.38, 0.42, 0.9]} rotation={[Math.PI / 2, 0, 0]}><cylinderGeometry args={[0.05, 0.05, 0.76, 10]} /><meshStandardMaterial {...steel} /></mesh>
         ))}
