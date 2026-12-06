@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import NeuronSpikeScene from '../../components/scenes/NeuronSpikeScene.tsx';
+import LayeredNetworkFigure from '../../components/figures/LayeredNetworkFigure.tsx';
 import ChipJourney from '../../components/scenes/ChipJourney.tsx';
 import CameraRig3D from '../../components/scenes/CameraRig3D.tsx';
 import PhotoFigure from '../../components/PhotoFigure.astro';
@@ -36,6 +37,11 @@ import { TimelineFigure, MembraneFigure, OperatorConcepts } from '../../componen
         </p>
       </div>
       <NeuronSpikeScene client:visible />
+    </div>
+    <div class="container">
+      <h3>From one neuron to a small network</h3>
+      <p class="prose">The same integrate-leak-fire rule, repeated in layers: input spikes route to nearby hidden neurons, which route to an output neuron. Step through time and inspect any neuron.</p>
+      <LayeredNetworkFigure client:visible />
     </div>
   </section>
 
