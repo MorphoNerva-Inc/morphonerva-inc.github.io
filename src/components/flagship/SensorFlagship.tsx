@@ -177,7 +177,7 @@ export default function SensorFlagship() {
         .flag-energy{margin-top:1rem;border-top:1px solid var(--border);padding-top:.8rem}
         .flag-qualitative{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin:.7rem 0}
         .flag-qualitative>div{display:grid;gap:.25rem;padding:.8rem;background:var(--surface-subtle);border:1px solid var(--border);border-radius:4px}
-        .flag-qualitative span{font-size:.8rem;color:var(--text-muted)}.flag-qualitative i{font-style:normal;letter-spacing:.45rem;color:var(--accent);font-size:1.1rem}
+        .flag-qualitative span{font-size:.8rem;color:var(--text-muted)}.flag-qualitative i{font-style:normal;letter-spacing:.45rem;color:var(--accent-text);font-size:1.1rem}
         .flag-note{font-size:.85rem;color:var(--text-muted)}
         .flag figcaption{margin-top:.9rem;font-size:.95rem;color:var(--text-muted)}
         .flag figcaption strong,.flag figcaption em{color:var(--text)}
