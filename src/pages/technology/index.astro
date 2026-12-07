@@ -1,6 +1,9 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import NeuronSpikeScene from '../../components/scenes/NeuronSpikeScene.tsx';
+import LayeredNetworkFigure from '../../components/figures/LayeredNetworkFigure.tsx';
+import ChipJourney from '../../components/scenes/ChipJourney.tsx';
+import CameraRig3D from '../../components/scenes/CameraRig3D.tsx';
 import PhotoFigure from '../../components/PhotoFigure.astro';
 import PhotoRow from '../../components/PhotoRow.astro';
 import SensorFlagship from '../../components/flagship/SensorFlagship.tsx';
@@ -35,6 +38,11 @@ import { TimelineFigure, MembraneFigure, OperatorConcepts } from '../../componen
       </div>
       <NeuronSpikeScene client:visible />
     </div>
+    <div class="container">
+      <h3>From one neuron to a small network</h3>
+      <p class="prose">The same integrate-leak-fire rule, repeated in layers: input spikes route to nearby hidden neurons, which route to an output neuron. Step through time and inspect any neuron.</p>
+      <LayeredNetworkFigure client:visible />
+    </div>
   </section>
 
   <section class="section">
@@ -48,6 +56,9 @@ import { TimelineFigure, MembraneFigure, OperatorConcepts } from '../../componen
       <OperatorConcepts client:visible />
     </div>
   </section>
+
+  {/* Image slot: photographs alternate with the interactive figures; see tools/photos/manifest.json. */}
+  <PhotoRow slugs={['prophesee-event-camera-kit']} inset label="Photograph: an event camera" />
 
   <section class="section">
     <div class="container">
@@ -63,12 +74,18 @@ import { TimelineFigure, MembraneFigure, OperatorConcepts } from '../../componen
         a moving object with a camera pan in a synthetic scene. Watch where brightness changes register
         in each case. Energy use depends on the sensor, its readout electronics and the processing that follows.
       </p>
+      <CameraRig3D client:visible />
       <SensorFlagship client:visible />
       <h3 style="margin-top:2rem">Under the hood: sensor, package, die, architecture</h3>
       <p class="prose">Follow a generic sensor module through a package and die to a conceptual set of processing roles. The drawing is theoretical, uses schematic coordinates, and contains no MorphoNerva floorplan or internal data paths.</p>
       <HardwareZoom client:visible />
+      <h3 style="margin-top:2rem">The same zoom, in 3D</h3>
+      <p class="prose">Wafer, die, package and board as an illustrative model: step through, or start the guided tour.</p>
+      <ChipJourney client:visible />
     </div>
   </section>
+
+  <PhotoRow slugs={['transistor-die-bond-wires', 'die-shot-hd61700']} label="Photographs: package and die" />
 
   <section class="section">
     <div class="container">
@@ -94,6 +111,4 @@ import { TimelineFigure, MembraneFigure, OperatorConcepts } from '../../componen
     </div>
   </section>
 
-  {/* Image slot (imagery track): credited photographs; see tools/photos/manifest.json. */}
-  <PhotoRow slugs={['prophesee-event-camera-kit', 'transistor-die-bond-wires', 'die-shot-hd61700']} label="Photographs: sensor, package and die" />
 </BaseLayout>

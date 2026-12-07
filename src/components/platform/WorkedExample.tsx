@@ -376,7 +376,8 @@ function StepBlock({ run, i, t, headingLevel = 'h3' }: { run: ExampleRun; i: num
         <span className="pf-detail-step" style={{ background: LANE_COLOR[b.lane] }}>{String(i + 1).padStart(2, '0')}</span>
         {b.name}: {s.title}
       </H>
-      <div className="pf-step-plot">
+      {/* Focusable so keyboard users can scroll the plot sideways on narrow screens. */}
+      <div className="pf-step-plot" tabIndex={0} role="region" aria-label={`${b.name}: ${s.title}, plot`}>
         {plot}
         {showCurtain && (
           // Compositor-only playback: transforms, no SVG repaint per frame.
@@ -454,7 +455,7 @@ export default function WorkedExample({ staticOnly = false }: { staticOnly?: boo
   // Playback clock: an 8 Hz timer, only while playing and focused. The playhead steps
   // like a scope sweep instead of tweening, so the page renders 8 frames a second, not 60.
   useEffect(() => {
-    if (!playing || !focused || reduced) return;
+    if (!playing || !focused) return;
     const TICK = 1 / 8;
     let hold = 0;
     const id = window.setInterval(() => {
@@ -473,7 +474,7 @@ export default function WorkedExample({ staticOnly = false }: { staticOnly?: boo
       }
     }, TICK * 1000);
     return () => window.clearInterval(id);
-  }, [playing, focused, reduced]);
+  }, [playing, focused]);
 
   if (staticOnly) {
     return (
@@ -518,8 +519,8 @@ export default function WorkedExample({ staticOnly = false }: { staticOnly?: boo
             setShowAll(false);
             if (step === STEPS.length - 1 && t >= T_MS - 1) { setStep(0); setT(0); } else if (TIMED[step] && t >= T_MS - 1) setT(0);
             setPlaying(true);
-          }} disabled={reduced} title={reduced ? 'Autoplay is off because your system asks for reduced motion' : undefined}>
-            {playing ? 'Pause' : 'Play'}
+          }}>
+            {playing ? 'Pause' : reduced ? 'Play (paused for reduced motion)' : 'Play'}
           </button>
           <label>
             <span>t = <output>{shown}</output> ms</span>

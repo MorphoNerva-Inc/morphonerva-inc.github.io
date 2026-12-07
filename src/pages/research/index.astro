@@ -69,6 +69,8 @@ import PhotoRow from '../../components/PhotoRow.astro';
     </div>
   </section>
 
+  {/* Image slot: photographs alternate with the interactive figures; see tools/photos/manifest.json. */}
+  <PhotoRow slugs={['cortical-neuron-microscopy', 'cajal-purkinje-cell', 'cerebellum-silver-stain']} label="Photographs: the biology that inspires the field" />
   <section class="section">
     <div class="container">
       <h2 style="font-size: 1.65rem; margin-bottom: 1rem;">Core Research Questions</h2>
@@ -89,6 +91,7 @@ import PhotoRow from '../../components/PhotoRow.astro';
     </div>
   </section>
 
+  <PhotoRow slugs={['spinnaker-machine']} wide label="Photograph: a published neuromorphic machine" />
   <section class="section">
     <div class="container">
       <h2 style="font-size: 1.65rem; margin-bottom: 1rem;">Interactive Figures</h2>
@@ -99,8 +102,6 @@ import PhotoRow from '../../components/PhotoRow.astro';
     </div>
   </section>
 
-  {/* Image slot (imagery track): credited photographs; see tools/photos/manifest.json. */}
-  <PhotoRow slugs={['spinnaker-machine']} wide label="Photograph: a published neuromorphic machine" />
   <PhotoRow slugs={['darpa-synapse-board', 'neuromorphic-nanowire-network']} label="Photographs: neuromorphic hardware in the literature" />
-  <PhotoRow slugs={['cortical-neuron-microscopy', 'cajal-purkinje-cell', 'cerebellum-silver-stain']} label="Photographs: the biology that inspires the field" />
+
 </BaseLayout>

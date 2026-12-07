@@ -1,6 +1,10 @@
 ---
 import '../styles/global.css';
 import MotionProvider from '../components/MotionProvider.tsx';
+// Photo-caption fonts. Preloaded only on pages with a photograph near the top, where a late font swap
+// reflows the caption and shifts the page (Contact mobile CLS 0.095 -> 0). Elsewhere preloading only delays LCP.
+import fontBody from '@fontsource/inter/files/inter-latin-400-normal.woff2?url';
+import fontMono400 from '@fontsource/jetbrains-mono/files/jetbrains-mono-latin-400-normal.woff2?url';
 
 interface Props {
   title: string;
@@ -9,6 +13,8 @@ interface Props {
   activeNav?: 'home' | 'technology' | 'research' | 'roadmap' | 'about' | 'collaborate' | 'contact' | 'docs' | 'platform';
   includeOrgSchema?: boolean;
   is404?: boolean;
+  /** Preload the photo-caption fonts; set on pages whose first screen includes a photograph. */
+  preloadCaptionFonts?: boolean;
 }
 
 const {
@@ -18,6 +24,7 @@ const {
   activeNav = 'home',
   includeOrgSchema = false,
   is404 = false,
+  preloadCaptionFonts = false,
 } = Astro.props;
 
 const siteUrl = 'https://morphonerva-inc.github.io';
@@ -53,9 +60,13 @@ const navItems = [
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
+  <!-- Declares both themes so phone browsers do not apply their own forced dark mode on top of ours. -->
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#f4f0e6" />
   <title>{title}</title>
   <meta name="description" content={description} />
   <link rel="canonical" href={canonical} />
+  {preloadCaptionFonts && [fontBody, fontMono400].map((href) => <link rel="preload" as="font" type="font/woff2" href={href} crossorigin />)}
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="MorphoNerva" />
   <meta property="og:title" content={title} />
@@ -97,6 +108,8 @@ const navItems = [
         var saved = (q === 'light' || q === 'dark') ? q : localStorage.getItem('theme');
         var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
         document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+        var tc = document.querySelector('meta[name="theme-color"]');
+        if (tc) tc.setAttribute('content', dark ? '#101216' : '#f4f0e6');
       } catch (e) {}
     })();
   </script>
@@ -192,6 +205,8 @@ const navItems = [
         tBtn.addEventListener('click', function() {
           var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
           root.setAttribute('data-theme', next);
+          var tc = document.querySelector('meta[name="theme-color"]');
+          if (tc) tc.setAttribute('content', next === 'dark' ? '#101216' : '#f4f0e6');
           try { localStorage.setItem('theme', next); } catch (e) {}
           syncLabel();
         });
@@ -209,6 +224,27 @@ const navItems = [
           }
         });
       }
+    })();
+  </script>
+  <script is:inline>
+    // One-time note when the system asks for reduced motion: scenes start paused by design.
+    // The visitor's setting is never overridden; each figure has its own Play control.
+    (function () {
+      try {
+        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        if (sessionStorage.getItem('mn-rm-note')) return;
+        var d = document.createElement('div');
+        d.setAttribute('role', 'status');
+        d.style.cssText = 'position:fixed;left:1rem;right:1rem;margin-inline:auto;transform:none;bottom:1rem;z-index:60;width:fit-content;max-width:36rem;background:#0f172a;color:#f1f5f9;border:1px solid #475569;border-radius:10px;padding:.7rem .9rem;font:14px/1.4 system-ui,sans-serif;display:flex;gap:.8rem;align-items:flex-start;box-shadow:0 6px 24px rgba(0,0,0,.35)';
+        d.innerHTML = '<span>Your device has reduced motion turned on, so animated figures start paused. Press Play on any figure to run it. (On Windows: Settings, Accessibility, Visual effects, Animation effects.)</span>';
+        var b = document.createElement('button');
+        b.type = 'button'; b.textContent = 'Dismiss'; b.setAttribute('aria-label', 'Dismiss reduced motion note');
+        b.style.cssText = 'flex:none;background:#e2e8f0;color:#0f172a;border:0;border-radius:6px;padding:.3rem .6rem;font:inherit;cursor:pointer';
+        b.addEventListener('click', function () { d.remove(); });
+        d.appendChild(b);
+        document.body.appendChild(d);
+        sessionStorage.setItem('mn-rm-note', '1');
+      } catch (e) {}
     })();
   </script>
 </body>

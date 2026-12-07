@@ -43,6 +43,8 @@ import { BLOCKS, LANES } from '../../components/platform/blocks';
     </div>
   </section>
 
+  {/* Image slot: photographs alternate with the interactive figures; see tools/photos/manifest.json. */}
+  <PhotoRow slugs={['nist-bicep-readout-chip']} inset label="Photograph: custom readout silicon" />
   <section class="section-flush">
     <div class="container">
       <div class="eyebrow">2 · Architecture</div>
@@ -55,6 +57,7 @@ import { BLOCKS, LANES } from '../../components/platform/blocks';
     </div>
   </section>
 
+  <PhotoRow slugs={['oscilloscope-probes-pcb']} inset label="Photograph: board measurement" />
   <section class="section">
     <div class="container">
       <div class="eyebrow">3 · Worked example</div>
@@ -100,6 +103,7 @@ import { BLOCKS, LANES } from '../../components/platform/blocks';
     </div>
   </section>
 
+  <PhotoRow slugs={['die-shot-hd61700-cells']} wide label="Photograph: standard cells on a die" />
   <section class="section">
     <div class="container split-grid">
       <div>
@@ -139,7 +143,5 @@ import { BLOCKS, LANES } from '../../components/platform/blocks';
       </div>
     </div>
   </section>
-  <PhotoRow slugs={['fpga-board-redpitaya', 'oscilloscope-probes-pcb']} label="Photographs: FPGA target and board measurement" />
-  <PhotoRow slugs={['die-shot-hd61700-cells']} wide label="Photograph: standard cells on a die" />
 
 </BaseLayout>
