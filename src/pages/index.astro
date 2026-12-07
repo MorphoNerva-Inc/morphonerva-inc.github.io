@@ -3,6 +3,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import HeroWavefront from '../components/heroes/HeroWavefront.tsx';
 import SpikeTraceFigure from '../components/figures/SpikeTraceFigure.tsx';
 import ActivityComparison from '../components/ActivityComparison.tsx';
+import ChipJourney from '../components/scenes/ChipJourney.tsx';
+import ApplicationScenes from '../components/scenes/ApplicationScenes.tsx';
 import PhotoRow from '../components/PhotoRow.astro';
 import HeroPhotoFallback from '../components/HeroPhotoFallback.astro';
 ---
@@ -121,38 +123,22 @@ import HeroPhotoFallback from '../components/HeroPhotoFallback.astro';
 
   <section class="section">
     <div class="container">
+      <div class="eyebrow">Context</div>
+      <h2 style="font-size: clamp(1.7rem, 3vw, 2.3rem); margin-bottom: 0.6rem;">From wafer to board</h2>
+      <p class="prose">Where a processing core physically lives: on a die, inside a package, on a board. Step through, or start the guided tour.</p>
+      <ChipJourney client:visible />
+    </div>
+  </section>
+
+  {/* Image slot: photographs alternate with the interactive figures; see tools/photos/manifest.json. */}
+  <PhotoRow slugs={['noaa-buoy-service', 'mass-spectrometer-lab']} label="Photographs: where always-on sensing happens" />
+
+  <section class="section">
+    <div class="container">
       <div class="eyebrow">Applications</div>
       <h2 style="font-size: clamp(1.7rem, 3vw, 2.3rem); margin-bottom: 0.6rem;">Where it matters</h2>
       <p class="prose">Always-on intelligence where power, thermal limits, and communication bandwidth define what is possible.</p>
-      <div class="photo-grid">
-        <article class="photo-card">
-          <img class="rd-dark" src="assets/renders/system-board-dark.webp" alt="Illustrative render of a stylised sensing system board" loading="lazy" width="600" height="375" />
-          <img class="rd-light" src="assets/renders/system-board-light.webp" alt="Illustrative render of a stylised sensing system board" loading="lazy" width="600" height="375" />
-          <div class="photo-card-body">
-            <h3>Machines and infrastructure</h3>
-            <p>Listening for faults in pumps, fans and turbines.</p>
-          </div>
-          <div class="photo-card-foot">Illustrative render, stylised and abstract; not a photograph of MorphoNerva hardware</div>
-        </article>
-        <article class="photo-card">
-          <img class="rd-dark" src="assets/renders/pipeline-sculpture-dark.webp" alt="Illustrative render of a stylised model-to-core pipeline" loading="lazy" width="600" height="375" />
-          <img class="rd-light" src="assets/renders/pipeline-sculpture-light.webp" alt="Illustrative render of a stylised model-to-core pipeline" loading="lazy" width="600" height="375" />
-          <div class="photo-card-body">
-            <h3>Remote and harsh places</h3>
-            <p>Buoys, field stations and instruments on tight power budgets.</p>
-          </div>
-          <div class="photo-card-foot">Illustrative render, stylised and abstract; not a photograph of MorphoNerva hardware</div>
-        </article>
-        <article class="photo-card">
-          <img class="rd-dark" src="assets/renders/core-die-dark.webp" alt="Illustrative render of a stylised neuromorphic core die" loading="lazy" width="600" height="375" />
-          <img class="rd-light" src="assets/renders/core-die-light.webp" alt="Illustrative render of a stylised neuromorphic core die" loading="lazy" width="600" height="375" />
-          <div class="photo-card-body">
-            <h3>Vision and robotics</h3>
-            <p>Reacting to motion with event cameras.</p>
-          </div>
-          <div class="photo-card-foot">Illustrative render, stylised and abstract; not a photograph of MorphoNerva hardware</div>
-        </article>
-      </div>
+      <ApplicationScenes client:visible />
     </div>
   </section>
 
@@ -172,6 +158,4 @@ import HeroPhotoFallback from '../components/HeroPhotoFallback.astro';
   [data-theme="light"] .photo-card img.rd-light{display:block}
 </style>
 
-  {/* Image slot (imagery track): credited photographs; see tools/photos/manifest.json. */}
-  <PhotoRow slugs={['noaa-buoy-service', 'mass-spectrometer-lab']} label="Photographs: where always-on sensing happens" />
 </BaseLayout>

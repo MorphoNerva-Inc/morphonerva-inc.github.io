@@ -39,7 +39,8 @@
 .rt-cell-t.is-partial { fill: var(--text); font-weight: 600; paint-order: stroke; stroke: var(--surface); stroke-width: 4px; }
 .rt-cell-t.is-target { fill: var(--signal-amber); }
 .rt-none { fill: var(--border-strong); }
-.rt-pulse { animation: rt-pulse 2.4s ease-in-out infinite; }
+/* Three beats, then still: an infinite stroke-width animation repaints every frame and kept phone CPUs busy at idle. */
+.rt-pulse { animation: rt-pulse 2.4s ease-in-out 3; }
 @keyframes rt-pulse { 50% { stroke-width: 3; } }
 @media (prefers-reduced-motion: reduce) { .rt-pulse { animation: none; } }
 

@@ -1,5 +1,6 @@
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import './wavefront/hero-wavefront.css';
+import { useIdleReady } from '../../lib/useIdleReady';
 
 const WavefrontDieScene = lazy(() => import('./wavefront/WavefrontDieScene'));
 
@@ -126,7 +127,8 @@ export default function HeroWavefront({ base = '' }: HeroWavefrontProps) {
   }, []);
 
   const frameloop: 'always' | 'demand' | 'never' = !inView ? 'never' : running ? 'always' : 'demand';
-  const showScene = mounted && gl;
+  const idle = useIdleReady();
+  const showScene = mounted && gl && idle;
 
   return (
     <section ref={wrapRef} className={`hc-hero${reduced ? ' hc-reduced' : ''}`} aria-labelledby="hc-title">

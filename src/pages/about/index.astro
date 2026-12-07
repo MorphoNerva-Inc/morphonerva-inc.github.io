@@ -8,6 +8,7 @@ import PhotoRow from '../../components/PhotoRow.astro';
   description="MorphoNerva, Inc. is a US engineering R&D company building neuromorphic computing for edge and scientific sensing."
   canonicalPath="/about/"
   activeNav="about"
+  preloadCaptionFonts
 >
   <div class="ambient-host">
     <AmbientFieldScene client:visible variant="lattice" />
@@ -19,6 +20,9 @@ import PhotoRow from '../../components/PhotoRow.astro';
       </div>
     </section>
   </div>
+
+  {/* Image slot: photographs alternate with the interactive figures; see tools/photos/manifest.json. */}
+  <PhotoRow slugs={['flight-detector-goddard', 'electronics-workbench']} priority label="Photographs: bench work" />
 
   <section class="section">
     <div class="container split-grid">
@@ -50,6 +54,4 @@ import PhotoRow from '../../components/PhotoRow.astro';
     </div>
   </section>
 
-  {/* Image slot (imagery track): credited photographs; see tools/photos/manifest.json. */}
-  <PhotoRow slugs={['flight-detector-goddard', 'electronics-workbench']} label="Photographs: bench work" />
 </BaseLayout>

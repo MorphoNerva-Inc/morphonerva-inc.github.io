@@ -17,9 +17,12 @@ function LayerSvg({ layer }: { layer: Layer }) {
     <>
       {layer.shapes.map((s, i) => {
         if (s.t === 'rect') {
-          const cls = s.k === 'board' ? 'hz-board' : s.k === 'focus' ? 'hz-focus' : 'hz-block';
+          const lab = (s.label || '').toLowerCase();
+          const kind = /sensor|lens|pixel/.test(lab) ? ' hz-k-sensor' : /memory|power|sram|buffer/.test(lab) ? ' hz-k-memory' : /processor|core|compute|neuron|logic|array|router|tile/.test(lab) ? ' hz-k-proc' : '';
+          const cls = s.k === 'board' ? 'hz-board' : s.k === 'focus' ? 'hz-focus' : 'hz-block' + kind;
           return (
             <g key={i}>
+              {s.k !== 'focus' && <rect x={s.x + 6} y={s.y + 6} width={s.w} height={s.h} rx={4} className="hz-depth" />}
               <rect x={s.x} y={s.y} width={s.w} height={s.h} rx={4} className={cls} />
               {s.label && <text x={s.x + 8} y={s.k === 'board' ? s.y + 18 : s.y + s.h / 2 + 4} className="hz-text">{s.label}</text>}
             </g>
@@ -105,6 +108,7 @@ export default function HardwareZoom() {
           </svg>
         )}
         <div className="hz-badge">THEORETICAL · {data.evidence} · generic geometry</div>
+      <p className="hz-legend" aria-label="Colour legend"><span><i style={{ background: 'color-mix(in srgb,#0ea5e9 25%,transparent)', borderColor: '#0284c7' }} />sensor</span><span><i style={{ background: 'color-mix(in srgb,#8b5cf6 25%,transparent)', borderColor: '#7c3aed' }} />memory / power</span><span><i style={{ background: 'color-mix(in srgb,#10b981 25%,transparent)', borderColor: '#059669' }} />processing (conceptual)</span><span><i style={{ borderColor: 'var(--text-muted)' }} />other block</span></p>
       <p className="hz-axis-note">Diagram coordinates: horizontal x and vertical y (schematic units, not physical scale). Legend: outlined region = level boundary; solid blocks = generic component; dashed teal box = area expanded at the next level. Geometry is illustrative only.</p>
       </div>
       <div className="hz-controls" role="group" aria-label="Zoom level">
@@ -136,6 +140,12 @@ export default function HardwareZoom() {
         .hz-bg{fill:var(--bg,#fff)}
         .hz-board{fill:var(--surface-subtle);stroke:var(--border-strong);stroke-width:1.5}
         .hz-block{fill:var(--bg,#fff);stroke:var(--text-muted);stroke-width:1.5}
+        .hz-depth{fill:#000;opacity:.16}
+        .hz-k-sensor{fill:color-mix(in srgb,#0ea5e9 18%,var(--bg,#fff));stroke:#0284c7}
+        .hz-k-memory{fill:color-mix(in srgb,#8b5cf6 18%,var(--bg,#fff));stroke:#7c3aed}
+        .hz-k-proc{fill:color-mix(in srgb,#10b981 20%,var(--bg,#fff));stroke:#059669}
+        .hz-legend{display:flex;flex-wrap:wrap;gap:.3rem 1rem;font-size:.8rem;color:var(--text-muted);margin:.5rem 0 0}
+        .hz-legend i{display:inline-block;width:.8rem;height:.8rem;border-radius:3px;vertical-align:-1px;margin-right:.3rem;border:1.5px solid}
         .hz-focus{fill:none;stroke:var(--accent-teal);stroke-width:2.5;stroke-dasharray:6 4}
         .hz-cell{fill:var(--border);stroke:var(--border-strong)}
         .hz-ball{fill:var(--border-strong)}

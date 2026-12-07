@@ -1,5 +1,5 @@
 {
- "retrieved": "2026-12-04",
+ "retrieved": "2026-12-05",
  "user_agent": "MorphoNervaSiteAssetBot/1.0 (https://morphonerva-inc.github.io; contact via the MorphoNerva-Inc GitHub organization)",
  "photos": {
   "wind-farm-seymour": {
@@ -331,6 +331,46 @@
    "source_artist": "Lesless",
    "shipped_licence": "CC BY-SA 4.0",
    "shipped_credit": "Lesless",
+   "licence_matches": true
+  },
+  "nist-mems-packaged-chips": {
+   "commons": "File:New NIST Reference Materials for MEMS devices (8700921663).jpg",
+   "revision": 1139132091,
+   "permalink": "https://commons.wikimedia.org/w/index.php?oldid=1139132091",
+   "licence_lines": [
+    "This image is in the public domain in the United States because it is a work of the United States Federal Government, specifically an employee of the National Institute of Standards and Technology, under the terms of Title 17, Chapter 1, Section 105 of the US Code."
+   ],
+   "source_licence": "Public domain",
+   "source_artist": "National Institute of Standards and Technology",
+   "shipped_licence": "Public domain",
+   "shipped_credit": "National Institute of Standards and Technology",
+   "licence_matches": true
+  },
+  "nist-bicep-readout-chip": {
+   "commons": "File:BICEP Telescope Camera Superconducting Circuit Chip (13586387733).jpg",
+   "revision": 808194365,
+   "permalink": "https://commons.wikimedia.org/w/index.php?oldid=808194365",
+   "licence_lines": [
+    "This image is in the public domain in the United States because it is a work of the United States Federal Government, specifically an employee of the National Institute of Standards and Technology, under the terms of Title 17, Chapter 1, Section 105 of the US Code."
+   ],
+   "source_licence": "Public domain",
+   "source_artist": "National Institute of Standards and Technology",
+   "shipped_licence": "Public domain",
+   "shipped_credit": "National Institute of Standards and Technology",
+   "licence_matches": true
+  },
+  "streamgage-tohickon-creek": {
+   "commons": "File:USGS gage at Tohickon Creek near Pipersville 09.jpg",
+   "revision": 1270398284,
+   "permalink": "https://commons.wikimedia.org/w/index.php?oldid=1270398284",
+   "licence_lines": [
+    "This file is made available under the Creative Commons CC0 1.0 Universal Public Domain Dedication.",
+    "The person who associated a work with this deed has dedicated the work to the public domain by waiving all of their rights to the work worldwide under copyright law, including all related and neighboring rights, to the extent allowed by law."
+   ],
+   "source_licence": "CC0",
+   "source_artist": "QuincyMorgan",
+   "shipped_licence": "CC0",
+   "shipped_credit": "QuincyMorgan",
    "licence_matches": true
   }
  }

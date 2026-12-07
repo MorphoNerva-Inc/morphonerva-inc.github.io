@@ -2,12 +2,17 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import AmbientFieldScene from '../../components/scenes/AmbientFieldScene.tsx';
 import PhotoRow from '../../components/PhotoRow.astro';
+// Private Google Form URL (responses go to a private Sheet). Set PUBLIC_CONTACT_FORM_URL at build time
+// once the form exists; until then the GitHub issue form stays the only path.
+const formUrl = (import.meta.env.PUBLIC_CONTACT_FORM_URL as string | undefined) ?? 'https://docs.google.com/forms/d/e/1FAIpQLSdbpXJ9BRPc_GwZxARF7IKBtROsFHWNwCoHuKuyOTN7PLdwpw/viewform';
+const ghForm = 'https://github.com/MorphoNerva-Inc/.github/issues/new?template=collaboration.yml';
 ---
 <BaseLayout
   title="Contact · MorphoNerva"
   description="How to reach MorphoNerva, Inc. about pilots, research collaboration or security issues."
   canonicalPath="/contact/"
   activeNav="contact"
+  preloadCaptionFonts
 >
   <div class="ambient-host">
     <AmbientFieldScene client:visible variant="beacon" />
@@ -20,6 +25,8 @@ import PhotoRow from '../../components/PhotoRow.astro';
     </section>
   </div>
 
+  <PhotoRow slugs={['mars-curiosity-remote-sensing']} wide priority label="Photograph: sensing far from power" />
+
   <section class="section">
     <div class="container split-grid">
       <div class="instrument-panel">
@@ -31,7 +38,8 @@ import PhotoRow from '../../components/PhotoRow.astro';
           MorphoNerva, Inc. · Registered US small business (SAM.gov) · GitHub: MorphoNerva-Inc.
         </p>
         <div class="cta-row">
-          <a href="https://github.com/MorphoNerva-Inc/.github/issues/new?template=collaboration.yml" class="btn-primary">Tell us your sensing problem</a>
+          <a href={formUrl ?? ghForm} class="btn-primary" rel="noopener">Tell us your sensing problem</a>
+          {formUrl && <a href={ghForm} class="btn-secondary" rel="noopener">Form not loading? Use GitHub instead</a>}
           <a href="https://github.com/MorphoNerva-Inc/.github/blob/main/SECURITY.md" class="btn-secondary">Security policy</a>
         </div>
       </div>
@@ -42,13 +50,12 @@ import PhotoRow from '../../components/PhotoRow.astro';
           <span class="evidence-tag">static hosting</span>
         </div>
         <p style="font-size: 0.92rem; color: var(--text-muted);">
-          There is no inquiry form on these pages, no analytics, and no tracking cookies. This site is hosted on GitHub Pages, which logs visitor IP addresses for security under GitHub's privacy statement.
+          These pages host no form of their own (the contact form is a Google Form; submitting it sends your answers to Google and to MorphoNerva), no analytics, and no tracking cookies. This site is hosted on GitHub Pages, which logs visitor IP addresses for security under GitHub's privacy statement.
         </p>
       </div>
     </div>
   </section>
 
-  {/* Image slot (imagery track): credited photographs; see tools/photos/manifest.json. */}
-  <PhotoRow slugs={['mars-curiosity-remote-sensing']} wide label="Photograph: sensing far from power" />
-  <PhotoRow slugs={['seismometer-lab', 'weather-station-alpine']} label="Photographs: unattended instruments" />
+  {/* Image slot: photographs sit between the page sections; see tools/photos/manifest.json. */}
+  <PhotoRow slugs={['seismometer-lab', 'streamgage-tohickon-creek']} label="Photographs: unattended instruments" />
 </BaseLayout>

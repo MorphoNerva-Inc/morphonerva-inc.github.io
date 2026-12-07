@@ -41,6 +41,9 @@ const tierMeaning = [
     </div>
   </section>
 
+  {/* Image slot: photographs alternate with the interactive figures; see tools/photos/manifest.json. */}
+  <PhotoRow slugs={['fpga-board-redpitaya', 'nist-mems-packaged-chips']} label="Photographs: from FPGA board to packaged chip" />
+
   <section class="section">
     <div class="container">
       <div class="eyebrow">The five evidence tiers</div>
@@ -65,9 +68,6 @@ const tierMeaning = [
     </div>
   </section>
 
-  {/* Image slot (imagery track): credited photographs; see tools/photos/manifest.json. */}
-  <PhotoRow slugs={['silicon-wafer-12in']} wide label="Photograph: silicon wafer" />
-  <PhotoRow slugs={['fpga-board-redpitaya', 'transistor-die-bond-wires']} label="Photographs: from FPGA board to packaged die" />
   <section class="section">
     <div class="container">
       <div class="eyebrow">Stage by stage</div>
@@ -96,6 +96,8 @@ const tierMeaning = [
       </div>
     </div>
   </section>
+
+  <PhotoRow slugs={['silicon-wafer-12in']} wide label="Photograph: silicon wafer" />
 
   <section class="section">
     <div class="container">

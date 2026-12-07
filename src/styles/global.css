@@ -14,6 +14,7 @@
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
   /* v3.2 identity: paper and ink (light-first). One restrained accent, signal colours kept for data. */
+  color-scheme: only light; /* "only" is the documented opt-out from phone browsers' automatic dark mode */
   --bg: #f4f0e6;
   --surface: #fbf9f3;
   --surface-subtle: #ebe6d9;
@@ -35,6 +36,7 @@
 }
 
 :root[data-theme='dark'] {
+  color-scheme: dark;
   --bg: #101216;
   --surface: #171a20;
   --surface-subtle: #1f232b;

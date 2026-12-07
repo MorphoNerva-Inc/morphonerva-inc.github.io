@@ -73,7 +73,7 @@ export default function SensorFlagship() {
 
   // Single rAF loop, only while playing, visible and focused.
   useEffect(() => {
-    if (!playing || !focused || reduced || !ready) return;
+    if (!playing || !focused || !ready) return;
     let raf = 0; let last = performance.now(); let elapsed = 0;
     const loop = (now: number) => {
       const dt = Math.min(0.05, (now - last) / 1000); last = now;
@@ -86,7 +86,7 @@ export default function SensorFlagship() {
     };
     raf = requestAnimationFrame(loop);
     return () => cancelAnimationFrame(raf);
-  }, [playing, focused, reduced, ready, speed]);
+  }, [playing, focused, ready, speed]);
 
   const stats = useMemo(() => {
     const es = eventStream(scene);
@@ -126,7 +126,7 @@ export default function SensorFlagship() {
         </div>
       </div>
       <div className="flag-controls" role="group" aria-label="Playback">
-        <button type="button" className="btn-ghost" onClick={() => setPlaying((p) => !p)} disabled={reduced} aria-pressed={playing}>{playing ? 'Pause' : 'Play'}</button>
+        <button type="button" className="btn-ghost" onClick={() => setPlaying((p) => !p)} aria-pressed={playing}>{playing ? 'Pause' : reduced ? 'Play (paused for reduced motion)' : 'Play'}</button>
         <button type="button" className="btn-ghost" onClick={() => { setT(0); }}>Replay</button>
         <label>Speed
           <select value={speed} onChange={(e) => setSpeed(Number(e.target.value))}>
@@ -177,7 +177,7 @@ export default function SensorFlagship() {
         .flag-energy{margin-top:1rem;border-top:1px solid var(--border);padding-top:.8rem}
         .flag-qualitative{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin:.7rem 0}
         .flag-qualitative>div{display:grid;gap:.25rem;padding:.8rem;background:var(--surface-subtle);border:1px solid var(--border);border-radius:4px}
-        .flag-qualitative span{font-size:.8rem;color:var(--text-muted)}.flag-qualitative i{font-style:normal;letter-spacing:.45rem;color:var(--accent);font-size:1.1rem}
+        .flag-qualitative span{font-size:.8rem;color:var(--text-muted)}.flag-qualitative i{font-style:normal;letter-spacing:.45rem;color:var(--accent-text);font-size:1.1rem}
         .flag-note{font-size:.85rem;color:var(--text-muted)}
         .flag figcaption{margin-top:.9rem;font-size:.95rem;color:var(--text-muted)}
         .flag figcaption strong,.flag figcaption em{color:var(--text)}

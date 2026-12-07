@@ -40,6 +40,7 @@ const apps = [
   description="Pilot partners, research collaborators and engineers: tell us about your always-on sensing problem."
   canonicalPath="/collaborate/"
   activeNav="collaborate"
+  preloadCaptionFonts
 >
   <div class="ambient-host">
     <AmbientFieldScene client:visible variant="converge" />
@@ -49,12 +50,15 @@ const apps = [
         <h1>Work with us</h1>
         <p class="lead">We're a small engineering team at Prototype 0, looking for people with real sensing problems and people who can help build.</p>
         <div style="margin-top: 1.5rem;">
-          <a href="https://github.com/MorphoNerva-Inc/.github/issues/new?template=collaboration.yml" class="btn-primary">Tell us your sensing problem</a>
-          <p class="figure-caption">A short public form on GitHub. Please keep confidential details out of it; we follow up privately.</p>
+          <a href="../contact/index.html" class="btn-primary">Tell us your sensing problem</a>
+          <p class="figure-caption">A short private contact form. Please keep confidential details out of it; we follow up by email.</p>
         </div>
       </div>
     </section>
   </div>
+
+  {/* Image slot: photographs alternate with the interactive figures; see tools/photos/manifest.json. */}
+  <PhotoRow slugs={['pipeline-inspection-robot', 'robot-arm-factory', 'weather-station-alpine']} priority label="Photographs: candidate application settings" />
 
   <section class="section" id="applications">
     <div class="container">
@@ -85,6 +89,8 @@ const apps = [
     </div>
   </section>
 
+  <PhotoRow slugs={['nasa-engineers-lab']} wide label="Photograph: bench evaluation" />
+
   <section class="section">
     <div class="container">
       <h2 style="font-size: 1.55rem; margin-bottom: 1rem;">Who we want to hear from</h2>
@@ -105,7 +111,4 @@ const apps = [
     </div>
   </section>
 
-  {/* Image slot (imagery track): credited photographs; see tools/photos/manifest.json. */}
-  <PhotoRow slugs={['nasa-engineers-lab']} wide label="Photograph: bench evaluation" />
-  <PhotoRow slugs={['pipeline-inspection-robot', 'robot-arm-factory', 'weather-station-alpine']} label="Photographs: candidate application settings" />
 </BaseLayout>

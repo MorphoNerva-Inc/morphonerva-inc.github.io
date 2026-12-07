@@ -249,8 +249,10 @@ export default function EventCameraScene() {
     };
   }, []);
 
-  const active = running && visible && !reduced && webgl;
-  const showCanvas = !reduced && webgl;
+  // Reduced-motion starts paused (calm default) but the visitor can opt in with Play;
+  // a hard lock made the scenes look frozen on desktops with OS animation effects off.
+  const active = running && visible && webgl;
+  const showCanvas = webgl;
 
   return (
     <figure className="camera-island" ref={root} data-gsap-reveal aria-labelledby="camera-fig-title">
@@ -274,11 +276,11 @@ export default function EventCameraScene() {
           <CameraPoster />
         )}
         <div className="island-controls" role="group" aria-label="Sensor comparison controls">
-          <button className="btn-ghost" type="button" aria-pressed={running} disabled={reduced || !webgl} onClick={() => setRunning((v) => !v)}>
-            {running ? 'Pause' : reduced ? 'Paused for reduced motion' : 'Play'}
+          <button className="btn-ghost" type="button" aria-pressed={running} disabled={!webgl} onClick={() => setRunning((v) => !v)}>
+            {running ? 'Pause' : reduced ? 'Play (paused for reduced motion)' : 'Play'}
           </button>
           <button
-            className="btn-ghost" type="button" aria-pressed={moving} disabled={reduced || !webgl}
+            className="btn-ghost" type="button" aria-pressed={moving} disabled={!webgl}
             style={moving ? { background: 'var(--accent)', color: '#fff', borderColor: 'var(--accent)' } : undefined}
             onClick={() => setMoving((v) => !v)}
           >

@@ -370,8 +370,7 @@
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2N1307_transistor_die_with_bond_wires_attached.jpg",
   "pages": [
-   "technology",
-   "roadmap"
+   "technology"
   ],
   "widths": [
    480,
@@ -394,7 +393,6 @@
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "sourceUrl": "https://commons.wikimedia.org/wiki/File:RedPitaya_STEMLab_FPGA_v1.1_topview.jpg",
   "pages": [
-   "platform",
    "roadmap"
   ],
   "widths": [
@@ -510,8 +508,7 @@
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "sourceUrl": "https://commons.wikimedia.org/wiki/File:22_August_2020,_automatic_weather_station,_Monte_Generoso.jpg",
   "pages": [
-   "collaborate",
-   "contact"
+   "collaborate"
   ],
   "widths": [
    480,
@@ -569,6 +566,75 @@
   "aspect": [
    3379,
    2534
+  ],
+  "graded": true,
+  "status": "new"
+ },
+ "nist-mems-packaged-chips": {
+  "alt": "Two small chips mounted in open ceramic packages with fine bond wires, on a breadboard beside a door key for scale.",
+  "caption": "Two NIST reference chips in open ceramic packages, with a key for scale. Packaging is the step between a finished die and a board, the late end of any silicon roadmap.",
+  "credit": "National Institute of Standards and Technology",
+  "licence": "Public domain",
+  "licenceUrl": "",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:New_NIST_Reference_Materials_for_MEMS_devices_(8700921663).jpg",
+  "pages": [
+   "roadmap"
+  ],
+  "widths": [
+   480,
+   960,
+   1600
+  ],
+  "fallback": "nist-mems-packaged-chips-960.jpg",
+  "aspect": [
+   3840,
+   2560
+  ],
+  "graded": false,
+  "status": "new"
+ },
+ "nist-bicep-readout-chip": {
+  "alt": "A long, narrow chip with rows of circuit structures, lying on a grey woven background.",
+  "caption": "A NIST readout chip of the kind built into the BICEP2 telescope camera: custom silicon that gathers signals from many detectors into one time stream. A toolchain has to bridge from a model to circuits like this.",
+  "credit": "National Institute of Standards and Technology",
+  "licence": "Public domain",
+  "licenceUrl": "",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:BICEP_Telescope_Camera_Superconducting_Circuit_Chip_(13586387733).jpg",
+  "pages": [
+   "platform"
+  ],
+  "widths": [
+   480,
+   960,
+   1600
+  ],
+  "fallback": "nist-bicep-readout-chip-960.jpg",
+  "aspect": [
+   3132,
+   2088
+  ],
+  "graded": false,
+  "status": "new"
+ },
+ "streamgage-tohickon-creek": {
+  "alt": "A square concrete gage house at the edge of a creek, among autumn trees, with the water reflecting the sky.",
+  "caption": "A river streamgage on a Pennsylvania creek. Gauges like this report water levels around the clock from places with no staff and little power.",
+  "credit": "QuincyMorgan",
+  "licence": "CC0",
+  "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:USGS_gage_at_Tohickon_Creek_near_Pipersville_09.jpg",
+  "pages": [
+   "contact"
+  ],
+  "widths": [
+   480,
+   960,
+   1600
+  ],
+  "fallback": "streamgage-tohickon-creek-960.jpg",
+  "aspect": [
+   3840,
+   2560
   ],
   "graded": true,
   "status": "new"
