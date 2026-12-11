@@ -36,7 +36,7 @@ const SCENES: { id: SceneId; label: string; env: string; sensor: string; change:
     id: 'robot', label: 'Robot vision',
     env: 'Robot arm over a conveyor in a workcell', sensor: 'Event camera on the wrist',
     change: 'A part crosses the view; only its moving edges respond',
-    out: 'Core flags "object moved" with microsecond-scale timestamps',
+    out: "Core flags \"object moved\" from the sensor's microsecond-scale event stream",
   },
 ];
 
@@ -227,7 +227,7 @@ function Machine({ active }: { active: boolean }) {
   return (
     <group position={[-3.3, 0, 0]}>
       {/* concrete floor with safety walkway markings */}
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[1.6, 0.002, 0]}><planeGeometry args={[12, 6]} /><meshStandardMaterial color="#2a2f36" roughness={0.95} /></mesh>
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[1.6, 0.002, -3]}><planeGeometry args={[12, 22]} /><meshStandardMaterial color="#2a2f36" roughness={0.95} /></mesh>
       {Array.from({ length: 12 }, (_, i) => (
         <mesh key={i} rotation={[-Math.PI / 2, 0, -0.6]} position={[-1.2 + i * 0.32, 0.004, 1.35]}><planeGeometry args={[0.12, 0.5]} /><meshStandardMaterial color={i % 2 ? '#111827' : '#eab308'} roughness={0.8} /></mesh>
       ))}
@@ -288,7 +288,9 @@ function Buoy({ active }: { active: boolean }) {
   const buoy = useRef<THREE.Group>(null);
   const lamp = useRef<THREE.MeshStandardMaterial>(null);
   const t = useRef(0);
-  const geo = useMemo(() => new THREE.PlaneGeometry(40, 34, 48, 32), []);
+  // Oversized toward the camera: the aspect-aware pull-back on narrow screens must
+  // never reveal the plane's near edge against the background.
+  const geo = useMemo(() => new THREE.PlaneGeometry(64, 64, 56, 44), []);
   const frame = useRef(0);
   useFrame((_, raw) => {
     if (!active) return;
@@ -313,7 +315,7 @@ function Buoy({ active }: { active: boolean }) {
   return (
     <group position={[-0.6, 0, 0]}>
       <Sky top="#0b2a4a" bottom="#5b7c99" />
-      <mesh geometry={geo} rotation={[-Math.PI / 2, 0, 0]} position={[1.2, 0.02, -12]}>
+      <mesh geometry={geo} rotation={[-Math.PI / 2, 0, 0]} position={[1.2, 0.02, -14]}>
         <meshStandardMaterial color="#0b3a5c" roughness={0.18} metalness={0.35} />
       </mesh>
       {/* distant headland on the horizon */}
@@ -399,7 +401,7 @@ function Robot({ active }: { active: boolean }) {
   return (
     <group position={[-3.1, 0, 0]}>
       {/* workcell floor and safety fence */}
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[1.4, 0.002, 0]}><planeGeometry args={[12, 6]} /><meshStandardMaterial color="#2b3038" roughness={0.9} /></mesh>
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[1.4, 0.002, -3]}><planeGeometry args={[12, 22]} /><meshStandardMaterial color="#2b3038" roughness={0.9} /></mesh>
       {[-1.6, -0.4, 0.8, 2.0, 3.2].map((x) => (
         <group key={x}>
           <mesh position={[x, 0.8, -1.5]}><boxGeometry args={[0.06, 1.6, 0.06]} /><meshStandardMaterial color="#eab308" roughness={0.6} /></mesh>
@@ -503,6 +505,19 @@ export function fitCamera(camera: THREE.Camera, size: { width: number; height: n
   cam.lookAt(0, lookY, 0);
 }
 
+/** Half-widths the camera must cover per scene: the machine's pump pipe and
+ *  background column reach further left than the other scenes' content. */
+const SCENE_WIDTH: Record<SceneId, number> = { machine: 10.8, buoy: 9.2, robot: 9.2 };
+
+/** Refit the camera on mount and on every resize (rotation, window resize),
+ *  so the sensor → events → core chain stays framed at any viewport. */
+function FitCam({ id }: { id: SceneId }) {
+  const camera = useThree((s) => s.camera);
+  const size = useThree((s) => s.size);
+  useEffect(() => { fitCamera(camera, size, 6.6, SCENE_WIDTH[id], 0.95); }, [camera, size, id]);
+  return null;
+}
+
 function hasWebGL(): boolean {
   try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch { return false; }
 }
@@ -535,7 +550,8 @@ export default function ApplicationScenes() {
       </div>
       <div className="appscene__stage">
         {mounted && webgl ? (
-          <Canvas dpr={[1, 1.25]} camera={{ position: [0.2, 2.6, 6.6], fov: 38 }} onCreated={({ camera, size }) => fitCamera(camera, size, 6.6, 9.2, 0.95)} frameloop="demand" gl={{ antialias: true, alpha: true }} key={id}>
+          <Canvas dpr={[1, 1.25]} camera={{ position: [0.2, 2.6, 6.6], fov: 38 }} frameloop="demand" gl={{ antialias: true, alpha: true }} key={id}>
+            <FitCam id={id} />
             <World id={id} active={active} />
           </Canvas>
         ) : (

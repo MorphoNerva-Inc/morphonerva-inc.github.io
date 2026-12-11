@@ -132,7 +132,7 @@ export default function HardwareZoom() {
         Each level is drawn from a swappable data file and presents generic, public-level geometry for a sensor module, package, die and conceptual processing blocks. It is <em>not</em> a MorphoNerva floorplan or measured design. The zoom is reversible; with reduced motion, each level remains a static step and the strip above shows all four. <em>Hardware takeaway: package, die and processing diagrams communicate different physical and functional scales; a public schematic can explain those relationships without exposing a product layout.</em>
       </figcaption>
       <style>{`
-        .hz{margin:0}
+        .hz{margin:1.2rem 0 0}
         .hz-label{font:600 .72rem var(--font-mono,monospace);margin:0 0 .35rem;color:var(--text)}
         .hz-axis-note{font-size:.78rem;color:var(--text-muted);margin:.5rem 0}
         .hz-stage{position:relative;border:1px solid var(--border);border-radius:10px;overflow:hidden;background:var(--surface-subtle)}

@@ -1,4 +1,4 @@
-import { Canvas, useFrame } from '@react-three/fiber';
+import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { useMotionFocus } from '../../lib/motionFocus';
@@ -147,6 +147,21 @@ function hasWebGL(): boolean {
   try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch { return false; }
 }
 
+/** Scale the camera distance to the viewport aspect on mount and on every
+ *  resize (rotation, window resize), so the rig stays framed at any width. */
+function RigFit() {
+  const camera = useThree((s) => s.camera);
+  const size = useThree((s) => s.size);
+  useEffect(() => {
+    const c = camera as THREE.PerspectiveCamera;
+    const aspect = size.width / Math.max(size.height, 1);
+    const k = Math.max(1, 1.45 / aspect);
+    c.position.set(4.2 * k, 2.2 * k, 7.4 * k);
+    c.lookAt(-0.3, 0, -1.2);
+  }, [camera, size]);
+  return null;
+}
+
 export default function CameraRig3D() {
   const root = useRef<HTMLElement>(null);
   const focused = useMotionFocus(root);
@@ -175,7 +190,8 @@ export default function CameraRig3D() {
     <figure className="crig" ref={root} aria-labelledby="crig-cap">
       <div className="crig__stage">
         {mounted && webgl ? (
-          <Canvas dpr={[1, 1.5]} frameloop={active ? 'always' : 'demand'} camera={{ position: [4.2, 2.2, 7.4], fov: 40 }} gl={{ antialias: true, alpha: true }} onCreated={({ camera, size }) => { const c = camera as THREE.PerspectiveCamera; const aspect = size.width / Math.max(size.height, 1); const k = Math.max(1, 1.45 / aspect); c.position.set(4.2 * k, 2.2 * k, 7.4 * k); c.lookAt(-0.3, 0, -1.2); }}>
+          <Canvas dpr={[1, 1.5]} frameloop={active ? 'always' : 'demand'} camera={{ position: [4.2, 2.2, 7.4], fov: 40 }} gl={{ antialias: true, alpha: true }}>
+            <RigFit />
             <Rig sim={sim} active={active} onTick={onTick} />
           </Canvas>
         ) : (
