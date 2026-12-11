@@ -138,7 +138,6 @@ export default function PlatformExplorer() {
                 tabIndex={0}
                 role="button"
                 aria-pressed={isSel}
-                aria-label={`Step ${b.step}, ${b.name}: ${b.gist}`}
                 onClick={() => setSelected(b.id)}
                 onKeyDown={(e) => {
                   if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setSelected(b.id); }

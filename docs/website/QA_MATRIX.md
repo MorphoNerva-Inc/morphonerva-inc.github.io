@@ -117,6 +117,7 @@ Every route at desktop and phone size, light and dark (32 runs), after a full sc
 - **Fixed in `aab4e3c`:** Platform prose and reference links are underlined, and the scrollable plots are focusable, named regions.
 - **Fixed in `1ff2916`:** the Technology sensing-pattern glyphs (2.96:1 in dark theme) use the text-safe accent colour.
 - **Now (`01cea0a`):** 0 violations on all 8 routes, desktop and phone, light and dark.
+- **Follow-up (v3.3.1, MORP-252 item 4):** axe-core **4.14.1** (default WCAG 2.0/2.1 A+AA ruleset) reported `label-content-name-mismatch` (serious) on 6 Platform and 4 Roadmap nodes plus `heading-order` on Roadmap — measured at the v3.3 polish gate against markup that passed 4.10.3, and also present on live v3.2. Fixed at the v3.3.1 head: the six Platform block buttons (`PlatformExplorer.tsx`) and four Roadmap phase buttons (`RoadmapTracker.tsx`) now take their accessible names from their visible content instead of paraphrased `aria-label`s, and the Roadmap stage subheadings are `h3` (was `h4` skipping a level, `roadmap/index.astro` + `roadmap.css`). Re-run with 4.14.1 on Platform, Roadmap and Home (desktop 1440×900 and phone 390×844, light theme, after a full scroll): **0 violations of the two rules, and 0 violations of the full default ruleset**. Probe scripts kept outside the site tree (`axe-check.py`, `axe-full.py`).
 
 ### Lighthouse 12.8.2 (mobile, default simulated throttling)
 

@@ -82,13 +82,13 @@ const tierMeaning = [
             </div>
             <div>
               <p>{p.statusNote}</p>
-              <h4>What is proven</h4>
+              <h3 className="rt-h">What is proven</h3>
               <ul>{p.proven.map((it) => <li>{it.text}{it.label && <span class="rt-ev">{it.label}</span>}</li>)}</ul>
-              <h4>What is next</h4>
+              <h3 className="rt-h">What is next</h3>
               <ul>{p.next.map((it) => <li>{it.text}</li>)}</ul>
-              <h4>Gate</h4>
+              <h3 className="rt-h">Gate</h3>
               <p>{p.gate}</p>
-              <h4>When</h4>
+              <h3 className="rt-h">When</h3>
               <p>{p.when}</p>
             </div>
           </article>

@@ -90,6 +90,8 @@ a:hover, a:focus-visible { text-decoration: underline; text-underline-offset: 4p
 .site-header {
   position: sticky; top: 0; z-index: 50;
   background: var(--nav-bg);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--border);
 }
 .nav-inner {
@@ -228,7 +230,20 @@ main { flex: 1; }
 }
 
 /* Tables */
-.table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
+.table-wrap {
+  overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface);
+  /* Visible scroll cue on narrow screens: edge shadows fade as the table reaches each end. */
+  background-image:
+    linear-gradient(to right, var(--surface) 30%, transparent),
+    linear-gradient(to right, transparent, var(--surface) 70%),
+    linear-gradient(to right, color-mix(in srgb, var(--text) 18%, transparent), transparent),
+    linear-gradient(to left, color-mix(in srgb, var(--text) 18%, transparent), transparent);
+  background-repeat: no-repeat;
+  background-size: 3rem 100%, 3rem 100%, 1.25rem 100%, 1.25rem 100%;
+  background-position: 0 0, 100% 0, 0 0, 100% 0;
+  background-attachment: local, local, scroll, scroll;
+}
+.table-wrap .evidence-tag { white-space: nowrap; }
 table { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.92rem; }
 th, td { padding: 0.85rem 1rem; border-bottom: 1px solid var(--border); vertical-align: top; }
 th { font-family: var(--font-mono); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); background: var(--surface-subtle); }

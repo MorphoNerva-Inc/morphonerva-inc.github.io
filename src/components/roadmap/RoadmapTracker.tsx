@@ -104,7 +104,6 @@ export default function RoadmapTracker() {
                   role="button"
                   tabIndex={0}
                   aria-pressed={active}
-                  aria-label={`Phase ${ph.n}: ${ph.name}. Status ${ph.status}. Highest evidence tier reached: ${highestReached(ph.cells)}.`}
                   onMouseEnter={() => setSel(i)}
                   onFocus={() => setSel(i)}
                   onClick={() => setSel(i)}
