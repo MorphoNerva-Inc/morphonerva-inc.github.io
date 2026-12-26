@@ -168,9 +168,9 @@ export default function NeuronCanvas({ sim, active, meter, readout }: { sim: Neu
     <Canvas
       dpr={[1, typeof window !== 'undefined' && window.innerWidth < 720 ? 1.35 : 1.75]}
       camera={{ position: [0.7, 1.5, 5.4], fov: 42 }}
-      frameloop={active ? 'always' : 'never'}
+      frameloop={active ? 'always' : 'demand'}
       gl={{ antialias: true, alpha: true }}
-      onPointerDown={() => { sim.inject += 0.45; }}
+      onPointerDown={() => { if (active) sim.inject += 0.45; }}
     >
       <ambientLight intensity={0.75} />
       <pointLight position={[-3, 4, 3]} intensity={30} color="#67e8f9" />
