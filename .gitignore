@@ -11,3 +11,4 @@ tools/photos/.cache/
 docs/perf/receipts/
 src/components/platform/perf/*.json
 docs/website/qa/receipts/
+.wrangler/

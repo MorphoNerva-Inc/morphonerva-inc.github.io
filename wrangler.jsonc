@@ -1,0 +1,13 @@
+{
+  // Cloudflare Workers Static Assets configuration for the static build.
+  // Local check: npm run build && npx wrangler@4 dev
+  "name": "morphonerva-site",
+  "compatibility_date": "2026-12-26",
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  "workers_dev": true,
+  "preview_urls": true
+}
