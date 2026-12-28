@@ -107,7 +107,7 @@ export default function NeuronSpikeScene() {
           <button className="btn-ghost" type="button" aria-pressed={running} disabled={!webgl} onClick={() => setRunning((v) => !v)}>
             {running ? 'Pause' : reduced ? 'Play (paused for reduced motion)' : 'Play'}
           </button>
-          <button className="btn-ghost" type="button" disabled={!webgl} onClick={() => { sim.inject += 0.45; }}>
+          <button className="btn-ghost" type="button" disabled={!webgl || !running} onClick={() => { sim.inject += 0.45; }}>
             Inject input
           </button>
           <label className="island-slider">
