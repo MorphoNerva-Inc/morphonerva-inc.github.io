@@ -58,4 +58,28 @@
       setTheme(e.matches ? 'dark' : 'light');
     }
   });
+
+  // A deterministic, user-controlled scrubber for the paired DSEC recording.
+  const eventDemo = document.getElementById('event-demo');
+  const eventScrubber = document.getElementById('event-demo-scrubber');
+  const eventPosition = document.getElementById('event-demo-position');
+  const eventSprite = eventDemo && eventDemo.querySelector('.event-demo-sprite');
+  if (eventDemo && eventScrubber && eventPosition && eventSprite) {
+    const columns = 6;
+    const rows = 5;
+    const frameCount = 30;
+    const renderEventFrame = () => {
+      const frame = Number(eventScrubber.value);
+      const column = frame % columns;
+      const row = Math.floor(frame / columns);
+      const x = columns > 1 ? (column / (columns - 1)) * 100 : 0;
+      const y = rows > 1 ? (row / (rows - 1)) * 100 : 0;
+      eventSprite.style.backgroundPosition = `${x}% ${y}%`;
+      eventPosition.value = `Sample ${frame + 1} of ${frameCount}`;
+      eventScrubber.setAttribute('aria-valuetext', `Sample ${frame + 1} of ${frameCount}`);
+    };
+    eventDemo.classList.add('is-scrubbable');
+    eventScrubber.addEventListener('input', renderEventFrame);
+    renderEventFrame();
+  }
 })();

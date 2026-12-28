@@ -75,12 +75,22 @@
         <div class="section-header">
           <h2>Sensors can work the same way</h2>
         </div>
-        <div class="page-lead-figure" style="margin: 1.5rem 0 1.75rem;">
-          <img src="../assets/images/event-camera-comparison.jpg" alt="Event-camera comparison: conventional video frames vs sparse event stream" class="page-lead-img">
-          <div class="figure-caption">
-            Same scene: conventional frame camera (top) versus asynchronous event-based sensor (bottom).
+        <figure class="event-demo" id="event-demo">
+          <div class="event-demo-labels" aria-hidden="true">
+            <span>Recorded event stream</span>
+            <span>Synchronized color frame</span>
           </div>
-        </div>
+          <img class="event-demo-fallback" src="../assets/images/dsec-event-frame-fallback.png" alt="A recorded Zurich street scene shown as event-camera brightness changes beside its synchronized color frame. A truck, cars, buildings and a pedestrian appear in both views.">
+          <div class="event-demo-sprite" role="img" aria-label="Recorded event-camera changes and synchronized color-camera frames from the same Zurich street scene."></div>
+          <div class="event-demo-controls">
+            <label for="event-demo-scrubber">Scrub the recorded segment</label>
+            <input id="event-demo-scrubber" type="range" min="0" max="29" value="0" step="1" aria-describedby="event-demo-position">
+            <output id="event-demo-position" for="event-demo-scrubber" aria-live="polite">Sample 1 of 30</output>
+          </div>
+          <figcaption class="figure-caption">
+            Recorded third-party data from the DSEC driving dataset: synchronized event-camera changes and color frames from the same street scene. This is not MorphoNerva hardware or a performance measurement.
+          </figcaption>
+        </figure>
         <p style="font-size: 1.1rem; line-height: 1.7; color: var(--text-main);">
           An event camera reports only what changes in the scene, as a sparse stream of events. Microphones and vibration sensors can be read the same way. A processor built for events can skip the quiet parts instead of crunching them.
         </p>
