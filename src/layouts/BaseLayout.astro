@@ -27,7 +27,7 @@ const {
   preloadCaptionFonts = false,
 } = Astro.props;
 
-const siteUrl = 'https://morphonerva-inc.github.io';
+const siteUrl = 'https://morphonerva.com';
 const canonical = `${siteUrl}${canonicalPath}`;
 const ogImage = `${siteUrl}/assets/images/og-image.png`;
 const depth = canonicalPath.split('/').filter(Boolean).length;
@@ -59,7 +59,6 @@ const navItems = [
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="robots" content="noindex, nofollow" />
   <!-- Declares both themes so phone browsers do not apply their own forced dark mode on top of ours. -->
   <meta name="color-scheme" content="light dark" />
   <meta name="theme-color" content="#f4f0e6" />

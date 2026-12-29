@@ -1,8 +1,8 @@
 # MorphoNerva, Inc. — public website
 
-Source for the public website of **MorphoNerva, Inc.**, served by GitHub Pages at **<https://morphonerva-inc.github.io>**.
+Source for the public website of **MorphoNerva, Inc.**, served by Cloudflare Workers Static Assets at **<https://morphonerva.com>** (GitHub Pages at <https://morphonerva-inc.github.io> kept live during the 30-day rollback window).
 
-> **Preview status.** The site is published with `noindex, nofollow` and a `Disallow: /` robots file until launch. Do not remove either without the release sign-off.
+> **Launch status.** Indexing enabled on `https://morphonerva.com` per founder sign-off (2026-12-29). The `*.workers.dev` preview host continues to send `X-Robots-Tag: noindex, nofollow`.
 
 ## About the company
 
