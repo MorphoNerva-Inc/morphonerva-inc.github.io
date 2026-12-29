@@ -2,6 +2,9 @@ name: Build and Deploy Astro static site to GitHub Pages
 
 on:
   workflow_dispatch:
+  schedule:
+    # Auto-retire GitHub Pages to a redirect-only site after the 30-day rollback window (2027-01-28).
+    - cron: '0 12 28 1 *'
   pull_request:
     branches:
       - main
@@ -22,23 +25,61 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Decide full rollback site vs. redirect-only site
+        id: mode
+        run: |
+          if [ "$(date -u +%Y%m%d)" -ge "20270128" ] && curl -fsS -o /dev/null --max-time 15 https://morphonerva.com/; then
+            echo "retire=true" >> "$GITHUB_OUTPUT"
+            echo "30-day rollback window passed and https://morphonerva.com/ is HTTP 200; publishing redirect-only GitHub Pages."
+          else
+            echo "retire=false" >> "$GITHUB_OUTPUT"
+            echo "Keeping full GitHub Pages rollback site."
+          fi
       - name: Setup Node
+        if: steps.mode.outputs.retire != 'true'
         uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
       - name: Install dependencies
+        if: steps.mode.outputs.retire != 'true'
         run: npm ci
       - name: Build Astro static site
+        if: steps.mode.outputs.retire != 'true'
         run: npx astro telemetry disable && npm run build
+      - name: Build redirect-only fallback site
+        if: steps.mode.outputs.retire == 'true'
+        run: |
+          rm -rf dist && mkdir -p dist
+          cat > dist/index.html <<'EOF'
+          <!DOCTYPE html>
+          <html lang="en">
+          <head>
+            <meta charset="UTF-8" />
+            <title>MorphoNerva, Inc. — Moved to morphonerva.com</title>
+            <link rel="canonical" href="https://morphonerva.com/" />
+            <meta http-equiv="refresh" content="0; url=https://morphonerva.com/" />
+            <script>
+              (function () {
+                var target = "https://morphonerva.com" + location.pathname + location.search + location.hash;
+                location.replace(target);
+              })();
+            </script>
+          </head>
+          <body>
+            <p>MorphoNerva has moved to <a href="https://morphonerva.com/">https://morphonerva.com/</a>.</p>
+          </body>
+          </html>
+          EOF
+          cp dist/index.html dist/404.html
       - name: Upload Pages artifact
-        if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+        if: github.event_name == 'push' || github.event_name == 'workflow_dispatch' || github.event_name == 'schedule'
         uses: actions/upload-pages-artifact@v3
         with:
           path: ./dist
 
   deploy:
-    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch' || github.event_name == 'schedule'
     needs: build
     runs-on: ubuntu-latest
     permissions:
