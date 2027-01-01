@@ -1,0 +1,8 @@
+# Commit identities that may appear in a pull request to main, one email per line.
+# Company and company-bot identities only. Never add a personal address.
+noreply@github.com
+361389155+morphonerva-bot[bot]@users.noreply.github.com
+
+# allow, warn or fail.
+other-bots: warn
+agent-branches: warn

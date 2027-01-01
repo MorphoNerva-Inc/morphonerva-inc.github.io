@@ -1,0 +1,44 @@
+name: Disclosure guard
+
+on:
+  pull_request:
+    branches:
+      - main
+    # "edited" re-runs the check when the title changes.
+    types: [opened, synchronize, reopened, edited, ready_for_review]
+
+permissions:
+  contents: read
+
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Test the guard
+        run: python3 -B -m unittest discover -s tools -p 'test_disclosure_guard.py' -v
+      - name: Check the pull request
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          PR_BRANCH: ${{ github.event.pull_request.head.ref }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          # Use the base branch's guard and allowlist, so a pull request cannot
+          # loosen its own check. The head copy is used only before the base has one.
+          trusted="$RUNNER_TEMP/guard"
+          mkdir -p "$trusted"
+          for file in tools/disclosure_guard.py .github/disclosure-allowlist.txt; do
+            if git cat-file -e "$BASE_SHA:$file" 2>/dev/null; then
+              git show "$BASE_SHA:$file" > "$trusted/$(basename "$file")"
+            else
+              cp "$file" "$trusted/"
+            fi
+          done
+          python3 -I -B "$trusted/disclosure_guard.py" \
+            --allowlist "$trusted/disclosure-allowlist.txt" \
+            --base "$BASE_SHA" --head "$HEAD_SHA"
