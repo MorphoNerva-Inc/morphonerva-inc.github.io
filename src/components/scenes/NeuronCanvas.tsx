@@ -1,20 +1,26 @@
-import { Canvas, useFrame } from '@react-three/fiber';
-import { useMemo, useRef } from 'react';
+import { Canvas, useFrame, useThree } from '@react-three/fiber';
+import { useLayoutEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
 import { DENDRITES, PULSE_PERIOD, SPIKE_TRAVEL, REST, stepSim, type NeuronSim } from './neuronSim';
+import { AXON_CURVE, DENDRITE_DIRS, neuronFraming } from './neuronFraming';
 
-/** Fan of dendrite directions (unit vectors, upper-left hemisphere). */
-const DENDRITE_DIRS = Array.from({ length: DENDRITES }, (_, i) => {
-  const a = Math.PI * (0.62 + (i / (DENDRITES - 1)) * 0.76);
-  return new THREE.Vector3(Math.cos(a), 0.55 + 0.12 * Math.sin(i * 2.1), Math.sin(a) * 0.55).normalize();
-});
+/** Keeps the neuron framed inside the overlay-free stage area on every viewport size. */
+function CameraRig() {
+  const { camera, size, invalidate } = useThree();
+  const framing = useMemo(() => neuronFraming(size.width, size.height), [size.width, size.height]);
+  useLayoutEffect(() => {
+    camera.position.set(framing.position[0], framing.position[1], framing.position[2]);
+    camera.lookAt(framing.target[0], framing.target[1], framing.target[2]);
+    if (camera instanceof THREE.PerspectiveCamera) {
+      camera.fov = framing.fov;
+      camera.aspect = size.width / size.height;
+    }
+    camera.updateProjectionMatrix();
+    invalidate();
+  }, [camera, framing, size.width, size.height, invalidate]);
+  return null;
+}
 
-const AXON_CURVE = new THREE.CatmullRomCurve3([
-  new THREE.Vector3(0.5, -0.12, 0),
-  new THREE.Vector3(1.3, -0.34, 0.12),
-  new THREE.Vector3(2.2, -0.5, -0.1),
-  new THREE.Vector3(3.1, -0.42, 0.08),
-]);
 function Soma({ sim, active }: { sim: NeuronSim; active: boolean }) {
   const mesh = useRef<THREE.Mesh>(null);
   const glow = useRef<THREE.PointLight>(null);
@@ -172,6 +178,7 @@ export default function NeuronCanvas({ sim, active, meter, readout }: { sim: Neu
       gl={{ antialias: true, alpha: true }}
       onPointerDown={() => { if (active) sim.inject += 0.45; }}
     >
+      <CameraRig />
       <ambientLight intensity={0.75} />
       <pointLight position={[-3, 4, 3]} intensity={30} color="#67e8f9" />
       <pointLight position={[3, 2, -2]} intensity={22} color="#a78bfa" />
