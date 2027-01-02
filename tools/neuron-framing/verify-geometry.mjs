@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { createRequire } from 'node:module';
-import { fileURLToPath, pathToFileURL } from 'node:url';
+import { fileURLToPath } from 'node:url';
 
 const SCRIPT_URL = import.meta.url;
 const SCRIPT_PATH = fileURLToPath(SCRIPT_URL);
@@ -32,7 +32,7 @@ function git(args) {
 
 const args = parseArgs(process.argv.slice(2));
 const { createServer } = require('vite');
-const THREE = await import(pathToFileURL(require.resolve('three')).href);
+const THREE = await import('three');
 
 const server = await createServer({
   root: REPO,
