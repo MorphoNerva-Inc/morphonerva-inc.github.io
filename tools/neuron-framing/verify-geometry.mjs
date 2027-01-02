@@ -150,7 +150,7 @@ try {
     const topInset = 44;
     const bottomInset = w < 430 ? 86 : 64;
     const ctrlInset = w < 430 ? 72.4 : 48.4;
-    const after = { minLeft: Infinity, minRight: Infinity, minY: Infinity, maxY: Infinity, minMeterGap: Infinity, minCtrlGap: Infinity };
+    const after = { minLeft: Infinity, minRight: Infinity, minY: Infinity, maxY: -Infinity, minMeterGap: Infinity, minCtrlGap: Infinity };
     const before = { minLeft: Infinity, minRight: Infinity };
     let maxInkW = 0;
     for (const st of states) {

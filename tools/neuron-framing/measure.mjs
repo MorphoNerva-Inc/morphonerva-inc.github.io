@@ -187,6 +187,7 @@ function launchChrome(userDir, explicit) {
       '--disable-background-timer-throttling',
       '--disable-renderer-backgrounding',
       '--disable-backgrounding-occluded-windows',
+      '--hide-scrollbars',
       '--use-angle=swiftshader',
       '--enable-unsafe-swiftshader',
       '--ignore-gpu-blocklist',
@@ -230,6 +231,31 @@ async function evaluate(cdp, sessionId, expression) {
   return res.result?.value;
 }
 
+async function captureClip(cdp, sessionId, clip, outFile) {
+  const { data } = await cdp.send(
+    'Page.captureScreenshot',
+    { format: 'png', clip: { x: clip.x, y: clip.y, width: clip.width, height: clip.height, scale: 1 }, captureBeyondViewport: true },
+    sessionId,
+  );
+  const buf = Buffer.from(data, 'base64');
+  fs.writeFileSync(outFile, buf);
+  return buf;
+}
+
+async function stagePageClip(cdp, sessionId) {
+  return evaluate(
+    cdp,
+    sessionId,
+    `(() => {
+      const st = document.querySelector('.neuron-island .island-stage');
+      if (!st) throw new Error('stage not found');
+      st.scrollIntoView({ block: 'center', behavior: 'instant' });
+      const r = st.getBoundingClientRect();
+      return { x: r.left + window.scrollX, y: r.top + window.scrollY, width: r.width, height: r.height, viewportTop: r.top, viewportBottom: r.bottom };
+    })()`,
+  );
+}
+
 async function shotElement(cdp, sessionId, selector, outFile) {
   const clip = await evaluate(
     cdp,
@@ -237,22 +263,13 @@ async function shotElement(cdp, sessionId, selector, outFile) {
     `(() => {
       const el = document.querySelector(${JSON.stringify(selector)});
       if (!el) throw new Error('selector not found');
-      let r = el.getBoundingClientRect();
-      if (r.top < 0 || r.bottom > window.innerHeight) {
-        el.scrollIntoView({ block: 'center', behavior: 'instant' });
-        r = el.getBoundingClientRect();
-      }
-      return { x: r.left, y: r.top, width: r.width, height: r.height };
+      const st = el.querySelector('.island-stage') || (el.classList.contains('island-stage') ? el : document.querySelector('.neuron-island .island-stage'));
+      if (st) st.scrollIntoView({ block: 'center', behavior: 'instant' });
+      const r = el.getBoundingClientRect();
+      return { x: r.left + window.scrollX, y: r.top + window.scrollY, width: r.width, height: r.height };
     })()`,
   );
-  const { data } = await cdp.send(
-    'Page.captureScreenshot',
-    { format: 'png', clip: { ...clip, scale: 1 }, captureBeyondViewport: false },
-    sessionId,
-  );
-  const buf = Buffer.from(data, 'base64');
-  fs.writeFileSync(outFile, buf);
-  return buf;
+  return captureClip(cdp, sessionId, clip, outFile);
 }
 
 const args = parseArgs(process.argv.slice(2));
@@ -362,7 +379,7 @@ try {
           } catch {}
           await sleep(250);
         }
-        await evaluate(cdp, sessionId, `document.querySelector('.neuron-island')?.scrollIntoView({ block: 'center', behavior: 'instant' }); true`);
+        await evaluate(cdp, sessionId, `document.querySelector('.neuron-island .island-stage')?.scrollIntoView({ block: 'center', behavior: 'instant' }); true`);
         const islandDeadline = Date.now() + 45000;
         let canvasOk = false;
         while (Date.now() < islandDeadline) {
@@ -449,7 +466,8 @@ try {
           })()`,
         );
         await sleep(150);
-        const stageBufA = await shotElement(cdp, sessionId, '.island-stage', path.join(outDir, `${label}-${c.slug}-${m.slug}-ink.png`));
+        const stageClip = await stagePageClip(cdp, sessionId);
+        const stageBufA = await captureClip(cdp, sessionId, stageClip, path.join(outDir, `${label}-${c.slug}-${m.slug}-ink.png`));
 
         await evaluate(
           cdp,
@@ -461,7 +479,7 @@ try {
           })()`,
         );
         await sleep(150);
-        const stageBufB = await shotElement(cdp, sessionId, '.island-stage', path.join(outDir, `${label}-${c.slug}-${m.slug}-bg.png`));
+        const stageBufB = await captureClip(cdp, sessionId, stageClip, path.join(outDir, `${label}-${c.slug}-${m.slug}-bg.png`));
         await evaluate(cdp, sessionId, `document.querySelector('style[data-capture-style="ink"]')?.remove(); true`);
 
         if (initialRunning === 'true') {
@@ -555,6 +573,7 @@ try {
           ink.leftEdge > 0 ||
           ink.rightEdge > 0;
         const safeClearOk =
+          ink.count > 0 &&
           leftMarginPx >= 8 &&
           rightMarginPx >= 8 &&
           topClearOfMeterPx >= 8 &&
@@ -636,22 +655,24 @@ try {
       stageInkThresholdRgbDelta: 24,
       marginsMeasured: 'CSS pixels at deviceScaleFactor 1 from background-subtracted stage pixels with overlays hidden; overlays from DOM getBoundingClientRect in paused state',
       clippedDefinition: 'ink count 0, or left/right margin < 2px, or meter/control clearance < 4px, or ink pixels in 3px outer left/right edge bands',
-      safeClearOkDefinition: 'left/right margins >= 8px and meter/control clearances >= 8px',
+      safeClearOkDefinition: 'non-empty ink and left/right margins >= 8px and meter/control clearances >= 8px',
     },
     allUnclipped: results.every((r) => !r.clipped),
     allSafeClearOk: results.every((r) => r.safeClearOk),
     allFunctionalOk: results.every((r) => r.funcOk),
+    allWebgl2: results.every((r) => r.webgl2),
+    allNoPageErrors: results.every((r) => r.pageErrors.length === 0),
     results,
   };
 
   const outJson = path.join(outDir, `${label}-results.json`);
   fs.writeFileSync(outJson, JSON.stringify(summary, null, 2));
-  log(`Summary: unclipped=${summary.allUnclipped} safeClearOk=${summary.allSafeClearOk} functional=${summary.allFunctionalOk}`);
+  log(`Summary: unclipped=${summary.allUnclipped} safeClearOk=${summary.allSafeClearOk} functional=${summary.allFunctionalOk} webgl2=${summary.allWebgl2} noPageErrors=${summary.allNoPageErrors}`);
 
   await cleanup();
   cdp = null;
   chromeProc = null;
-  if (args['expect-clean'] && !(summary.allUnclipped && summary.allSafeClearOk && summary.allFunctionalOk)) {
+  if (args['expect-clean'] && !(summary.allUnclipped && summary.allSafeClearOk && summary.allFunctionalOk && summary.allWebgl2 && summary.allNoPageErrors)) {
     process.exit(1);
   }
   process.exit(0);

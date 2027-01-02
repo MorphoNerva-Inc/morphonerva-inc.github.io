@@ -51,15 +51,17 @@ node tools/neuron-framing/measure.mjs --label base --dist path/to/base/dist --ou
 
 What each run measures (6 viewport sizes x 2 `prefers-reduced-motion` settings = 12 runs):
 
-- Scrolls `.neuron-island` into view, waits for hydration and a visible WebGL canvas.
+- Scrolls `.neuron-island .island-stage` into view, waits for hydration and a visible WebGL canvas.
 - Saves `<label>-<slug>-<motion>-scene.png` of the island.
 - Pauses if running, records `.island-stage`, `.island-meter`, and `.island-controls` rectangles.
-- Saves stage screenshots with overlays hidden (`*-ink.png`) and with the canvas also hidden
-  (`*-bg.png`), then computes background-subtracted ink pixels (RGB delta `> 24`), left/right/top/bottom
-  margins, and clearances above the meter and below the top of the controls.
+- Saves stage screenshots from one fixed page-coordinate clip (with scrollbars hidden via
+  `--hide-scrollbars` and `captureBeyondViewport: true`) with overlays hidden (`*-ink.png`) and
+  with the canvas also hidden (`*-bg.png`), then computes background-subtracted ink pixels
+  (RGB delta `> 24`), left/right/top/bottom margins, and clearances above the meter and below
+  the top of the controls.
   - `clipped`: ink empty, left/right margin `< 2px`, meter/control clearance `< 4px`, or ink
     touching the 3px outer left/right edge bands.
-  - `safeClearOk`: left/right margins `>= 8px` and meter/control clearances `>= 8px`.
+  - `safeClearOk`: non-empty ink, left/right margins `>= 8px` and meter/control clearances `>= 8px`.
 - Exercises Pause/Play and `Inject input` enable/disable (`funcOk`) and collects uncaught page errors.
 
 Outputs under `--out` (default `.perf-receipts/neuron-framing/browser-<label>`):
@@ -68,6 +70,7 @@ Outputs under `--out` (default `.perf-receipts/neuron-framing/browser-<label>`):
   Chrome product version, per-run metrics, and summary booleans)
 - `<label>-run.log` and PNG screenshots (`-scene.png`, `-ink.png`, `-bg.png`)
 
-Add `--expect-clean` to exit non-zero unless every run is unclipped, `safeClearOk`, and functional.
+Add `--expect-clean` to exit non-zero unless every run is unclipped, `safeClearOk`, functional,
+WebGL2-backed, and free of uncaught page errors.
 A threshold of `24` RGB delta can miss very dark edge pixels on a dark background, so report
 exact-projection crops from `verify-geometry.mjs` alongside pixel margins.
